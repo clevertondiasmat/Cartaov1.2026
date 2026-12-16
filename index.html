@@ -30,14 +30,20 @@ table.sm{font-size:12px;border:0;padding:0;cursor:default}.scroll{overflow-x:aut
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.box{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
 .btns{display:flex;gap:8px}.btns .btn,.btns .btn2{margin:0}.btns.col{flex-direction:column}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:20;font-size:14px}
 details{margin:0 0 20px}pre{overflow:auto}
+
+.qw.flag{background:rgba(230,140,0,.12);border-radius:8px}.qnote{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:2px 4px 8px}
+
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:4px 0}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 2px;border-top:1px solid var(--ln);cursor:pointer}.bar.open{background:rgba(120,120,120,.08)}.bq{width:34px;font-weight:600;font-size:13px}.bt{flex:1;height:16px;background:var(--bg);border:1px solid var(--ln);border-radius:5px;overflow:hidden;display:block}.bf{display:block;height:100%}.bp{width:60px;text-align:right;font-size:13px}
+.qd2{padding:8px 4px 12px;border-top:1px dashed var(--ln)}.dt td{text-align:left;vertical-align:top}.dt tr.kk{background:rgba(0,150,70,.1)}.who{font-size:12px;color:var(--mut)}.dis{margin:4px 0 0 18px;padding:0;font-size:13px}
 </style></head><body><div id="app"></div>
 <script>
-function makeLayout(model){
-  const cols=model/20;
+function makeLayout(model,nopt){
+  nopt=nopt===4?4:5;const cols=model/20;
   return {
     W:210,H:297,
     markers:{TL:{x:16,y:16,s:15},TR:{x:194,y:16,s:11},BR:{x:194,y:281,s:11},BL:{x:16,y:281,s:11}},
-    r:3.0,nq:model,nopt:5,letters:'ABCDE',cols:cols,
+    r:3.0,nq:model,nopt:nopt,letters:'ABCDE'.slice(0,nopt),cols:cols,
     qY0:96,qDy:8.6,qDx:9,colX:cols===1?[82]:cols===2?[50,122]:[38,94,150]
   };
 }
@@ -56,7 +62,7 @@ function sheetSVG(L,opts){
   s+='<rect width="'+L.W+'" height="'+L.H+'" fill="#fff"/>';
   for(const k in L.markers){const m=L.markers[k];s+='<rect x="'+(m.x-m.s/2)+'" y="'+(m.y-m.s/2)+'" width="'+m.s+'" height="'+m.s+'" fill="#000"/>';}
   s+=t(105,36,'CARTÃO-RESPOSTA',7,'middle','bold');
-  s+=t(105,43,'Modelo de '+L.nq+' questões · alternativas A a E',3.2,'middle','normal','#444');
+  s+=t(105,43,'Modelo de '+L.nq+' questões · alternativas A a '+L.letters[L.nopt-1],3.2,'middle','normal','#444');
   s+=t(30,56,'Nome:',3.8)+ln(44,56.5,186,56.5);
   s+=t(30,65,'Turma:',3.8)+ln(46,65.5,100,65.5)+t(110,65,'Data:',3.8)+ln(123,65.5,186,65.5);
   s+=t(30,79,'RESPOSTAS',3.4,'start','bold');
@@ -207,7 +213,10 @@ function decideSets(res,L,thr,N){
   const out=[];
   for(let q=0;q<N;q++){const bs=by[q],mxd=Math.max(...bs.map(b=>b.d));
     const on=bs.filter(b=>b.d>=thr&&b.d>=0.55*mxd).map(b=>L.letters[b.col]);
-    out.push({letters:on.join(''),border:bs.some(b=>Math.abs(b.d-thr)<0.08),d:bs.map(b=>b.d)});}
+    const weak=bs.some(b=>b.d>=thr&&b.d<0.55*mxd);
+    const border=bs.some(b=>Math.abs(b.d-thr)<0.08);
+    const state=on.length>1?'dupla':(border||weak)?'duvida':on.length===1?'valida':'branco';
+    out.push({letters:on.join(''),border:border,state:state,review:state==='dupla'||state==='duvida',done:false,d:bs.map(b=>b.d)});}
   return out;
 }
 function rectify(img,H,L,ppm){
@@ -268,7 +277,7 @@ function vHome(){
   if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
   for(const t of DB.turmas)h+='<div class="item" data-act="openTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+t.alunos.length+' alunos</div></div>';
   h+='</section><section><h2>Backup dos dados</h2><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
-    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 3c (app instalável) · 16/12</p>'
+    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 4 (estatísticas por questão) · 16/12</p>'
     +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Imprima o cartão do tamanho indicado (20, 40 ou 60 questões).</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details>';
   return h;}
 function vTurma(){
@@ -300,12 +309,12 @@ function buildQTab(){
   $('#qtab').innerHTML=h+'</table><p class="muted">Questão sem gabarito não entra na nota (anulada).</p>';
   document.querySelectorAll('.qk').forEach((s,i)=>{if(key[i])s.value=key[i];if(s.value!==(key[i]||''))s.value='';});
   document.querySelectorAll('.qd').forEach((s,i)=>{s.value=desc[i]||'';});
-  const m=modelFor(n);$('#amodel').textContent='Cartão a imprimir: modelo de '+m+' questões'+(m>n?' (as '+(m-n)+' últimas linhas ficam em branco)':'')+'.';
+  const m=modelFor(n);$('#amodel').textContent='Cartão a imprimir: modelo de '+m+' questões, alternativas A a '+'ABCDE'[nopt-1]+(m>n?' (as '+(m-n)+' últimas linhas ficam em branco)':'')+'.';
 }
 function vAval(){
   const av=avalById(view.id),t=turmaById(av.turmaId);if(!t)return topbar('Avaliação','home')+'<p>A turma desta avaliação foi removida.</p>';
   const c=counts(av,t);
-  let h=topbar(av.nome,'home')+'<section><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+' · '+av.nq+' questões</div><div class="muted">Imprima o cartão de <b>'+modelFor(av.nq)+' questões</b>.</div>'
+  let h=topbar(av.nome,'home')+'<section><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+' · '+av.nq+' questões</div><div class="muted">Imprima o cartão de <b>'+modelFor(av.nq)+' questões, alternativas A a '+'ABCDE'[av.nopt-1]+'</b>.</div>'
    +'<div class="chips"><span>'+c.c+' corrigidos</span><span>'+c.f+' faltaram</span><span>'+c.p+' pendentes</span></div>'
    +'<div class="three"><button class="btn2" data-act="sum">Resumo</button><button class="btn2" data-act="csv">Planilha</button><button class="btn2" data-act="editAval">Editar</button></div></section><section><h2>Alunos</h2><p class="muted">Toque no aluno para fotografar o cartão dele.</p>';
   t.alunos.forEach((a,i)=>{const r=av.res[a.id];let st='<span class="muted">pendente</span>',x='<button class="sm" data-act="faltou" data-id="'+a.id+'">faltou</button>';
@@ -321,12 +330,17 @@ function vCap(){
   if(cap&&cap.res&&cap.res.ok){
     const s=score(av,{resp:cap.resp});
     h+='<div class="big">Nota: '+s.ok+' de '+s.tot+'</div><div class="row"><span>Sensibilidade</span><input type="range" id="thr" min="10" max="70" value="'+Math.round(cap.thr*100)+'"><span id="thrv">'+cap.thr.toFixed(2)+'</span></div>'
-     +'<p class="muted">Confira abaixo. Toque numa letra para corrigir a leitura. Laranja = perto do limite ou dupla marcação.</p><div id="ans">'+ansRows(av)+'</div><canvas id="cv"></canvas><button class="btn" data-act="saveCap">Salvar e ir para o próximo</button><button class="btn2" data-act="saveStay">Salvar e voltar à lista</button>';}
+     +'<p class="muted">Confira abaixo. Toque numa letra para corrigir a leitura. <b>Laranja = precisa de revisão</b> (dupla marcação ou leitura duvidosa): toque na letra certa ou em Confirmar. Só dá para salvar quando todas estiverem revisadas.</p><div id="pend">'+pendHtml()+'</div><div id="ans">'+ansRows(av)+'</div><canvas id="cv"></canvas><button class="btn" data-act="saveCap">Salvar e ir para o próximo</button><button class="btn2" data-act="saveStay">Salvar e voltar à lista</button>';}
   return h+'</section>';}
+function pendList(){return cap&&cap.sets?cap.sets.map((s,q)=>s.review&&!s.done?q+1:0).filter(Boolean):[];}
+function pendHtml(){const p=pendList();return p.length?'<div class="alert">Faltam revisar '+p.length+' questão(ões): '+p.join(', ')+'.</div>':'<p class="muted"><b class="ok">Todas as questões revisadas.</b></p>';}
 function ansRows(av){
   let h='';const letters='ABCDE'.slice(0,av.nopt).split('');
-  for(let q=0;q<av.nq;q++){const v=cap.resp[q]||'',k=av.key[q]||'',dup=v.length>1,bd=cap.sets[q].border;
-    h+='<div class="qr'+(dup||bd?' flag':'')+'"><span class="qn">'+(q+1)+'</span>'+letters.map(l=>'<button class="ch'+(v.includes(l)?' on':'')+(k===l?' key':'')+'" data-act="pick" data-q="'+q+'" data-l="'+l+'">'+l+'</button>').join('')+'<span class="mk">'+(!k?'':(v===k?'<b class="ok">✓</b>':'<b class="bad">✗</b>'))+'</span></div>';}
+  for(let q=0;q<av.nq;q++){const v=cap.resp[q]||'',k=av.key[q]||'',s=cap.sets[q],need=s.review&&!s.done;
+    const mk=v===''?'<span class="muted">–</span>':v.length>1?'<b class="bad">!</b>':!k?'':(v===k?'<b class="ok">✓</b>':'<b class="bad">✗</b>');
+    h+='<div class="qw'+(need?' flag':'')+'"><div class="qr"><span class="qn">'+(q+1)+'</span>'+letters.map(l=>'<button class="ch'+(v.includes(l)?' on':'')+(k===l?' key':'')+'" data-act="pick" data-q="'+q+'" data-l="'+l+'">'+l+'</button>').join('')+'<span class="mk">'+mk+'</span></div>';
+    if(need)h+='<div class="qnote"><span>'+(s.state==='dupla'?'Mais de uma alternativa marcada: ':'Leitura duvidosa: ')+(v?'lido <b>'+v.split('').join(' + ')+'</b>':'lido <b>em branco</b>')+'</span><button class="sm" data-act="conf" data-q="'+q+'">Confirmar'+(s.state==='dupla'?' (inválida)':'')+'</button></div>';
+    h+='</div>';}
   return h;}
 function drawOverlay(){
   const av=avalById(view.aval),L=cap.L,cv=$('#cv');if(!cv)return;const ppm=3;
@@ -335,28 +349,48 @@ function drawOverlay(){
     x.beginPath();x.arc(b.x*ppm,b.y*ppm,L.r*ppm,0,6.2832);
     if(on){x.fillStyle='rgba(0,170,80,.35)';x.fill();x.strokeStyle='#0a8a45';}else x.strokeStyle=used?'rgba(120,120,120,.5)':'rgba(120,120,120,.2)';
     x.stroke();}}
+const BANDS={r:['#c62828','0 a 25%'],o:['#ef6c00','25 a 50%'],y:['#f9a825','50 a 75%'],g:['#2e7d32','75 a 100%']};
+const bandOf=(ok,n)=>ok*4<=n?'r':ok*2<=n?'o':ok*4<=3*n?'y':'g';
+const pct=(a,b)=>b?Math.round(a/b*100):0;
 function vSum(){
-  const av=avalById(view.id),t=turmaById(av.turmaId),st=stats(av,t);
-  let h=topbar('Resumo','aval',av.id)+'<section><b>'+esc(av.nome)+'</b><div class="muted">'+esc(t.nome)+' · '+st.n+' corrigidos · '+st.falt+' faltaram</div>';
+  const av=avalById(view.id),t=turmaById(av.turmaId),st=stats(av,t),L='ABCDE'.slice(0,av.nopt).split('');
+  let h=topbar('Resumo','aval',av.id)+'<section><b>'+esc(av.nome)+'</b><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+'</div>';
   if(!st.n)return h+'<p>Ainda não há cartões corrigidos.</p></section>';
-  h+='<div class="chips"><span>Média: '+st.media.toFixed(1)+' de '+st.tot+'</span><span>Maior: '+st.max+'</span><span>Menor: '+st.min+'</span></div></section>';
-  h+='<section><h2>Por questão</h2><p class="muted">% de alunos que marcaram cada alternativa. Verde = gabarito. Laranja = distrator mais marcado.</p><div class="scroll"><table class="sm"><tr><th>Q</th><th>Desc.</th><th>Gab</th><th>%</th>'+'ABCDE'.slice(0,av.nopt).split('').map(l=>'<th>'+l+'</th>').join('')+'<th>—</th></tr>';
-  st.q.forEach((o,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+esc(o.desc)+'</td><td>'+(o.key||'-')+'</td><td><b>'+(o.key?Math.round(o.acerto*100):'-')+'</b></td>';
-    'ABCDE'.slice(0,av.nopt).split('').forEach(l=>{const p=o.cnt[l]/st.n,isK=l===o.key,isD=l===o.top;h+='<td style="background:'+(isK?'rgba(0,150,70,':isD?'rgba(230,130,0,':'rgba(120,120,120,')+(0.08+p*0.6).toFixed(2)+')">'+(p?Math.round(p*100):'')+'</td>';});
-    h+='<td>'+(o.blank?Math.round(o.blank/st.n*100):'')+'</td></tr>';});
-  h+='</table></div></section>';
-  if(st.desc.length){h+='<section><h2>Por descritor</h2><table class="sm"><tr><th>Descritor</th><th>Questões</th><th>% acerto</th></tr>'+st.desc.map(d=>'<tr><td>'+esc(d.nome)+'</td><td>'+d.qs.join(', ')+'</td><td><b>'+Math.round(d.acerto*100)+'</b></td></tr>').join('')+'</table></section>';}
+  h+='<div class="chips"><span>Participantes: '+st.n+(st.falt?' ('+st.falt+' faltaram)':'')+'</span><span>Média da turma: '+st.media.toFixed(1)+' de '+st.tot+'</span><span>Acertos gerais: '+pct(st.somaOk,st.n*st.tot)+'%</span><span>Maior nota: '+st.max+'</span><span>Menor nota: '+st.min+'</span></div></section>';
+  h+='<section><h2>Acertos por questão</h2><div class="leg">'+Object.keys(BANDS).map(k=>'<span><i style="background:'+BANDS[k][0]+'"></i>'+BANDS[k][1]+'</span>').join('')+'</div><p class="muted">Toque numa questão para ver os detalhes.</p>';
+  st.q.forEach((o,i)=>{
+    if(!o.key){h+='<div class="bar" data-act="qdet" data-q="'+i+'"><span class="bq">Q'+(i+1)+'</span><span class="bt"><span class="bf" style="width:0"></span></span><span class="bp muted">sem gabarito</span></div>';return;}
+    const p=pct(o.ok,st.n),c=BANDS[bandOf(o.ok,st.n)][0];
+    h+='<div class="bar'+(view.qopen===i?' open':'')+'" data-act="qdet" data-q="'+i+'"><span class="bq">Q'+(i+1)+'</span><span class="bt"><span class="bf" style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="bp"><b>'+p+'%</b></span></div>';
+    if(view.qopen===i)h+=qDetail(av,st,o,i,L);});
+  h+='</section><section><details><summary>Tabela completa por alternativa</summary><div class="scroll"><table class="sm"><tr><th>Q</th><th>Gab</th><th>%</th>'+L.map(l=>'<th>'+l+'</th>').join('')+'<th>Br.</th><th>Inv.</th></tr>';
+  st.q.forEach((o,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+(o.key||'-')+'</td><td><b>'+(o.key?pct(o.ok,st.n):'-')+'</b></td>';
+    L.forEach(l=>{const p=o.cnt[l]/st.n,isK=l===o.key,isD=l===o.top;h+='<td style="background:'+(isK?'rgba(0,150,70,':isD?'rgba(230,130,0,':'rgba(120,120,120,')+(0.08+p*0.6).toFixed(2)+')">'+(p?Math.round(p*100):'')+'</td>';});
+    h+='<td>'+(o.blank?pct(o.blank,st.n):'')+'</td><td>'+(o.inv?pct(o.inv,st.n):'')+'</td></tr>';});
+  h+='</table></div></details></section>';
   return h+'<section><button class="btn2" data-act="csv">Exportar planilha (CSV)</button></section>';}
+function qDetail(av,st,o,i,L){
+  const n=st.n,nm=a=>a.length?esc(a.join(', ')):'—',err=n-o.ok;
+  let h='<div class="qd2"><div class="chips"><span>Gabarito: <b>'+o.key+'</b></span><span>Acertos: <b>'+o.ok+'</b> ('+pct(o.ok,n)+'%)</span><span>Erros: <b>'+err+'</b> ('+pct(err,n)+'%)</span></div>';
+  h+='<div class="muted" style="margin-top:6px">Quem marcou cada alternativa</div><table class="sm dt">';
+  L.forEach(l=>{h+='<tr'+(l===o.key?' class="kk"':'')+'><td><b>'+l+(l===o.key?' ✓':'')+'</b></td><td>'+o.cnt[l]+' ('+pct(o.cnt[l],n)+'%)</td><td class="who">'+nm(o.who[l])+'</td></tr>';});
+  h+='<tr><td><b>Branco</b></td><td>'+o.blank+' ('+pct(o.blank,n)+'%)</td><td class="who">'+nm(o.who.blank)+'</td></tr><tr><td><b>Inválida</b></td><td>'+o.inv+' ('+pct(o.inv,n)+'%)</td><td class="who">'+nm(o.who.inv)+'</td></tr></table>';
+  const dis=L.filter(l=>l!==o.key&&o.cnt[l]>0).sort((a,b)=>o.cnt[b]-o.cnt[a]);
+  h+='<div class="muted" style="margin-top:6px">Distratores mais escolhidos</div>'+(dis.length?'<ol class="dis">'+dis.map(l=>'<li><b>'+l+'</b> — '+o.cnt[l]+' aluno(s), '+pct(o.cnt[l],n)+'%</li>').join('')+'</ol>':'<p class="muted">Nenhum erro por alternativa nesta questão.</p>')+'</div>';
+  return h;}
 function stats(av,t){
-  const rs=t.alunos.map(a=>av.res[a.id]).filter(r=>r&&r.st==='ok'),n=rs.length,falt=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='faltou').length;
-  const notas=rs.map(r=>score(av,r).ok),tot=score(av,{resp:[]}).tot;
-  const q=[];for(let i=0;i<av.nq;i++){const cnt={A:0,B:0,C:0,D:0,E:0};let blank=0,ok=0;
-    for(const r of rs){const v=(r.resp||[])[i]||'';if(!v)blank++;else if(v.length===1)cnt[v]++;else blank++;if(av.key[i]&&v===av.key[i])ok++;}
-    let top=null,tm=0;for(const l of 'ABCDE'){if(l!==av.key[i]&&cnt[l]>tm){tm=cnt[l];top=l;}}
-    q.push({key:av.key[i]||'',desc:av.desc[i]||'',cnt,blank,acerto:n?ok/n:0,top});}
-  const g={};q.forEach((o,i)=>{const d=(o.desc||'').trim();if(!d||!o.key)return;const k=d.toUpperCase();(g[k]=g[k]||{nome:d,qs:[],ok:0,tot:0});g[k].qs.push(i+1);g[k].ok+=o.acerto*n;g[k].tot+=n;});
-  const desc=Object.values(g).map(d=>({nome:d.nome,qs:d.qs,acerto:d.tot?d.ok/d.tot:0})).sort((a,b)=>a.acerto-b.acerto);
-  return{n,falt,tot,media:n?notas.reduce((a,b)=>a+b,0)/n:0,max:n?Math.max(...notas):0,min:n?Math.min(...notas):0,q,desc};}
+  const L='ABCDE'.slice(0,av.nopt).split(''),al=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='ok'),n=al.length,
+    falt=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='faltou').length;
+  const notas=al.map(a=>score(av,av.res[a.id]).ok),tot=score(av,{resp:[]}).tot;
+  const q=[];for(let i=0;i<av.nq;i++){const cnt={},who={blank:[],inv:[]};L.forEach(l=>{cnt[l]=0;who[l]=[];});let blank=0,inv=0,ok=0;
+    for(const a of al){const v=(av.res[a.id].resp||[])[i]||'';
+      if(!v){blank++;who.blank.push(a.nome);}
+      else if(v.length===1&&cnt[v]!==undefined){cnt[v]++;who[v].push(a.nome);}
+      else{inv++;who.inv.push(a.nome);}
+      if(av.key[i]&&v===av.key[i])ok++;}
+    let top=null,tm=0;for(const l of L){if(l!==av.key[i]&&cnt[l]>tm){tm=cnt[l];top=l;}}
+    q.push({key:av.key[i]||'',cnt,who,blank,inv,ok,acerto:n?ok/n:0,top});}
+  return{n,falt,tot,media:n?notas.reduce((a,b)=>a+b,0)/n:0,somaOk:notas.reduce((a,b)=>a+b,0),max:n?Math.max(...notas):0,min:n?Math.min(...notas):0,q};}
 function csvAval(av,t){
   const q=av.nq,cell=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
   const rows=[['Aluno','Status','Acertos','Questões pontuadas','Percentual']];for(let i=0;i<q;i++)rows[0].push('Q'+(i+1));
@@ -419,7 +453,9 @@ const acts={
   async csv(){const av=avalById(view.id),t=turmaById(av.turmaId),text=csvAval(av,t),name=(av.nome+' '+t.nome).replace(/[^\w\-]+/g,'_')+'.csv';
     const m=modal('<h2>Planilha</h2><p class="muted">Abra no Google Planilhas ou no Excel.</p><div class="btns col"><button class="btn" data-x="share">Compartilhar / salvar arquivo</button><button class="btn2" data-x="copy">Copiar como texto</button><button class="btn2" data-x="ok">Fechar</button></div>');
     m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(!x)return;if(x==='ok')m.remove();if(x==='share'){await sendFile(name,text,'text/csv');}if(x==='copy'){await copyText(text,'Planilha (CSV)');}});},
-  pick(el){const av=avalById(cap.aval),q=+el.dataset.q,l=el.dataset.l;cap.resp[q]=cap.resp[q]===l?'':l;cap.sets[q].border=false;cap.edited=true;render();},
+  pick(el){const q=+el.dataset.q,l=el.dataset.l;cap.resp[q]=cap.resp[q]===l?'':l;cap.sets[q].done=true;cap.edited=true;render();},
+  qdet(el){const q=+el.dataset.q;view.qopen=view.qopen===q?null:q;render();},
+  conf(el){const q=+el.dataset.q;cap.sets[q].done=true;render();},
   saveCap(){doSave(true);},saveStay(){doSave(false);},
   bkShare(){const name='backup-cartao-'+todayStr()+'.txt';const text=backupText();
     const done=()=>{DB.lastBackup=Date.now();save();render();};
@@ -449,8 +485,9 @@ const acts={
     m.addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files[0]){const r=new FileReader();r.onload=()=>apply(String(r.result));r.readAsText(e.target.files[0]);}});}
 };
 function doSave(next){
+  const p=pendList();if(p.length){infoBox('<p><b>Ainda há questões para revisar:</b> '+p.join(', ')+'.</p><p>Toque na letra correta ou em Confirmar em cada uma delas. Leitura duvidosa não é salva sem a sua conferência.</p>');return;}
   const av=avalById(cap.aval),t=turmaById(av.turmaId);
-  av.res[view.aluno]={st:'ok',resp:cap.resp.slice(0,av.nq).map(v=>v||'')};save();
+  const LT='ABCDE'.slice(0,av.nopt);av.res[view.aluno]={st:'ok',resp:cap.resp.slice(0,av.nq).map(v=>(v||'').split('').filter(l=>LT.indexOf(l)>=0).join(''))};save();
   const idx=t.alunos.findIndex(a=>a.id===view.aluno);let nx=null;
   if(next){for(let k=1;k<=t.alunos.length;k++){const a=t.alunos[(idx+k)%t.alunos.length];if(!av.res[a.id]){nx=a;break;}}}
   cap=null;toast('Salvo');if(nx&&nx.id!==view.aluno)nav('cap',{aval:av.id,aluno:nx.id});else nav('aval',{id:av.id});}
@@ -459,10 +496,10 @@ function loadBitmap(file){return new Promise((ok,err)=>{const u=URL.createObject
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok(x.getImageData(0,0,w,h));};
   im.onerror=()=>err(new Error('img'));im.src=u;});}
 function applyRead(img){
-  const av=avalById(view.aval),L=makeLayout(modelFor(av.nq));
+  const av=avalById(view.aval),L=makeLayout(modelFor(av.nq),av.nopt);
   cap={aval:av.id,L,thr:cap&&cap.thr||0.25,msg:'',res:null};
   let res;try{res=analyze(img,L);}catch(e){res={ok:false};}
-  if(!res.ok){cap.msg='Não achei os 4 quadrados pretos dos cantos. Fotografe o cartão inteiro, de cima, com boa luz e sem cortar os cantos. Confira se o cartão é o modelo de '+modelFor(av.nq)+' questões.';render();return;}
+  if(!res.ok){cap.msg='Não achei os 4 quadrados pretos dos cantos. Fotografe o cartão inteiro, de cima, com boa luz e sem cortar os cantos. Confira se o cartão é o modelo de '+modelFor(av.nq)+' questões, alternativas A a '+'ABCDE'[av.nopt-1]+'.';render();return;}
   cap.res=res;cap.img=img;cap.rc=rectify(img,res.H,L,3);recompute();render();}
 function recompute(){const av=avalById(cap.aval);cap.sets=decideSets(cap.res,cap.L,cap.thr,av.nq);cap.resp=cap.sets.map(s=>s.letters);}
 async function onPhoto(file){
@@ -479,11 +516,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(e.target.id==='adesc'){const parts=e.target.value.split(/[\n,;\s]+/).filter(Boolean);document.querySelectorAll('.qd').forEach((inp,i)=>{if(parts[i])inp.value=parts[i];});}
   });
   $('#app').addEventListener('input',e=>{
-    if(e.target.id==='thr'&&cap&&cap.res){cap.thr=e.target.value/100;$('#thrv').textContent=cap.thr.toFixed(2);recompute();$('#ans').innerHTML=ansRows(avalById(cap.aval));drawOverlay();}
+    if(e.target.id==='thr'&&cap&&cap.res){cap.thr=e.target.value/100;$('#thrv').textContent=cap.thr.toFixed(2);recompute();$('#ans').innerHTML=ansRows(avalById(cap.aval));$('#pend').innerHTML=pendHtml();drawOverlay();}
     if(e.target.id==='anq')buildQTab();});
   render();});
 
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-
 </script></body></html>
