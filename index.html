@@ -2,43 +2,64 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão-resposta</title>
 <meta name="theme-color" content="#1a6b4a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartão"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--ac:#1a6b4a;--ln:#dcdcd5;--card:#fff;--bad:#b3261e;--wn:#b36b00}
-@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ececE6;--mut:#9a9a93;--ac:#5fc79a;--ln:#33332f;--card:#201f1d;--bad:#ff8a80;--wn:#ffb74d}}
+:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--ac:#1a6b4a;--ln:#dcdcd5;--card:#fff;--bad:#b3261e;--wn:#b36b00;--info:#1f5fa8}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ecece6;--mut:#9a9a93;--ac:#5fc79a;--ln:#33332f;--card:#201f1d;--bad:#ff8a80;--wn:#ffb74d;--info:#7ab2ff}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button,input,select,textarea{font:inherit;color:inherit}
-#app{max-width:600px;margin:0 auto;padding:14px 14px 60px}h1{font-size:22px;margin:6px 0 10px}h2{font-size:15px;margin:0 0 8px}
+#app{max-width:680px;margin:0 auto;padding:14px 14px 60px}h1{font-size:22px;margin:6px 0 10px}h2{font-size:15px;margin:0 0 8px}h3{font-size:14px;margin:10px 0 6px}
 section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:0 0 14px}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.hd h2{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}.hd h2{margin:0}
 .item,.al{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--ln)}.item{cursor:pointer}.al .nm{flex:1;cursor:pointer}.al .st{min-width:62px;text-align:right;cursor:pointer}
-.r{text-align:right;font-size:12px}.muted{color:var(--mut);font-size:13px}.ok{color:var(--ac)}.bad{color:var(--bad)}.warn{color:var(--wn);font-weight:600}
+.r{text-align:right;font-size:12px}.muted{color:var(--mut);font-size:13px}.ok{color:var(--ac)}.bad{color:var(--bad)}.warn{color:var(--wn);font-weight:600}.info{color:var(--info);font-weight:600}
 label{display:block;font-size:13px;color:var(--mut);margin:0 0 10px}label input,label select,label textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:16px}
 .btn,.btn2,button.btn,button.btn2{display:block;width:100%;text-align:center;border-radius:10px;padding:12px;margin:0 0 8px;cursor:pointer;font-weight:600;border:1px solid var(--ln);background:none;color:var(--fg)}
 .btn{background:var(--ac);color:#fff;border-color:var(--ac)}.danger{color:var(--bad)}.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 .sm{border:1px solid var(--ln);background:none;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}button.sm.danger{color:var(--bad)}
 .top{display:flex;align-items:center;gap:10px;margin:0 0 12px}.back{border:0;background:none;color:var(--ac);font-size:17px;padding:4px 0;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:4px 10px;font-size:13px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.three .btn2{margin:0;padding:10px 4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .big{font-size:22px;font-weight:700;margin:6px 0 10px}.row{display:flex;align-items:center;gap:10px;margin:6px 0}.row input{flex:1}
 .hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.qr{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--ln)}.qr.flag{background:rgba(230,140,0,.12)}.qn{width:26px;font-weight:600;font-size:14px}.mk{width:22px;text-align:center}
+.qr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 6px;border-top:1px solid var(--ln);border-radius:6px}
+.qr.flag-doubt{background:rgba(230,140,0,.16);border-left:3px solid var(--wn)}
+.qr.flag-dup{background:rgba(179,38,30,.12);border-left:3px solid var(--bad)}
+.qr.flag-blank{background:rgba(31,95,168,.08);border-left:3px solid var(--info)}
+.qn{width:26px;font-weight:600;font-size:14px}.tag{font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid var(--ln);background:var(--bg)}
+.mk{min-width:22px;text-align:center;margin-left:auto}
 .ch{width:40px;height:36px;border:1px solid var(--ln);background:none;border-radius:8px;font-weight:600;cursor:pointer}.ch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.ch.key:not(.on){border-color:var(--ac);color:var(--ac)}
 canvas{width:100%;height:auto;border:1px solid var(--ln);border-radius:8px;margin:10px 0}
 table{border-collapse:collapse;width:100%}td,th{padding:5px 6px;border-bottom:1px solid var(--ln);text-align:center}.qt td:nth-child(3) input{width:100%;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--bg)}.qt select{padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--bg)}
 table.sm{font-size:12px;border:0;padding:0;cursor:default}.scroll{overflow-x:auto}
 .alert{background:rgba(230,140,0,.15);border:1px solid var(--wn);border-radius:10px;padding:10px;margin:0 0 12px;font-size:14px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.box{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.box{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
 .btns{display:flex;gap:8px}.btns .btn,.btns .btn2{margin:0}.btns.col{flex-direction:column}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:20;font-size:14px}
 details{margin:0 0 20px}pre{overflow:auto}
+.bar-row{display:grid;grid-template-columns:34px 1fr 46px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bar-track{height:16px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:7px;transition:width .2s ease}
+.q-detail{border:1px solid var(--ln);border-radius:10px;padding:10px;margin:8px 0;background:var(--bg)}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.q-stu{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
 </style></head><body><div id="app"></div>
 <script>
-function makeLayout(model){
+const lettersFor=nopt=>'ABCDE'.slice(0,nopt===4?4:5);
+const sanitizeKey=(raw,nopt)=>{
+  const allowed=lettersFor(nopt);
+  const re=new RegExp('[^'+allowed+']','g');
+  return String(raw||'').toUpperCase().replace(re,'').split('');
+};
+
+function makeLayout(model,nopt){
+  const optCount=nopt===4?4:5;
   const cols=model/20;
+  const qDx=optCount===4?10.5:9;
+  const colX=cols===1?[optCount===4?84:82]:cols===2?[48,120]:[36,93,150];
   return {
     W:210,H:297,
     markers:{TL:{x:16,y:16,s:15},TR:{x:194,y:16,s:11},BR:{x:194,y:281,s:11},BL:{x:16,y:281,s:11}},
-    r:3.0,nq:model,nopt:5,letters:'ABCDE',cols:cols,
-    qY0:96,qDy:8.6,qDx:9,colX:cols===1?[82]:cols===2?[50,122]:[38,94,150]
+    r:3.0,nq:model,nopt:optCount,letters:lettersFor(optCount),cols:cols,
+    qY0:96,qDy:8.6,qDx:qDx,colX:colX
   };
 }
 function bubbleList(L){
@@ -56,7 +77,7 @@ function sheetSVG(L,opts){
   s+='<rect width="'+L.W+'" height="'+L.H+'" fill="#fff"/>';
   for(const k in L.markers){const m=L.markers[k];s+='<rect x="'+(m.x-m.s/2)+'" y="'+(m.y-m.s/2)+'" width="'+m.s+'" height="'+m.s+'" fill="#000"/>';}
   s+=t(105,36,'CARTÃO-RESPOSTA',7,'middle','bold');
-  s+=t(105,43,'Modelo de '+L.nq+' questões · alternativas A a E',3.2,'middle','normal','#444');
+  s+=t(105,43,'Modelo de '+L.nq+' questões · alternativas A a '+L.letters[L.nopt-1],3.2,'middle','normal','#444');
   s+=t(30,56,'Nome:',3.8)+ln(44,56.5,186,56.5);
   s+=t(30,65,'Turma:',3.8)+ln(46,65.5,100,65.5)+t(110,65,'Data:',3.8)+ln(123,65.5,186,65.5);
   s+=t(30,79,'RESPOSTAS',3.4,'start','bold');
@@ -158,7 +179,7 @@ function pickMarkers(blobs,L){
       const four=[bl[i],...tri];
       const cx=four.reduce((s,t)=>s+t.cx,0)/4,cy=four.reduce((s,t)=>s+t.cy,0)/4;
       const ord=four.slice().sort((p,q)=>Math.atan2(p.cy-cy,p.cx-cx)-Math.atan2(q.cy-cy,q.cx-cx));
-      const k0=ord.indexOf(bl[i]);const seq=[0,1,2,3].map(j=>ord[(k0+j)%4]); // TL,TR,BR,BL
+      const k0=ord.indexOf(bl[i]);const seq=[0,1,2,3].map(j=>ord[(k0+j)%4]);
       const poly=seq.map(t=>[t.cx,t.cy]);
       let convex=true;for(let j=0;j<4;j++){const o=poly[j],p=poly[(j+1)%4],q=poly[(j+2)%4];
         if((p[0]-o[0])*(q[1]-p[1])-(p[1]-o[1])*(q[0]-p[0])<=0)convex=false;}
@@ -201,13 +222,61 @@ function analyze(img,L){
   for(const b of bubbles){const ref=b.paper;b.d=contrast>20?Math.max(0,Math.min(1,(ref-b.inner)/(ref-ink))):0;}
   return{ok:true,H,markers:mk,ink,paper,contrast,bubbles,width:w,height:h};
 }
+
 function decideSets(res,L,thr,N){
+  const nopt=L.nopt===4?4:5;
+  const letters=lettersFor(nopt);
   const by=[];for(let i=0;i<L.nq;i++)by.push([]);
-  for(const b of res.bubbles)by[b.row][b.col]=b;
+  for(const b of res.bubbles){
+    if(b.col<nopt)by[b.row][b.col]=b;
+  }
   const out=[];
-  for(let q=0;q<N;q++){const bs=by[q],mxd=Math.max(...bs.map(b=>b.d));
-    const on=bs.filter(b=>b.d>=thr&&b.d>=0.55*mxd).map(b=>L.letters[b.col]);
-    out.push({letters:on.join(''),border:bs.some(b=>Math.abs(b.d-thr)<0.08),d:bs.map(b=>b.d)});}
+  for(let q=0;q<N;q++){
+    const bs=(by[q]||[]).slice(0,nopt);
+    const ds=bs.map(b=>b?b.d:0);
+    const sorted=ds.slice().sort((a,b)=>b-a);
+    const mxd=sorted[0]||0;
+    const second=sorted[1]||0;
+    const onIdx=[];
+    for(let k=0;k<nopt;k++){
+      if(ds[k]>=thr&&ds[k]>=0.55*mxd)onIdx.push(k);
+    }
+    const lettersMarked=onIdx.map(k=>letters[k]).join('');
+    const nearThr=ds.some(v=>Math.abs(v-thr)<0.08);
+    const faintTop=mxd>=(thr*0.65)&&mxd<thr;
+    const closePair=onIdx.length===1&&(mxd-second)<0.12&&second>=(thr*0.7);
+    let kind='ok',reason='';
+    if(onIdx.length>1){
+      kind='dup';
+      reason='Dupla marcação ('+lettersMarked.split('').join(' + ')+')';
+    }else if(onIdx.length===0){
+      if(faintTop||nearThr){
+        kind='doubt';
+        reason='Marcação fraca ou no limite de sensibilidade';
+      }else{
+        kind='blank';
+        reason='Em branco';
+      }
+    }else{
+      if(nearThr||closePair){
+        kind='doubt';
+        reason=closePair?'Diferença pequena entre alternativas':'Leitura próxima do limiar';
+      }else{
+        kind='ok';
+        reason='';
+      }
+    }
+    out.push({
+      letters:lettersMarked,
+      kind,
+      reason,
+      doubt:kind==='doubt',
+      dup:kind==='dup',
+      blank:kind==='blank',
+      border:kind==='doubt',
+      d:ds
+    });
+  }
   return out;
 }
 function rectify(img,H,L,ppm){
@@ -234,7 +303,16 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true;}ca
 const turmaById=id=>DB.turmas.find(t=>t.id===id),avalById=id=>DB.avaliacoes.find(a=>a.id===id);
 const modelFor=n=>n<=20?20:n<=40?40:60;
 function nav(name,p){view=Object.assign({name},p||{});render();window.scrollTo(0,0);}
-function score(av,r){let ok=0,tot=0;for(let q=0;q<av.nq;q++){const k=av.key[q];if(!k)continue;tot++;if(((r.resp||[])[q]||'')===k)ok++;}return{ok,tot};}
+function score(av,r){
+  let ok=0,tot=0;
+  for(let q=0;q<av.nq;q++){
+    const k=av.key[q];if(!k)continue;
+    tot++;
+    const ans=(r.resp||[])[q]||'';
+    if(ans.length===1&&ans===k)ok++;
+  }
+  return{ok,tot};
+}
 function counts(av,t){let c=0,f=0,p=0;for(const a of t.alunos){const r=av.res[a.id];if(!r)p++;else if(r.st==='faltou')f++;else c++;}return{c,f,p};}
 // ---------- dialogs ----------
 function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box">'+html+'</div>';document.body.appendChild(m);return m;}
@@ -268,7 +346,7 @@ function vHome(){
   if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
   for(const t of DB.turmas)h+='<div class="item" data-act="openTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+t.alunos.length+' alunos</div></div>';
   h+='</section><section><h2>Backup dos dados</h2><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
-    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 3c (app instalável) · 16/12</p>'
+    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 3c + 1, 2 e 4</p>'
     +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Imprima o cartão do tamanho indicado (20, 40 ou 60 questões).</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details>';
   return h;}
 function vTurma(){
@@ -281,31 +359,35 @@ function vAvalForm(){
   const a=view.id?avalById(view.id):null;
   let h=topbar(a?'Editar avaliação':'Nova avaliação',a?'aval':'home',a?a.id:null)+'<section>';
   if(!DB.turmas.length&&!a)return h+'<p>Cadastre uma turma antes.</p><button class="btn" data-act="newTurma">Cadastrar turma</button></section>';
+  const curNopt=(a&&a.nopt===4)?4:5;
   h+='<label>Nome da avaliação<input id="anome" type="text" value="'+esc(a?a.nome:'')+'" placeholder="Ex.: Diagnóstica 1"></label>'
    +'<label>Turma<select id="aturma"'+(a?' disabled':'')+'>'+DB.turmas.map(t=>'<option value="'+t.id+'"'+(a&&a.turmaId===t.id?' selected':'')+'>'+esc(t.nome)+'</option>').join('')+'</select></label>'
    +'<label>Data<input id="adata" type="date" value="'+(a?a.data:todayStr())+'"></label>'
-   +'<div class="two"><label>Nº de questões (1 a 60)<input id="anq" type="number" min="1" max="60" inputmode="numeric" value="'+(a?a.nq:10)+'"></label><label>Alternativas<select id="anopt"><option value="5"'+(a&&a.nopt===4?'':' selected')+'>A a E</option><option value="4"'+(a&&a.nopt===4?' selected':'')+'>A a D</option></select></label></div>'
+   +'<div class="two"><label>Nº de questões (1 a 60)<input id="anq" type="number" min="1" max="60" inputmode="numeric" value="'+(a?a.nq:10)+'"></label><label>Alternativas<select id="anopt"><option value="5"'+(curNopt===5?' selected':'')+'>A a E</option><option value="4"'+(curNopt===4?' selected':'')+'>A a D</option></select></label></div>'
    +'<p class="muted" id="amodel"></p>'
    +'<label>Colar gabarito (ex.: ABCDDABC)<input id="akey" type="text" autocapitalize="characters" autocomplete="off" placeholder="opcional"></label>'
    +'<label>Colar descritores (separados por vírgula, espaço ou linha)<textarea id="adesc" rows="2" placeholder="opcional, ex.: D1, D1, D5, D7"></textarea></label>'
    +'<div id="qtab"></div><button class="btn" data-act="saveAval">Salvar avaliação</button></section>';
   return h;}
 function buildQTab(){
-  const n=Math.max(1,Math.min(60,parseInt($('#anq').value)||1)),nopt=+$('#anopt').value;
-  const oldK=[...document.querySelectorAll('.qk')].map(s=>s.value),oldD=[...document.querySelectorAll('.qd')].map(s=>s.value);
-  const key=oldK.length?oldK:form.key,desc=oldD.length?oldD:form.desc;
-  const opts='<option value="">(sem gab.)</option>'+'ABCDE'.slice(0,nopt).split('').map(l=>'<option>'+l+'</option>').join('');
+  const n=Math.max(1,Math.min(60,parseInt($('#anq').value)||1)),nopt=+$('#anopt').value===4?4:5;
+  const allowed=lettersFor(nopt);
+  const oldK=[...document.querySelectorAll('.qk')].map(s=>allowed.includes(s.value)?s.value:'');
+  const oldD=[...document.querySelectorAll('.qd')].map(s=>s.value);
+  const baseK=(oldK.length?oldK:form.key).map(v=>allowed.includes(v)?v:'');
+  const desc=oldD.length?oldD:form.desc;
+  const opts='<option value="">(sem gab.)</option>'+allowed.split('').map(l=>'<option>'+l+'</option>').join('');
   let h='<table class="qt"><tr><th>Q</th><th>Gabarito</th><th>Descritor</th></tr>';
   for(let i=0;i<n;i++)h+='<tr><td>'+(i+1)+'</td><td><select class="qk">'+opts+'</select></td><td><input class="qd" type="text" autocomplete="off"></td></tr>';
   $('#qtab').innerHTML=h+'</table><p class="muted">Questão sem gabarito não entra na nota (anulada).</p>';
-  document.querySelectorAll('.qk').forEach((s,i)=>{if(key[i])s.value=key[i];if(s.value!==(key[i]||''))s.value='';});
+  document.querySelectorAll('.qk').forEach((s,i)=>{s.value=baseK[i]||'';if(!allowed.includes(s.value))s.value='';});
   document.querySelectorAll('.qd').forEach((s,i)=>{s.value=desc[i]||'';});
-  const m=modelFor(n);$('#amodel').textContent='Cartão a imprimir: modelo de '+m+' questões'+(m>n?' (as '+(m-n)+' últimas linhas ficam em branco)':'')+'.';
+  const m=modelFor(n);$('#amodel').textContent='Cartão a imprimir: modelo de '+m+' questões ('+allowed[0]+' a '+allowed[allowed.length-1]+')'+(m>n?' — as '+(m-n)+' últimas linhas ficam em branco':'')+'.';
 }
 function vAval(){
   const av=avalById(view.id),t=turmaById(av.turmaId);if(!t)return topbar('Avaliação','home')+'<p>A turma desta avaliação foi removida.</p>';
   const c=counts(av,t);
-  let h=topbar(av.nome,'home')+'<section><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+' · '+av.nq+' questões</div><div class="muted">Imprima o cartão de <b>'+modelFor(av.nq)+' questões</b>.</div>'
+  let h=topbar(av.nome,'home')+'<section><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+' · '+av.nq+' questões · A–'+(av.nopt===4?'D':'E')+'</div><div class="muted">Imprima o cartão de <b>'+modelFor(av.nq)+' questões</b>.</div>'
    +'<div class="chips"><span>'+c.c+' corrigidos</span><span>'+c.f+' faltaram</span><span>'+c.p+' pendentes</span></div>'
    +'<div class="three"><button class="btn2" data-act="sum">Resumo</button><button class="btn2" data-act="csv">Planilha</button><button class="btn2" data-act="editAval">Editar</button></div></section><section><h2>Alunos</h2><p class="muted">Toque no aluno para fotografar o cartão dele.</p>';
   t.alunos.forEach((a,i)=>{const r=av.res[a.id];let st='<span class="muted">pendente</span>',x='<button class="sm" data-act="faltou" data-id="'+a.id+'">faltou</button>';
@@ -313,50 +395,139 @@ function vAval(){
     else if(r){const s=score(av,r);st='<b class="ok">'+s.ok+'/'+s.tot+'</b>';x='<button class="sm" data-act="limpar" data-id="'+a.id+'">apagar</button>';}
     h+='<div class="al"><span class="nm" data-act="capAluno" data-id="'+a.id+'">'+(i+1)+'. '+esc(a.nome)+'</span><span class="st" data-act="capAluno" data-id="'+a.id+'">'+st+'</span>'+x+'</div>';});
   return h+'</section>';}
+
+function readCounts(av){
+  let ok=0,blank=0,dup=0,doubt=0;
+  for(let q=0;q<av.nq;q++){
+    const st=(cap.sets&&cap.sets[q])?cap.sets[q].kind:((cap.resp[q]||'').length>1?'dup':((cap.resp[q]||'')?'ok':'blank'));
+    if(st==='doubt')doubt++;
+    else if(st==='dup')dup++;
+    else if(st==='blank')blank++;
+    else ok++;
+  }
+  return{ok,blank,dup,doubt};
+}
 function vCap(){
   const av=avalById(view.aval),t=turmaById(av.turmaId),al=t.alunos.find(a=>a.id===view.aluno);
-  let h=topbar('Corrigir','aval',av.id)+'<section><div class="muted">'+esc(av.nome)+'</div><div class="big">'+esc(al.nome)+'</div>';
+  let h=topbar('Corrigir','aval',av.id)+'<section><div class="muted">'+esc(av.nome)+' · A–'+(av.nopt===4?'D':'E')+'</div><div class="big">'+esc(al.nome)+'</div>';
   h+='<label class="btn">Tirar foto do cartão<input class="hid" id="f1" type="file" accept="image/*" capture="environment"></label><label class="btn2">Escolher da galeria<input class="hid" id="f2" type="file" accept="image/*"></label>';
   if(cap&&cap.msg)h+='<p class="warn">'+esc(cap.msg)+'</p>';
   if(cap&&cap.res&&cap.res.ok){
     const s=score(av,{resp:cap.resp});
-    h+='<div class="big">Nota: '+s.ok+' de '+s.tot+'</div><div class="row"><span>Sensibilidade</span><input type="range" id="thr" min="10" max="70" value="'+Math.round(cap.thr*100)+'"><span id="thrv">'+cap.thr.toFixed(2)+'</span></div>'
-     +'<p class="muted">Confira abaixo. Toque numa letra para corrigir a leitura. Laranja = perto do limite ou dupla marcação.</p><div id="ans">'+ansRows(av)+'</div><canvas id="cv"></canvas><button class="btn" data-act="saveCap">Salvar e ir para o próximo</button><button class="btn2" data-act="saveStay">Salvar e voltar à lista</button>';}
+    const rc=readCounts(av);
+    h+='<div class="big">Nota: '+s.ok+' de '+s.tot+'</div>'
+     +'<div class="chips"><span>Lidas: '+rc.ok+'</span><span class="info">Branco: '+rc.blank+'</span><span class="bad">Dupla: '+rc.dup+'</span><span class="warn">Dúvida: '+rc.doubt+'</span></div>';
+    if(rc.doubt>0){
+      h+='<div class="alert"><b>Revisão manual recomendada:</b> '+rc.doubt+' questão(ões) ficaram em <b>Dúvida</b>. Confira as linhas marcadas em laranja abaixo antes de salvar.</div>';
+    }
+    h+='<div class="row"><span>Sensibilidade</span><input type="range" id="thr" min="10" max="70" value="'+Math.round(cap.thr*100)+'"><span id="thrv">'+cap.thr.toFixed(2)+'</span></div>'
+     +'<p class="muted">Toque numa letra para definir ou corrigir a resposta. <b>Dúvida</b> = leitura incerta; <b>Dupla</b> = mais de uma letra; <b>Branco</b> = sem marcação.</p><div id="ans">'+ansRows(av)+'</div><canvas id="cv"></canvas><button class="btn" data-act="saveCap">Salvar e ir para o próximo</button><button class="btn2" data-act="saveStay">Salvar e voltar à lista</button>';}
   return h+'</section>';}
 function ansRows(av){
-  let h='';const letters='ABCDE'.slice(0,av.nopt).split('');
-  for(let q=0;q<av.nq;q++){const v=cap.resp[q]||'',k=av.key[q]||'',dup=v.length>1,bd=cap.sets[q].border;
-    h+='<div class="qr'+(dup||bd?' flag':'')+'"><span class="qn">'+(q+1)+'</span>'+letters.map(l=>'<button class="ch'+(v.includes(l)?' on':'')+(k===l?' key':'')+'" data-act="pick" data-q="'+q+'" data-l="'+l+'">'+l+'</button>').join('')+'<span class="mk">'+(!k?'':(v===k?'<b class="ok">✓</b>':'<b class="bad">✗</b>'))+'</span></div>';}
+  let h='';const letters=lettersFor(av.nopt).split('');
+  for(let q=0;q<av.nq;q++){
+    const v=cap.resp[q]||'',k=av.key[q]||'';
+    const info=cap.sets[q]||{kind:v.length>1?'dup':(v?'ok':'blank'),reason:''};
+    const cls=info.kind==='doubt'?' flag-doubt':info.kind==='dup'?' flag-dup':info.kind==='blank'?' flag-blank':'';
+    const badge=info.kind==='doubt'?'<span class="tag warn">Dúvida</span>'
+      :info.kind==='dup'?'<span class="tag bad">Dupla</span>'
+      :info.kind==='blank'?'<span class="tag info">Branco</span>':'';
+    const mark=!k?'':(v.length===1&&v===k?'<b class="ok">✓</b>':(info.kind==='blank'?'<span class="muted">—</span>':'<b class="bad">✗</b>'));
+    h+='<div class="qr'+cls+'" title="'+esc(info.reason||'')+'"><span class="qn">'+(q+1)+'</span>'+letters.map(l=>'<button class="ch'+(v.includes(l)?' on':'')+(k===l?' key':'')+'" data-act="pick" data-q="'+q+'" data-l="'+l+'">'+l+'</button>').join('')+badge+'<span class="mk">'+mark+'</span></div>';
+  }
   return h;}
 function drawOverlay(){
   const av=avalById(view.aval),L=cap.L,cv=$('#cv');if(!cv)return;const ppm=3;
   cv.width=cap.rc.width;cv.height=cap.rc.height;const x=cv.getContext('2d');x.putImageData(cap.rc,0,0);x.lineWidth=2;
-  for(const b of cap.res.bubbles){const used=b.row<av.nq,on=used&&(cap.resp[b.row]||'').includes(L.letters[b.col]);
+  for(const b of cap.res.bubbles){
+    const inRange=b.row<av.nq&&b.col<av.nopt;
+    const on=inRange&&(cap.resp[b.row]||'').includes(L.letters[b.col]);
+    const isDoubt=inRange&&cap.sets&&cap.sets[b.row]&&cap.sets[b.row].kind==='doubt';
     x.beginPath();x.arc(b.x*ppm,b.y*ppm,L.r*ppm,0,6.2832);
-    if(on){x.fillStyle='rgba(0,170,80,.35)';x.fill();x.strokeStyle='#0a8a45';}else x.strokeStyle=used?'rgba(120,120,120,.5)':'rgba(120,120,120,.2)';
-    x.stroke();}}
+    if(on){x.fillStyle='rgba(0,170,80,.35)';x.fill();x.strokeStyle='#0a8a45';}
+    else if(isDoubt){x.strokeStyle='#d98200';}
+    else x.strokeStyle=inRange?'rgba(120,120,120,.5)':'rgba(120,120,120,.15)';
+    x.stroke();
+  }}
+
 function vSum(){
   const av=avalById(view.id),t=turmaById(av.turmaId),st=stats(av,t);
+  const letters=lettersFor(av.nopt).split('');
   let h=topbar('Resumo','aval',av.id)+'<section><b>'+esc(av.nome)+'</b><div class="muted">'+esc(t.nome)+' · '+st.n+' corrigidos · '+st.falt+' faltaram</div>';
   if(!st.n)return h+'<p>Ainda não há cartões corrigidos.</p></section>';
   h+='<div class="chips"><span>Média: '+st.media.toFixed(1)+' de '+st.tot+'</span><span>Maior: '+st.max+'</span><span>Menor: '+st.min+'</span></div></section>';
-  h+='<section><h2>Por questão</h2><p class="muted">% de alunos que marcaram cada alternativa. Verde = gabarito. Laranja = distrator mais marcado.</p><div class="scroll"><table class="sm"><tr><th>Q</th><th>Desc.</th><th>Gab</th><th>%</th>'+'ABCDE'.slice(0,av.nopt).split('').map(l=>'<th>'+l+'</th>').join('')+'<th>—</th></tr>';
-  st.q.forEach((o,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+esc(o.desc)+'</td><td>'+(o.key||'-')+'</td><td><b>'+(o.key?Math.round(o.acerto*100):'-')+'</b></td>';
-    'ABCDE'.slice(0,av.nopt).split('').forEach(l=>{const p=o.cnt[l]/st.n,isK=l===o.key,isD=l===o.top;h+='<td style="background:'+(isK?'rgba(0,150,70,':isD?'rgba(230,130,0,':'rgba(120,120,120,')+(0.08+p*0.6).toFixed(2)+')">'+(p?Math.round(p*100):'')+'</td>';});
-    h+='<td>'+(o.blank?Math.round(o.blank/st.n*100):'')+'</td></tr>';});
-  h+='</table></div></section>';
-  if(st.desc.length){h+='<section><h2>Por descritor</h2><table class="sm"><tr><th>Descritor</th><th>Questões</th><th>% acerto</th></tr>'+st.desc.map(d=>'<tr><td>'+esc(d.nome)+'</td><td>'+d.qs.join(', ')+'</td><td><b>'+Math.round(d.acerto*100)+'</b></td></tr>').join('')+'</table></section>';}
+
+  h+='<section><h2>Gráfico de acerto por questão</h2><p class="muted">Verde ≥ 70% · Amarelo 40%–69% · Vermelho &lt; 40% · Cinza = sem gabarito</p>';
+  st.q.forEach((o,i)=>{
+    const hasKey=!!o.key;
+    const pct=hasKey?Math.round(o.acerto*100):0;
+    const barColor=!hasKey?'#8a8a84':pct>=70?'#1a6b4a':pct>=40?'#c98200':'#b3261e';
+    h+='<div class="bar-row"><b>Q'+(i+1)+'</b><div class="bar-track"><div class="bar-fill" style="width:'+(hasKey?pct:100)+'%;background:'+barColor+'"></div></div><span class="r">'+(hasKey?pct+'%':'—')+'</span></div>';
+  });
+  h+='</section>';
+
+  h+='<section><h2>Detalhe por questão</h2><p class="muted">Distribuição das alternativas, distrator mais marcado e alunos por resposta.</p>';
+  st.q.forEach((o,i)=>{
+    const pctAcerto=o.key?Math.round(o.acerto*100)+'%':'sem gabarito';
+    const distTxt=o.top?o.top+' ('+o.cnt[o.top]+' aluno'+(o.cnt[o.top]===1?'':'s')+')':'nenhum';
+    h+='<div class="q-detail"><div class="q-head"><b>Questão '+(i+1)+'</b><span>Gab: <b>'+(o.key||'-')+'</b> · Acerto: <b>'+pctAcerto+'</b> · Distrator principal: <b>'+distTxt+'</b></span></div>';
+    h+='<div class="scroll"><table class="sm"><tr><th>Alt.</th><th>Alunos</th><th>%</th></tr>';
+    letters.forEach(l=>{
+      const qtd=o.cnt[l]||0;
+      const pct=st.n?Math.round(qtd/st.n*100):0;
+      const isKey=l===o.key;
+      const isTop=l===o.top;
+      const lbl=isKey?l+' (gab.)':isTop?l+' (distrator)':l;
+      h+='<tr><td><b>'+esc(lbl)+'</b></td><td>'+qtd+'</td><td>'+pct+'%</td></tr>';
+    });
+    h+='<tr><td>Branco / dupla</td><td>'+(o.blank+o.dup)+'</td><td>'+Math.round((o.blank+o.dup)/st.n*100)+'%</td></tr>';
+    h+='</table></div>';
+    const byAns=Object.entries(o.groups).map(([ans,names])=>{
+      const tag=ans==='__BLANK__'?'Branco':ans.length>1?'Dupla ('+ans+')':ans;
+      return '<b>'+esc(tag)+':</b> '+esc(names.join(', '));
+    });
+    h+='<div class="q-stu">'+(byAns.length?byAns.join(' · '):'Sem respostas registradas')+'</div></div>';
+  });
+  h+='</section>';
   return h+'<section><button class="btn2" data-act="csv">Exportar planilha (CSV)</button></section>';}
+
 function stats(av,t){
-  const rs=t.alunos.map(a=>av.res[a.id]).filter(r=>r&&r.st==='ok'),n=rs.length,falt=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='faltou').length;
-  const notas=rs.map(r=>score(av,r).ok),tot=score(av,{resp:[]}).tot;
-  const q=[];for(let i=0;i<av.nq;i++){const cnt={A:0,B:0,C:0,D:0,E:0};let blank=0,ok=0;
-    for(const r of rs){const v=(r.resp||[])[i]||'';if(!v)blank++;else if(v.length===1)cnt[v]++;else blank++;if(av.key[i]&&v===av.key[i])ok++;}
-    let top=null,tm=0;for(const l of 'ABCDE'){if(l!==av.key[i]&&cnt[l]>tm){tm=cnt[l];top=l;}}
-    q.push({key:av.key[i]||'',desc:av.desc[i]||'',cnt,blank,acerto:n?ok/n:0,top});}
-  const g={};q.forEach((o,i)=>{const d=(o.desc||'').trim();if(!d||!o.key)return;const k=d.toUpperCase();(g[k]=g[k]||{nome:d,qs:[],ok:0,tot:0});g[k].qs.push(i+1);g[k].ok+=o.acerto*n;g[k].tot+=n;});
-  const desc=Object.values(g).map(d=>({nome:d.nome,qs:d.qs,acerto:d.tot?d.ok/d.tot:0})).sort((a,b)=>a.acerto-b.acerto);
-  return{n,falt,tot,media:n?notas.reduce((a,b)=>a+b,0)/n:0,max:n?Math.max(...notas):0,min:n?Math.min(...notas):0,q,desc};}
+  const nopt=av.nopt===4?4:5;
+  const letters=lettersFor(nopt).split('');
+  const alunosCorrigidos=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='ok');
+  const n=alunosCorrigidos.length;
+  const falt=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='faltou').length;
+  const notas=alunosCorrigidos.map(a=>score(av,av.res[a.id]).ok);
+  const tot=score(av,{resp:[]}).tot;
+  const q=[];
+  for(let i=0;i<av.nq;i++){
+    const cnt={};letters.forEach(l=>cnt[l]=0);
+    let blank=0,dup=0,ok=0;
+    const groups={};
+    for(const a of alunosCorrigidos){
+      const r=av.res[a.id];
+      const raw=(r.resp||[])[i]||'';
+      const v=raw.split('').filter(ch=>letters.includes(ch)).join('');
+      if(!v){
+        blank++;
+        (groups['__BLANK__']=groups['__BLANK__']||[]).push(a.nome);
+      }else if(v.length===1){
+        cnt[v]=(cnt[v]||0)+1;
+        (groups[v]=groups[v]||[]).push(a.nome);
+      }else{
+        dup++;
+        (groups[v]=groups[v]||[]).push(a.nome);
+      }
+      if(av.key[i]&&v.length===1&&v===av.key[i])ok++;
+    }
+    let top=null,tm=0;
+    for(const l of letters){
+      if(l!==av.key[i]&&cnt[l]>tm){tm=cnt[l];top=l;}
+    }
+    q.push({key:av.key[i]||'',desc:av.desc[i]||'',cnt,blank,dup,acerto:n?ok/n:0,top,groups});
+  }
+  return{n,falt,tot,media:n?notas.reduce((a,b)=>a+b,0)/n:0,max:n?Math.max(...notas):0,min:n?Math.min(...notas):0,q};}
+
 function csvAval(av,t){
   const q=av.nq,cell=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
   const rows=[['Aluno','Status','Acertos','Questões pontuadas','Percentual']];for(let i=0;i<q;i++)rows[0].push('Q'+(i+1));
@@ -364,7 +535,7 @@ function csvAval(av,t){
   for(const a of t.alunos){const r=av.res[a.id];if(!r){rows.push([a.nome,'pendente']);continue;}
     if(r.st==='faltou'){rows.push([a.nome,'faltou']);continue;}
     const s=score(av,r),row=[a.nome,'corrigido',s.ok,s.tot,s.tot?Math.round(s.ok/s.tot*100):''];for(let i=0;i<q;i++)row.push((r.resp||[])[i]||'');rows.push(row);}
-  return '﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n');}
+  return '\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n');}
 function backupText(){return JSON.stringify(Object.assign({app:'cartao-resposta',exportadoEm:new Date().toISOString()},DB));}
 function validateBackup(o){
   if(!o||typeof o!=='object'||Array.isArray(o))return 'o arquivo não é um backup deste aplicativo.';
@@ -406,9 +577,11 @@ const acts={
   delAluno(el){const t=turmaById(view.id),a=t.alunos.find(x=>x.id===el.dataset.id);confirmBox('Remover '+a.nome+'? As correções dele serão apagadas.','Remover',()=>{t.alunos=t.alunos.filter(x=>x.id!==a.id);DB.avaliacoes.forEach(av=>{delete av.res[a.id];});save();render();});},
   delTurma(){const t=turmaById(view.id);confirmBox('Excluir a turma '+t.nome+' e as avaliações dela?','Excluir',()=>{DB.avaliacoes=DB.avaliacoes.filter(a=>a.turmaId!==t.id);DB.turmas=DB.turmas.filter(x=>x.id!==t.id);save();nav('home');});},
   saveAval(){
-    const nome=$('#anome').value.trim(),nq=parseInt($('#anq').value),nopt=+$('#anopt').value;
+    const nome=$('#anome').value.trim(),nq=parseInt($('#anq').value),nopt=+$('#anopt').value===4?4:5;
     if(!nome){toast('Digite o nome da avaliação');return;}if(!(nq>=1&&nq<=60)){toast('Questões: de 1 a 60');return;}
-    const key=[...document.querySelectorAll('.qk')].map(s=>s.value),desc=[...document.querySelectorAll('.qd')].map(s=>s.value.trim());
+    const allowed=lettersFor(nopt);
+    const key=[...document.querySelectorAll('.qk')].map(s=>allowed.includes(s.value)?s.value:'');
+    const desc=[...document.querySelectorAll('.qd')].map(s=>s.value.trim());
     let a=view.id?avalById(view.id):null;
     if(!a){a={id:uid(),turmaId:$('#aturma').value,res:{}};DB.avaliacoes.push(a);}
     Object.assign(a,{nome,data:$('#adata').value||todayStr(),nq,nopt,key,desc});save();toast('Avaliação salva');nav('aval',{id:a.id});},
@@ -419,7 +592,25 @@ const acts={
   async csv(){const av=avalById(view.id),t=turmaById(av.turmaId),text=csvAval(av,t),name=(av.nome+' '+t.nome).replace(/[^\w\-]+/g,'_')+'.csv';
     const m=modal('<h2>Planilha</h2><p class="muted">Abra no Google Planilhas ou no Excel.</p><div class="btns col"><button class="btn" data-x="share">Compartilhar / salvar arquivo</button><button class="btn2" data-x="copy">Copiar como texto</button><button class="btn2" data-x="ok">Fechar</button></div>');
     m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(!x)return;if(x==='ok')m.remove();if(x==='share'){await sendFile(name,text,'text/csv');}if(x==='copy'){await copyText(text,'Planilha (CSV)');}});},
-  pick(el){const av=avalById(cap.aval),q=+el.dataset.q,l=el.dataset.l;cap.resp[q]=cap.resp[q]===l?'':l;cap.sets[q].border=false;cap.edited=true;render();},
+  pick(el){
+    const av=avalById(cap.aval),q=+el.dataset.q,l=el.dataset.l;
+    const allowed=lettersFor(av.nopt===4?4:5);
+    if(!allowed.includes(l))return;
+    cap.resp[q]=cap.resp[q]===l?'':l;
+    const cur=cap.resp[q]||'';
+    cap.sets[q]={
+      letters:cur,
+      kind:cur?'ok':'blank',
+      reason:'',
+      doubt:false,
+      dup:false,
+      blank:!cur,
+      border:false,
+      d:cap.sets[q]?cap.sets[q].d:[]
+    };
+    cap.edited=true;
+    render();
+  },
   saveCap(){doSave(true);},saveStay(){doSave(false);},
   bkShare(){const name='backup-cartao-'+todayStr()+'.txt';const text=backupText();
     const done=()=>{DB.lastBackup=Date.now();save();render();};
@@ -448,23 +639,42 @@ const acts={
     m.addEventListener('click',e=>{const x=e.target.dataset.x;if(x==='no')m.remove();if(x==='go')apply(m.querySelector('#bkt').value);});
     m.addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files[0]){const r=new FileReader();r.onload=()=>apply(String(r.result));r.readAsText(e.target.files[0]);}});}
 };
-function doSave(next){
+function commitCap(next){
   const av=avalById(cap.aval),t=turmaById(av.turmaId);
-  av.res[view.aluno]={st:'ok',resp:cap.resp.slice(0,av.nq).map(v=>v||'')};save();
+  const allowed=lettersFor(av.nopt===4?4:5);
+  const cleanResp=cap.resp.slice(0,av.nq).map(v=>String(v||'').split('').filter(ch=>allowed.includes(ch)).join(''));
+  av.res[view.aluno]={st:'ok',resp:cleanResp};save();
   const idx=t.alunos.findIndex(a=>a.id===view.aluno);let nx=null;
   if(next){for(let k=1;k<=t.alunos.length;k++){const a=t.alunos[(idx+k)%t.alunos.length];if(!av.res[a.id]){nx=a;break;}}}
-  cap=null;toast('Salvo');if(nx&&nx.id!==view.aluno)nav('cap',{aval:av.id,aluno:nx.id});else nav('aval',{id:av.id});}
+  cap=null;toast('Salvo');if(nx&&nx.id!==view.aluno)nav('cap',{aval:av.id,aluno:nx.id});else nav('aval',{id:av.id});
+}
+function doSave(next){
+  const av=avalById(cap.aval);
+  const doubts=[];
+  for(let q=0;q<av.nq;q++){
+    if(cap.sets&&cap.sets[q]&&cap.sets[q].kind==='doubt')doubts.push(q+1);
+  }
+  if(doubts.length){
+    confirmBox('Ainda há questão(ões) em dúvida para revisão manual: Q'+doubts.join(', Q')+'. Salvar mesmo assim?','Salvar mesmo assim',()=>commitCap(next));
+    return;
+  }
+  commitCap(next);
+}
 function loadBitmap(file){return new Promise((ok,err)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{
   const m=2000,k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok(x.getImageData(0,0,w,h));};
   im.onerror=()=>err(new Error('img'));im.src=u;});}
 function applyRead(img){
-  const av=avalById(view.aval),L=makeLayout(modelFor(av.nq));
+  const av=avalById(view.aval),nopt=av.nopt===4?4:5,L=makeLayout(modelFor(av.nq),nopt);
   cap={aval:av.id,L,thr:cap&&cap.thr||0.25,msg:'',res:null};
   let res;try{res=analyze(img,L);}catch(e){res={ok:false};}
   if(!res.ok){cap.msg='Não achei os 4 quadrados pretos dos cantos. Fotografe o cartão inteiro, de cima, com boa luz e sem cortar os cantos. Confira se o cartão é o modelo de '+modelFor(av.nq)+' questões.';render();return;}
   cap.res=res;cap.img=img;cap.rc=rectify(img,res.H,L,3);recompute();render();}
-function recompute(){const av=avalById(cap.aval);cap.sets=decideSets(cap.res,cap.L,cap.thr,av.nq);cap.resp=cap.sets.map(s=>s.letters);}
+function recompute(){
+  const av=avalById(cap.aval);
+  cap.sets=decideSets(cap.res,cap.L,cap.thr,av.nq);
+  cap.resp=cap.sets.map(s=>s.letters);
+}
 async function onPhoto(file){
   cap=cap||{};cap.msg='Lendo...';render();
   try{const img=await loadBitmap(file);setTimeout(()=>applyRead(img),30);}catch(e){cap.msg='Não consegui abrir essa imagem.';render();}}
@@ -475,7 +685,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#app').addEventListener('change',e=>{
     if(e.target.id==='f1'||e.target.id==='f2'){const f=e.target.files&&e.target.files[0];if(f){onPhoto(f);}e.target.value='';}
     if(e.target.id==='anq'||e.target.id==='anopt')buildQTab();
-    if(e.target.id==='akey'){const s=e.target.value.toUpperCase().replace(/[^A-E]/g,'');document.querySelectorAll('.qk').forEach((sel,i)=>{sel.value=s[i]||'';if(sel.value!==(s[i]||''))sel.value='';});}
+    if(e.target.id==='akey'){
+      const nopt=+$('#anopt').value===4?4:5;
+      const chars=sanitizeKey(e.target.value,nopt);
+      document.querySelectorAll('.qk').forEach((sel,i)=>{sel.value=chars[i]||'';});
+    }
     if(e.target.id==='adesc'){const parts=e.target.value.split(/[\n,;\s]+/).filter(Boolean);document.querySelectorAll('.qd').forEach((inp,i)=>{if(parts[i])inp.value=parts[i];});}
   });
   $('#app').addEventListener('input',e=>{
