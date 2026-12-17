@@ -1,49 +1,82 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão-resposta</title>
-<meta name="theme-color" content="#1a6b4a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartão"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartão"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--ac:#1a6b4a;--ln:#dcdcd5;--card:#fff;--bad:#b3261e;--wn:#b36b00}
-@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ececE6;--mut:#9a9a93;--ac:#5fc79a;--ln:#33332f;--card:#201f1d;--bad:#ff8a80;--wn:#ffb74d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+:root{--bg:#f2f2f7;--fg:#1c1c1e;--mut:#636368;--ac:#0a64d8;--acFill:#0a64d8;--acTint:rgba(10,100,216,.10);--ln:#e3e3e8;--card:#fff;--cardln:rgba(0,0,0,.04);--field:#f2f2f7;--track:#e8e8ee;--ok:#1a7f37;--bad:#b3261e;--badTint:rgba(179,38,30,.09);--wn:#9a5b00;--wnTint:rgba(230,140,0,.14);--shadow:0 1px 4px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#fff;--mut:#aeaeb2;--ac:#409cff;--acFill:#0a64d8;--acTint:rgba(64,156,255,.18);--ln:#38383a;--card:#1c1c1e;--cardln:rgba(255,255,255,.07);--field:#2c2c2e;--track:#2c2c2e;--ok:#30d158;--bad:#ff8a80;--badTint:rgba(255,69,58,.16);--wn:#ffb74d;--wnTint:rgba(255,159,10,.18);--shadow:none}}
+@media (prefers-contrast:more){:root{--mut:#48484c;--ln:#c7c7cc}}
+html{font-size:17px}
+html[data-font="grande"]{font-size:19px}
+html[data-font="muito"]{font-size:21px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button,input,select,textarea{font:inherit;color:inherit}
-#app{max-width:600px;margin:0 auto;padding:14px 14px 60px}h1{font-size:22px;margin:6px 0 10px}h2{font-size:15px;margin:0 0 8px}
-section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:0 0 14px}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.hd h2{margin:0}
-.item,.al{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--ln)}.item{cursor:pointer}.al .nm{flex:1;cursor:pointer}.al .st{min-width:62px;text-align:right;cursor:pointer}
-.r{text-align:right;font-size:12px}.muted{color:var(--mut);font-size:13px}.ok{color:var(--ac)}.bad{color:var(--bad)}.warn{color:var(--wn);font-weight:600}
-label{display:block;font-size:13px;color:var(--mut);margin:0 0 10px}label input,label select,label textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:16px}
-.btn,.btn2,button.btn,button.btn2{display:block;width:100%;text-align:center;border-radius:10px;padding:12px;margin:0 0 8px;cursor:pointer;font-weight:600;border:1px solid var(--ln);background:none;color:var(--fg)}
-.btn{background:var(--ac);color:#fff;border-color:var(--ac)}.danger{color:var(--bad)}.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
-.sm{border:1px solid var(--ln);background:none;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}button.sm.danger{color:var(--bad)}
-.top{display:flex;align-items:center;gap:10px;margin:0 0 12px}.back{border:0;background:none;color:var(--ac);font-size:17px;padding:4px 0;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;font-size:13px}
-.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.three .btn2{margin:0;padding:10px 4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.big{font-size:22px;font-weight:700;margin:6px 0 10px}.row{display:flex;align-items:center;gap:10px;margin:6px 0}.row input{flex:1}
+button{transition:opacity .18s,background-color .18s,transform .18s}
+button:active,.item:active,.al2.click:active,.bar:active,.drow:active{opacity:.62}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.ico{flex:none;vertical-align:-.28em}
+#app{max-width:620px;margin:0 auto;padding:1.18rem 1rem calc(3.6rem + env(safe-area-inset-bottom))}
+h1{font-size:1.76rem;line-height:1.15;letter-spacing:-.02em;margin:.2rem 0 .9rem}
+h2{font-size:1.18rem;line-height:1.3;font-weight:700;margin:1rem 0 .55rem}
+section{background:var(--card);border:1px solid var(--cardln);border-radius:1.06rem;padding:1.06rem;margin:0 0 .94rem;box-shadow:var(--shadow)}
+section>h2:first-child,.hd h2{margin-top:0}
+.secH{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 .55rem}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.35rem}.hd h2{margin:0}
+.item,.al{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:3.3rem;padding:.7rem 0;border-top:1px solid var(--ln)}.item{cursor:pointer}.al .nm{flex:1;cursor:pointer;padding:.55rem 0}.al .st{min-width:3.9rem;text-align:right;cursor:pointer;font-variant-numeric:tabular-nums}
+.chev{color:var(--mut);flex:none;display:flex}
+.r{text-align:right;font-size:.88rem;font-variant-numeric:tabular-nums}.muted{color:var(--mut);font-size:.88rem}.note{color:var(--mut);font-size:.76rem}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--wn);font-weight:600}
+label{display:block;font-size:.88rem;font-weight:600;margin:0 0 .85rem}label input,label select,label textarea{display:block;width:100%;margin-top:.35rem;min-height:3rem;padding:.7rem .8rem;border:1px solid transparent;border-radius:.7rem;background:var(--field);font-size:1rem;font-weight:400}
+label textarea{min-height:0;line-height:1.45}
+label input:focus,label select:focus,label textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acTint)}
+.btn,.btn2,button.btn,button.btn2{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:3.06rem;text-align:center;border-radius:.82rem;padding:.8rem 1rem;margin:0 0 .6rem;cursor:pointer;font-size:1rem;font-weight:600;border:1px solid transparent;background:var(--acTint);color:var(--ac)}
+.btn{background:var(--acFill);color:#fff}.danger{color:var(--bad)}.btn.danger{background:var(--bad);color:#fff}.btn2.danger{background:var(--badTint);color:var(--bad)}
+label.btn,label.btn2{margin:0 0 .6rem}
+.sm{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.59rem;border:1px solid transparent;background:var(--acTint);color:var(--ac);border-radius:.65rem;padding:.55rem .8rem;font-size:.88rem;font-weight:600;cursor:pointer}button.sm.danger{color:var(--bad);background:var(--badTint)}
+.top{display:flex;align-items:center;gap:.5rem;margin:0 0 .7rem}.top b{font-size:1.06rem}
+.back{display:inline-flex;align-items:center;gap:.1rem;min-height:2.59rem;border:0;background:none;color:var(--ac);font-size:1rem;font-weight:500;padding:.55rem .7rem .55rem 0;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.chips span{display:inline-flex;align-items:center;min-height:2.35rem;background:var(--field);border-radius:999px;padding:.45rem .85rem;font-size:.88rem;font-variant-numeric:tabular-nums}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}.three .btn2{margin:0;padding:.8rem .3rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.big{font-size:2.24rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:.35rem 0 .6rem;font-variant-numeric:tabular-nums}
+.bigName{font-size:1.65rem;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:.2rem 0 .7rem}
+.row{display:flex;align-items:center;gap:.6rem;margin:.5rem 0}.row input{flex:1;min-height:2.59rem}
 .hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.qr{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--ln)}.qr.flag{background:rgba(230,140,0,.12)}.qn{width:26px;font-weight:600;font-size:14px}.mk{width:22px;text-align:center}
-.ch{width:40px;height:36px;border:1px solid var(--ln);background:none;border-radius:8px;font-weight:600;cursor:pointer}.ch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.ch.key:not(.on){border-color:var(--ac);color:var(--ac)}
-canvas{width:100%;height:auto;border:1px solid var(--ln);border-radius:8px;margin:10px 0}
-table{border-collapse:collapse;width:100%}td,th{padding:5px 6px;border-bottom:1px solid var(--ln);text-align:center}.qt td:nth-child(3) input{width:100%;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--bg)}.qt select{padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--bg)}
-table.sm{font-size:12px;border:0;padding:0;cursor:default}.scroll{overflow-x:auto}
-.alert{background:rgba(230,140,0,.15);border:1px solid var(--wn);border-radius:10px;padding:10px;margin:0 0 12px;font-size:14px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.box{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
-.btns{display:flex;gap:8px}.btns .btn,.btns .btn2{margin:0}.btns.col{flex-direction:column}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:20;font-size:14px}
-details{margin:0 0 20px}pre{overflow:auto}
-
-.qw.flag{background:rgba(230,140,0,.12);border-radius:8px}.qnote{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:2px 4px 8px}
-
-.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:4px 0}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.bar{display:flex;align-items:center;gap:8px;padding:6px 2px;border-top:1px solid var(--ln);cursor:pointer}.bar.open{background:rgba(120,120,120,.08)}.bq{width:34px;font-weight:600;font-size:13px}.bt{flex:1;height:16px;background:var(--bg);border:1px solid var(--ln);border-radius:5px;overflow:hidden;display:block}.bf{display:block;height:100%}.bp{width:60px;text-align:right;font-size:13px}
-.qd2{padding:8px 4px 12px;border-top:1px dashed var(--ln)}.dt td{text-align:left;vertical-align:top}.dt tr.kk{background:rgba(0,150,70,.1)}.who{font-size:12px;color:var(--mut)}.dis{margin:4px 0 0 18px;padding:0;font-size:13px}
-
-.pieRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pie{width:150px;height:150px;flex:none}.pieLeg{font-size:13px;display:grid;gap:5px}.pieLeg i,.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.ln{width:100%;height:auto;display:block;margin:6px 0 2px}
-.al2{display:grid;grid-template-columns:minmax(80px,1.2fr) 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:14px}.al2 .ab{height:12px;background:var(--bg);border:1px solid var(--ln);border-radius:5px;overflow:hidden;display:block}.al2 .ab span{display:block;height:100%}.al2 .av{font-size:13px;text-align:right;white-space:nowrap}
-table.full td{line-height:1.15;min-width:44px;padding:4px 6px}table.full .pc{font-size:11px;color:var(--mut)}
-
-.drow{cursor:pointer}.drow.open{background:rgba(120,120,120,.08)}.drow .al2{border-top:1px solid var(--ln)}
-</style></head><body><div id="app"></div>
+.qr{display:flex;align-items:center;gap:.45rem;padding:.4rem 0;border-top:1px solid var(--ln)}.qw.flag{background:var(--wnTint);border-radius:.7rem;padding:0 .4rem}.qn{width:1.7rem;font-weight:700;font-size:.94rem;font-variant-numeric:tabular-nums}.mk{width:1.5rem;text-align:center;font-size:1.06rem}
+.ch{width:2.82rem;height:2.82rem;flex:none;border:1.5px solid var(--ln);background:var(--card);border-radius:.7rem;font-size:1.06rem;font-weight:700;cursor:pointer}.ch.on{background:var(--acFill);color:#fff;border-color:var(--acFill)}.ch.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.qnote{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.88rem;padding:.2rem .2rem .7rem}
+canvas{width:100%;height:auto;border:1px solid var(--ln);border-radius:.82rem;margin:.7rem 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.5rem .4rem;border-bottom:1px solid var(--ln);text-align:center}
+.qt td:nth-child(3) input{width:100%;min-height:2.59rem;padding:.55rem .6rem;border:1px solid transparent;border-radius:.6rem;background:var(--field);font-size:1rem}
+.qt select{min-height:2.59rem;padding:.55rem .6rem;border:1px solid transparent;border-radius:.6rem;background:var(--field);font-size:1rem}
+table.sm{font-size:.82rem;border:0;padding:0;cursor:default}.scroll{overflow-x:auto}
+.alert{display:flex;gap:.6rem;align-items:flex-start;background:var(--wnTint);border-radius:.82rem;padding:.85rem .95rem;margin:0 0 .8rem;font-size:.94rem;line-height:1.45}.alert .ico{color:var(--wn);margin-top:.12rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.box{background:var(--card);border-radius:1.3rem 1.3rem 0 0;padding:1.2rem 1.06rem calc(1.2rem + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:sheetUp .22s ease-out}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:640px){.modal{align-items:center;padding:1rem}.box{border-radius:1.3rem;padding-bottom:1.2rem}}
+.box h2{margin-top:0}
+.box textarea{width:100%;padding:.7rem .8rem;border:1px solid transparent;border-radius:.7rem;background:var(--field);font-size:1rem;margin:0 0 .8rem}
+.btns{display:flex;gap:.6rem}.btns .btn,.btns .btn2{margin:0}.btns.col{flex-direction:column}
+.toast{position:fixed;bottom:calc(1.5rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;padding:.7rem 1.15rem;border-radius:999px;z-index:20;font-size:.94rem;font-weight:600;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+details{margin:0 0 1.2rem}summary{min-height:2.59rem;display:flex;align-items:center;cursor:pointer;font-weight:600}pre{overflow:auto}
+.empty{text-align:center;color:var(--mut);padding:1.1rem .6rem}.empty .ico{color:var(--mut);opacity:.55}.empty p{margin:.55rem 0 .8rem}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.2rem;background:var(--track);border-radius:.76rem;padding:.2rem}
+.seg button{min-height:2.59rem;border:0;border-radius:.6rem;background:none;color:var(--fg);font-size:.94rem;font-weight:500;cursor:pointer;padding:.55rem .3rem}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.76rem;color:var(--mut);margin:.35rem 0}.leg i{display:inline-block;width:.68rem;height:.68rem;border-radius:.22rem;margin-right:.3rem;vertical-align:-.05rem}
+.bar{display:flex;align-items:center;gap:.6rem;min-height:2.82rem;padding:.45rem .15rem;border-top:1px solid var(--ln);cursor:pointer;font-variant-numeric:tabular-nums}.bar.open{background:var(--acTint);border-radius:.6rem}.bq{width:2.2rem;font-weight:700;font-size:.88rem}.bt{flex:1;height:.88rem;background:var(--track);border-radius:999px;overflow:hidden;display:block}.bf{display:block;height:100%;border-radius:999px}.bp{min-width:3.6rem;text-align:right;font-size:.94rem}
+.qd2{padding:.6rem .25rem .9rem;border-top:1px dashed var(--ln)}.dt td{text-align:left;vertical-align:top}.dt tr.kk{background:rgba(46,125,50,.12)}.who{font-size:.76rem;color:var(--mut)}.dis{margin:.3rem 0 0 1.2rem;padding:0;font-size:.94rem}
+.pieRow{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.pie{width:8.8rem;height:8.8rem;flex:none}.pieLeg{font-size:.94rem;display:grid;gap:.4rem;font-variant-numeric:tabular-nums}.pieLeg i,.sw{display:inline-block;width:.68rem;height:.68rem;border-radius:.22rem;margin-right:.4rem;vertical-align:-.05rem}
+.ln{width:100%;height:auto;display:block;margin:.4rem 0 .15rem}
+.al2{display:grid;grid-template-columns:minmax(4.7rem,1.2fr) 1fr auto;gap:.6rem;align-items:center;min-height:2.82rem;padding:.45rem 0;border-top:1px solid var(--ln);font-size:.94rem;font-variant-numeric:tabular-nums}.al2 .ab{height:.82rem;background:var(--track);border-radius:999px;overflow:hidden;display:block}.al2 .ab span{display:block;height:100%;border-radius:999px}.al2 .av{font-size:.94rem;text-align:right;white-space:nowrap}
+table.full td{line-height:1.2;min-width:2.7rem;padding:.4rem .35rem}table.full .pc{font-size:.76rem;color:var(--mut)}
+.drow{cursor:pointer}.drow.open{background:var(--acTint);border-radius:.6rem}.drow .al2{border-top:1px solid var(--ln)}
+.click{cursor:pointer}.per{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.per label{margin:0}
+.sheetPrev svg{width:100%;height:auto;display:block;border:1px solid var(--ln);border-radius:.82rem;background:#fff}
+#printArea{display:none}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}#app,.modal,.toast{display:none!important}#printArea{display:block}.sheetPage{width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page}.sheetPage:last-child{page-break-after:auto;break-after:auto}.sheetPage svg{display:block;width:210mm;height:297mm}}
+</style></head><body><div id="app"></div><div id="printArea"></div>
 <script>
 function makeLayout(model,nopt){
   nopt=nopt===4?4:5;const cols=model/20;
@@ -238,11 +271,44 @@ function rectify(img,H,L,ppm){
 }
 
 const $=s=>document.querySelector(s);
+// ---------- ícones (SVG inline, uma família: grade 24, traço 2) ----------
+const ICO={
+camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+chart:'<path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-7"/>',
+printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+pencil:'<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
+backup:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>',
+chevL:'<path d="m15 18-6-6 6-6"/>',
+chevR:'<path d="m9 18 6-6-6-6"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+swap:'<path d="m17 3 4 4-4 4"/><path d="M21 7H7"/><path d="m7 21-4-4 4-4"/><path d="M3 17h14"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>'};
+const ico=(n,sz)=>'<svg class="ico" width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICO[n]||'')+'</svg>';
+// ---------- tamanho da fonte (preferência separada dos dados) ----------
+const KEY_FONT='cartao_fonte_v1';
+function fontPref(){try{const v=localStorage.getItem(KEY_FONT);return v==='grande'||v==='muito'?v:'normal';}catch(e){return 'normal';}}
+function applyFont(){try{if(document.documentElement)document.documentElement.dataset.font=fontPref();}catch(e){}}
+
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const todayStr=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());};
 const fmtDate=s=>s?s.split('-').reverse().join('/'):'';
-let DB={v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null},storageOK=true,view={name:'home'},form={key:[],desc:[]},cap=null;
+let DB={v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null,escola:''},storageOK=true,view={name:'home'},form={key:[],desc:[]},cap=null;
+let periodo={de:'',ate:''},gen=null;
 const KEY='cartao_db_v1',KEY_PREV='cartao_db_v1_antes_restauracao';
 const hasPrev=()=>{try{return !!localStorage.getItem(KEY_PREV);}catch(e){return false;}};
 const KEY_V1='cartao_db_v1_antes_do_formato_2';let migrou=false;
@@ -259,7 +325,7 @@ function load(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t
     else{const m=migrate(o);let safe=false;try{if(!localStorage.getItem(KEY_V1))localStorage.setItem(KEY_V1,raw);safe=localStorage.getItem(KEY_V1)!==null;}catch(e){}
       DB=Object.assign(DB,m);
       if(safe&&sizes(m)===sizes(o)){try{localStorage.setItem(KEY,JSON.stringify(DB));if(sizes(JSON.parse(localStorage.getItem(KEY)))===sizes(o))migrou=true;else localStorage.setItem(KEY,raw);}catch(e){try{localStorage.setItem(KEY,raw);}catch(e2){}}}}}}}catch(e){storageOK=false;}
-  if(!DB.alunos)DB.alunos=[];}
+  if(!DB.alunos)DB.alunos=[];if(typeof DB.escola!=='string')DB.escola='';}
 const alunoNome=id=>{const a=(DB.alunos||[]).find(x=>x.id===id);return a?a.nome:'(aluno removido)';};
 function listAv(av,t){const cur=t.alunos.map(a=>({id:a.id,nome:a.nome,saiu:false})),ids=new Set(cur.map(a=>a.id));
   for(const id in (av.res||{}))if(!ids.has(id))cur.push({id,nome:alunoNome(id),saiu:true});return cur;}
@@ -267,6 +333,18 @@ function exAlunos(t){const ids=new Set(t.alunos.map(a=>a.id)),out=new Map();
   (t.saiu||[]).forEach(id=>{if(!ids.has(id))out.set(id,alunoNome(id));});
   for(const av of DB.avaliacoes)if(av.turmaId===t.id)for(const id in (av.res||{}))if(!ids.has(id))out.set(id,alunoNome(id));
   return Array.from(out,e=>({id:e[0],nome:e[1]}));}
+function renameAluno(id,nome){nome=String(nome||'').trim();if(!nome)return false;
+  (DB.alunos||[]).forEach(a=>{if(a.id===id)a.nome=nome;});
+  DB.turmas.forEach(t=>t.alunos.forEach(a=>{if(a.id===id)a.nome=nome;}));return true;}
+function transferirAluno(id,fromId,toId){const from=turmaById(fromId),to=turmaById(toId);
+  if(!from||!to||fromId===toId)return false;
+  if(!from.alunos.some(a=>a.id===id))return false;
+  from.alunos=from.alunos.filter(a=>a.id!==id);
+  if(!to.alunos.some(a=>a.id===id))to.alunos.push({id:id,nome:alunoNome(id)});
+  to.saiu=(to.saiu||[]).filter(x=>x!==id);
+  const temHist=DB.avaliacoes.some(av=>av.turmaId===fromId&&av.res&&av.res[id]);
+  if(temHist)from.saiu=(from.saiu||[]).filter(x=>x!==id).concat(id);
+  return true;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true;}catch(e){storageOK=false;return false;}}
 const turmaById=id=>DB.turmas.find(t=>t.id===id),avalById=id=>DB.avaliacoes.find(a=>a.id===id);
 const modelFor=n=>n<=20?20:n<=40?40:60;
@@ -287,38 +365,41 @@ async function sendFile(name,text,mime,noDl){
   try{const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);return 'dl';}catch(e){}
   textBox(name,text);return false;}
 // ---------- views ----------
-const topbar=(title,to,id)=>'<div class="top"><button class="back" data-act="back" data-to="'+to+'"'+(id?' data-id="'+id+'"':'')+'>‹ Voltar</button><b>'+esc(title)+'</b></div>';
+const topbar=(title,to,id)=>'<div class="top"><button class="back" data-act="back" data-to="'+to+'"'+(id?' data-id="'+id+'"':'')+'>'+ico('chevL')+'Voltar</button><b>'+esc(title)+'</b></div>';
 function bannerBackup(){
   const has=DB.turmas.length||DB.avaliacoes.length;let h='';
-  if(!storageOK)h+='<div class="alert">Este navegador não está guardando os dados. Faça backup sempre que usar e antes de fechar.</div>';
+  if(!storageOK)h+='<div class="alert">'+ico('alert')+'<span>Este navegador não está guardando os dados. Faça backup sempre que usar e antes de fechar.</span></div>';
   else if(has){const days=DB.lastBackup?Math.floor((Date.now()-DB.lastBackup)/864e5):null;
-    if(days===null)h+='<div class="alert">Você ainda não fez backup. Toque em "Salvar backup" abaixo e guarde o arquivo.</div>';
-    else if(days>=7)h+='<div class="alert">Último backup há '+days+' dias. Faça outro.</div>';}
+    if(days===null)h+='<div class="alert">'+ico('alert')+'<span>Você ainda não fez backup. Toque em "Salvar backup" abaixo e guarde o arquivo.</span></div>';
+    else if(days>=7)h+='<div class="alert">'+ico('alert')+'<span>Último backup há '+days+' dias. Faça outro.</span></div>';}
   return h;}
 function vHome(){
-  let h='<h1>Cartão-resposta</h1>'+bannerBackup()+'<section><button class="btn2" data-act="openAn" style="margin:0">Análises (turmas, descritores, evolução)</button></section>';
-  h+='<section><div class="hd"><h2>Avaliações</h2><button class="sm" data-act="newAval">+ Nova</button></div>';
-  if(!DB.avaliacoes.length)h+='<p class="muted">Nenhuma avaliação ainda. Cadastre uma turma e depois a avaliação.</p>';
+  let h='<h1>Cartão-resposta</h1>'+bannerBackup()+'<section><button class="btn2" data-act="openAn">'+ico('chart')+'Análises (turmas, alunos, descritores, evolução)</button><button class="btn2" data-act="gen" style="margin:0">'+ico('printer')+'Gerar cartões para imprimir</button></section>';
+  h+='<section><div class="hd"><h2>Avaliações</h2><button class="sm" data-act="newAval">'+ico('plus',18)+'Nova</button></div>';
+  if(!DB.avaliacoes.length)h+='<div class="empty">'+ico('file',40)+'<p>Nenhuma avaliação ainda.<br>Cadastre uma turma e depois a avaliação.</p></div>';
   for(const a of DB.avaliacoes.slice().reverse()){const t=turmaById(a.turmaId);const c=t?counts(a,t):{c:0,f:0,p:0};
-    h+='<div class="item" data-act="openAval" data-id="'+a.id+'"><div><b>'+esc(a.nome)+'</b><div class="muted">'+esc(t?t.nome:'turma removida')+' · '+fmtDate(a.data)+'</div></div><div class="muted r">'+c.c+'/'+(t?t.alunos.length:0)+'<br>corrigidos</div></div>';}
-  h+='</section><section><div class="hd"><h2>Turmas</h2><button class="sm" data-act="newTurma">+ Nova</button></div>';
-  if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
-  for(const t of DB.turmas)h+='<div class="item" data-act="openTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+t.alunos.length+' alunos</div></div>';
-  h+='</section><section><h2>Backup dos dados</h2><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
-    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Análises 1 (turma) · 17/12</p>'
-    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Imprima o cartão do tamanho indicado (20, 40 ou 60 questões).</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details>';
+    h+='<div class="item" data-act="openAval" data-id="'+a.id+'"><div><b>'+esc(a.nome)+'</b><div class="muted">'+esc(t?t.nome:'turma removida')+' · '+fmtDate(a.data)+'</div></div><div class="muted r">'+c.c+'/'+(t?t.alunos.length:0)+'<br>corrigidos</div><span class="chev">'+ico('chevR',20)+'</span></div>';}
+  h+='</section><section><div class="hd"><h2>Turmas</h2><button class="sm" data-act="newTurma">'+ico('plus',18)+'Nova</button></div>';
+  if(!DB.turmas.length)h+='<div class="empty">'+ico('users',40)+'<p>Nenhuma turma ainda.</p><button class="btn2" data-act="newTurma">'+ico('plus')+'Cadastrar turma</button></div>';
+  for(const t of DB.turmas)h+='<div class="item" data-act="openTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+t.alunos.length+' alunos</div><span class="chev">'+ico('chevR',20)+'</span></div>';
+  const fp=fontPref();
+  h+='</section><section><h2>Aparência</h2><p class="secH">Tamanho da fonte</p><div class="seg" role="group" aria-label="Tamanho da fonte">'
+    +[['normal','Normal'],['grande','Grande'],['muito','Muito grande']].map(o=>'<button data-act="fontSize" data-id="'+o[0]+'"'+(fp===o[0]?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+o[1]+'</button>').join('')
+    +'</div><p class="muted" style="margin:.6rem 0 0">Vale para o aplicativo inteiro e fica guardado neste aparelho.</p></section><section><h2>Backup dos dados</h2><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
+    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+'</section>'+'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Análises 2 + gerador · visual novo · 17/12</p>'
+    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão do tamanho indicado (20, 40 ou 60 questões), em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details>';
   return h;}
 function vTurma(){
   const t=view.id?turmaById(view.id):null;
   let h=topbar(t?'Turma':'Nova turma','home')+'<section><label>Nome da turma<input id="tnome" type="text" value="'+esc(t?t.nome:'')+'" placeholder="Ex.: 7º A"></label>';
-  if(t){h+='<button class="btn2" data-act="anTurma" data-id="'+t.id+'">Análise desta turma</button><h2>Alunos ('+t.alunos.length+')</h2>';t.alunos.forEach((a,i)=>{h+='<div class="al"><span>'+(i+1)+'. '+esc(a.nome)+'</span><button class="sm danger" data-act="retAluno" data-id="'+a.id+'">retirar da turma</button></div>';});
-    const ex=exAlunos(t);if(ex.length){h+='<h2>Ex-alunos desta turma ('+ex.length+')</h2><p class="muted">O histórico deles continua guardado nas avaliações.</p>';ex.forEach(a=>{h+='<div class="al"><span>'+esc(a.nome)+'</span><button class="sm" data-act="reativar" data-id="'+a.id+'">voltar para a turma</button></div>';});}}
-  h+='<label>'+(t?'Adicionar alunos':'Alunos')+' (um por linha)<textarea id="tlista" rows="6" placeholder="Ana Souza&#10;Bruno Lima"></textarea></label><button class="btn" data-act="saveTurma">Salvar</button>'+(t?'<button class="btn2 danger" data-act="delTurma">Excluir turma</button>':'')+'</section>';
+  if(t){h+='<button class="btn2" data-act="anTurma" data-id="'+t.id+'">'+ico('chart')+'Análise desta turma</button><button class="btn2" data-act="genTurma" data-id="'+t.id+'">'+ico('printer')+'Gerar cartões desta turma</button><h2>Alunos ('+t.alunos.length+')</h2><p class="muted">Toque no nome para ver a análise do aluno.</p>';t.alunos.forEach((a,i)=>{h+='<div class="al"><span class="nm" data-act="anAluno" data-id="'+a.id+'">'+(i+1)+'. '+esc(a.nome)+'</span><button class="sm" data-act="renAluno" data-id="'+a.id+'">corrigir nome</button><button class="sm" data-act="transAluno" data-id="'+a.id+'">transferir</button><button class="sm danger" data-act="retAluno" data-id="'+a.id+'">retirar</button></div>';});
+    const ex=exAlunos(t);if(ex.length){h+='<h2>Ex-alunos desta turma ('+ex.length+')</h2><p class="muted">O histórico deles continua guardado nas avaliações. Toque no nome para ver a análise.</p>';ex.forEach(a=>{h+='<div class="al"><span class="nm" data-act="anAluno" data-id="'+a.id+'">'+esc(a.nome)+'</span><button class="sm" data-act="renAluno" data-id="'+a.id+'">corrigir nome</button><button class="sm" data-act="reativar" data-id="'+a.id+'">voltar para a turma</button></div>';});}}
+  h+='<label>'+(t?'Adicionar alunos':'Alunos')+' (um por linha)<textarea id="tlista" rows="6" placeholder="Ana Souza&#10;Bruno Lima"></textarea></label><button class="btn" data-act="saveTurma">'+ico('check')+'Salvar</button>'+(t?'<button class="btn2 danger" data-act="delTurma">'+ico('trash')+'Excluir turma</button>':'')+'</section>';
   return h;}
 function vAvalForm(){
   const a=view.id?avalById(view.id):null;
   let h=topbar(a?'Editar avaliação':'Nova avaliação',a?'aval':'home',a?a.id:null)+'<section>';
-  if(!DB.turmas.length&&!a)return h+'<p>Cadastre uma turma antes.</p><button class="btn" data-act="newTurma">Cadastrar turma</button></section>';
+  if(!DB.turmas.length&&!a)return h+'<div class="empty">'+ico('users',40)+'<p>Cadastre uma turma antes.</p></div><button class="btn" data-act="newTurma">'+ico('plus')+'Cadastrar turma</button></section>';
   h+='<label>Nome da avaliação<input id="anome" type="text" value="'+esc(a?a.nome:'')+'" placeholder="Ex.: Diagnóstica 1"></label>'
    +'<label>Turma<select id="aturma"'+(a?' disabled':'')+'>'+DB.turmas.map(t=>'<option value="'+t.id+'"'+(a&&a.turmaId===t.id?' selected':'')+'>'+esc(t.nome)+'</option>').join('')+'</select></label>'
    +'<label>Data<input id="adata" type="date" value="'+(a?a.data:todayStr())+'"></label>'
@@ -326,7 +407,7 @@ function vAvalForm(){
    +'<p class="muted" id="amodel"></p>'
    +'<label>Colar gabarito (ex.: ABCDDABC)<input id="akey" type="text" autocapitalize="characters" autocomplete="off" placeholder="opcional"></label>'
    +'<label>Colar descritores (separados por vírgula, espaço ou linha)<textarea id="adesc" rows="2" placeholder="opcional, ex.: D1, D1, D5, D7"></textarea></label>'
-   +'<div id="qtab"></div><button class="btn" data-act="saveAval">Salvar avaliação</button></section>';
+   +'<div id="qtab"></div><button class="btn" data-act="saveAval">'+ico('check')+'Salvar avaliação</button></section>';
   return h;}
 function buildQTab(){
   const n=Math.max(1,Math.min(60,parseInt($('#anq').value)||1)),nopt=+$('#anopt').value;
@@ -345,7 +426,7 @@ function vAval(){
   const c=counts(av,t);
   let h=topbar(av.nome,'home')+'<section><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+' · '+av.nq+' questões</div><div class="muted">Imprima o cartão de <b>'+modelFor(av.nq)+' questões, alternativas A a '+'ABCDE'[av.nopt-1]+'</b>.</div>'
    +'<div class="chips"><span>'+c.c+' corrigidos</span><span>'+c.f+' faltaram</span><span>'+c.p+' pendentes</span></div>'
-   +'<div class="three"><button class="btn2" data-act="sum">Resumo</button><button class="btn2" data-act="csv">Planilha</button><button class="btn2" data-act="editAval">Editar</button></div></section><section><h2>Alunos</h2><p class="muted">Toque no aluno para fotografar o cartão dele.</p>';
+   +'<div class="three"><button class="btn2" data-act="sum">'+ico('chart')+'Resumo</button><button class="btn2" data-act="csv">'+ico('download')+'Planilha</button><button class="btn2" data-act="editAval">'+ico('pencil')+'Editar</button></div><button class="btn2" data-act="genAval" data-id="'+av.id+'" style="margin:.6rem 0 0">'+ico('printer')+'Gerar cartões desta avaliação</button></section><section><h2>Alunos</h2><p class="muted">Toque no aluno para fotografar o cartão dele.</p>';
   t.alunos.forEach((a,i)=>{const r=av.res[a.id];let st='<span class="muted">pendente</span>',x='<button class="sm" data-act="faltou" data-id="'+a.id+'">faltou</button>';
     if(r&&r.st==='faltou'){st='<span class="warn">faltou</span>';x='<button class="sm" data-act="limpar" data-id="'+a.id+'">desfazer</button>';}
     else if(r){const s=score(av,r);st='<b class="ok">'+s.ok+'/'+s.tot+'</b>';x='<button class="sm" data-act="limpar" data-id="'+a.id+'">apagar</button>';}
@@ -354,16 +435,16 @@ function vAval(){
   return h+'</section>';}
 function vCap(){
   const av=avalById(view.aval),t=turmaById(av.turmaId),al=t.alunos.find(a=>a.id===view.aluno);
-  let h=topbar('Corrigir','aval',av.id)+'<section><div class="muted">'+esc(av.nome)+'</div><div class="big">'+esc(al.nome)+'</div>';
-  h+='<label class="btn">Tirar foto do cartão<input class="hid" id="f1" type="file" accept="image/*" capture="environment"></label><label class="btn2">Escolher da galeria<input class="hid" id="f2" type="file" accept="image/*"></label>';
-  if(cap&&cap.msg)h+='<p class="warn">'+esc(cap.msg)+'</p>';
+  let h=topbar('Corrigir','aval',av.id)+'<section><div class="muted">'+esc(av.nome)+'</div><div class="bigName">'+esc(al.nome)+'</div>';
+  h+='<label class="btn">'+ico('camera')+'Tirar foto do cartão<input class="hid" id="f1" type="file" accept="image/*" capture="environment"></label><label class="btn2">'+ico('image')+'Escolher da galeria<input class="hid" id="f2" type="file" accept="image/*"></label>';
+  if(cap&&cap.msg)h+='<div class="alert">'+ico('alert')+'<span>'+esc(cap.msg)+'</span></div>';
   if(cap&&cap.res&&cap.res.ok){
     const s=score(av,{resp:cap.resp});
     h+='<div class="big">Nota: '+s.ok+' de '+s.tot+'</div><div class="row"><span>Sensibilidade</span><input type="range" id="thr" min="10" max="70" value="'+Math.round(cap.thr*100)+'"><span id="thrv">'+cap.thr.toFixed(2)+'</span></div>'
-     +'<p class="muted">Confira abaixo. Toque numa letra para corrigir a leitura. <b>Laranja = precisa de revisão</b> (dupla marcação ou leitura duvidosa): toque na letra certa ou em Confirmar. Só dá para salvar quando todas estiverem revisadas.</p><div id="pend">'+pendHtml()+'</div><div id="ans">'+ansRows(av)+'</div><canvas id="cv"></canvas><button class="btn" data-act="saveCap">Salvar e ir para o próximo</button><button class="btn2" data-act="saveStay">Salvar e voltar à lista</button>';}
+     +'<p class="muted">Confira abaixo. Toque numa letra para corrigir a leitura. <b>Laranja = precisa de revisão</b> (dupla marcação ou leitura duvidosa): toque na letra certa ou em Confirmar. Só dá para salvar quando todas estiverem revisadas. Correções e confirmações manuais são mantidas ao mexer na sensibilidade.</p><div id="pend">'+pendHtml()+'</div><div id="ans">'+ansRows(av)+'</div><canvas id="cv"></canvas><button class="btn" data-act="saveCap">'+ico('check')+'Salvar e ir para o próximo</button><button class="btn2" data-act="saveStay">'+ico('check')+'Salvar e voltar à lista</button>';}
   return h+'</section>';}
 function pendList(){return cap&&cap.sets?cap.sets.map((s,q)=>s.review&&!s.done?q+1:0).filter(Boolean):[];}
-function pendHtml(){const p=pendList();return p.length?'<div class="alert">Faltam revisar '+p.length+' questão(ões): '+p.join(', ')+'.</div>':'<p class="muted"><b class="ok">Todas as questões revisadas.</b></p>';}
+function pendHtml(){const p=pendList();return p.length?'<div class="alert">'+ico('alert')+'<span>Faltam revisar '+p.length+' questão(ões): '+p.join(', ')+'.</span></div>':'<p class="muted"><b class="ok">Todas as questões revisadas.</b></p>';}
 function ansRows(av){
   let h='';const letters='ABCDE'.slice(0,av.nopt).split('');
   for(let q=0;q<av.nq;q++){const v=cap.resp[q]||'',k=av.key[q]||'',s=cap.sets[q],need=s.review&&!s.done;
@@ -394,20 +475,20 @@ function lineSvg(av,st){
   const n=av.nq,W=360,H=200,pl=36,pr=12,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,X=i=>pl+(n===1?iw/2:i*iw/(n-1)),Y=p=>pt+ih*(1-p/100);
   let s='<svg viewBox="0 0 '+W+' '+H+'" class="ln" role="img" aria-label="Percentual de acerto por questão">';
   [[0,25,'r'],[25,50,'o'],[50,75,'y'],[75,100,'g']].forEach(b=>{s+='<rect x="'+pl+'" y="'+Y(b[1])+'" width="'+iw+'" height="'+(Y(b[0])-Y(b[1]))+'" fill="'+BANDS[b[2]][0]+'" opacity=".10"/>';});
-  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)" stroke-width="1"/><text x="'+(pl-5)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+v+'%</text>';});
-  const stp=n>40?5:n>20?2:1;for(let i=0;i<n;i++)if(i%stp===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+(i+1)+'</text>';
+  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)" stroke-width="1"/><text x="'+(pl-5)+'" y="'+(Y(v)+3)+'" font-size="11" text-anchor="end" fill="var(--mut)">'+v+'%</text>';});
+  const stp=n>40?5:n>20?2:1;for(let i=0;i<n;i++)if(i%stp===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="var(--mut)">'+(i+1)+'</text>';
   const avg=st.tot&&st.n?st.somaOk/(st.n*st.tot)*100:null;
   if(avg!==null)s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(avg)+'" y2="'+Y(avg)+'" stroke="#5c6bc0" stroke-width="1.2" stroke-dasharray="4 3"/>';
   let seg=[];const flush=()=>{if(seg.length>1)s+='<polyline fill="none" stroke="#5c6bc0" stroke-width="1.8" points="'+seg.join(' ')+'"/>';seg=[];};
   const pts=[];st.q.forEach((o,i)=>{if(!o.key){flush();return;}const p=o.ok/st.n*100;seg.push(X(i).toFixed(1)+','+Y(p).toFixed(1));pts.push([i,p,o]);});flush();
   pts.forEach(q=>{s+='<circle cx="'+X(q[0]).toFixed(1)+'" cy="'+Y(q[1]).toFixed(1)+'" r="4" fill="'+BANDS[bandOf(q[2].ok,st.n)][0]+'" stroke="var(--card)" stroke-width="1.2"/>';});
-  return s+'</svg>'+(avg!==null?'<div class="muted" style="font-size:12px"><span style="color:#5c6bc0">- - -</span> média geral de acertos: '+Math.round(avg)+'%</div>':'');}
+  return s+'</svg>'+(avg!==null?'<div class="note"><span style="color:#5c6bc0">- - -</span> média geral de acertos: '+Math.round(avg)+'%</div>':'');}
 function cellAlt(n,tot,rgb,min,ring){const p=tot?n/tot:0,a=(min+(0.55-min)*p).toFixed(2);
   return '<td style="background:rgba('+rgb+','+a+');'+(ring?'box-shadow:inset 0 0 0 2px rgba(255,167,38,.95);':'')+'"><b>'+n+'</b><br><span class="pc">'+pct(n,tot)+'%</span></td>';}
 function vSum(){
   const av=avalById(view.id),t=turmaById(av.turmaId),st=stats(av,t),L='ABCDE'.slice(0,av.nopt).split(''),la=listAv(av,t);
   let h=topbar('Resumo','aval',av.id)+'<section><b>'+esc(av.nome)+'</b><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+'</div>';
-  if(!st.n)return h+'<p>Ainda não há cartões corrigidos.</p></section>';
+  if(!st.n)return h+'<div class="empty">'+ico('camera',40)+'<p>Ainda não há cartões corrigidos.</p></div></section>';
   h+='<div class="chips"><span>Participantes: '+st.n+(st.falt?' ('+st.falt+' faltaram)':'')+'</span><span>Média da turma: '+st.media.toFixed(1)+' de '+st.tot+'</span><span>Acertos gerais: '+pct(st.somaOk,st.n*st.tot)+'%</span><span>Maior nota: '+st.max+'</span><span>Menor nota: '+st.min+'</span></div></section>';
   // alunos por aluno
   const rows=la.map(a=>{const r=av.res[a.id];if(!r)return{a,k:'pend'};if(r.st==='faltou')return{a,k:'faltou'};const s=score(av,r);return{a,k:'ok',ok:s.ok,tot:s.tot,b:s.tot?bandOf(s.ok,s.tot):null};});
@@ -437,7 +518,7 @@ function vSum(){
     L.forEach(l=>{const isK=l===o.key;h+=isK?cellAlt(o.cnt[l],st.n,'46,125,50',.18):cellAlt(o.cnt[l],st.n,'79,110,230',.05,!!o.key&&l===o.top&&o.cnt[l]>0);});
     h+=cellAlt(o.blank,st.n,'150,150,150',.05)+cellAlt(o.inv,st.n,'216,67,120',.05)+'</tr>';});
   h+='</table></div></details></section>';
-  return h+'<section><button class="btn2" data-act="csv">Exportar planilha (CSV)</button></section>';}
+  return h+'<section><button class="btn2" data-act="csv">'+ico('download')+'Exportar planilha (CSV)</button></section>';}
 function qDetail(av,st,o,i,L){
   const n=st.n,nm=a=>a.length?esc(a.join(', ')):'—',err=n-o.ok;
   let h='<div class="qd2"><div class="chips"><span>Gabarito: <b>'+o.key+'</b></span><span>Acertos: <b>'+o.ok+'</b> ('+pct(o.ok,n)+'%)</span><span>Erros: <b>'+err+'</b> ('+pct(err,n)+'%)</span></div>';
@@ -496,13 +577,16 @@ function normDesc(s){return String(s||'').trim().toUpperCase().replace(/\s+/g,''
 const SEMD='SEM DESCRITOR';
 function descUsados(){const s=new Set();for(const a of DB.avaliacoes)for(const d of (a.desc||[])){const n=normDesc(d);if(n)s.add(n);}return Array.from(s).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));}
 const fmtN=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace('.',',');
-function anData(t){
-  const evs=DB.avaliacoes.filter(a=>a.turmaId===t.id).slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')||a.nome.localeCompare(b.nome,'pt-BR'));
+function noPeriodo(av,per){per=per||periodo;if(!per.de&&!per.ate)return true;const d=av.data||'';if(!d)return false;
+  if(per.de&&d<per.de)return false;if(per.ate&&d>per.ate)return false;return true;}
+function anData(t,per){
+  const todas=DB.avaliacoes.filter(a=>a.turmaId===t.id).slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')||a.nome.localeCompare(b.nome,'pt-BR'));
+  const evs=todas.filter(av=>noPeriodo(av,per));
   const cur=new Set(t.alunos.map(a=>a.id)),stu=new Map(),D={},E=[];
   evs.forEach((av,ei)=>{const e={av,n:0,falt:0,pcts:[],ok:0,tot:0};
     for(const id in (av.res||{})){const r=av.res[id];
-      if(r.st==='faltou'){e.falt++;continue;}if(r.st!=='ok')continue;
-      let s=stu.get(id);if(!s){s={id,nome:alunoNome(id),saiu:!cur.has(id),ev:[],d:{},ok:0,tot:0};stu.set(id,s);}
+      let s=stu.get(id);if(!s){s={id,nome:alunoNome(id),saiu:!cur.has(id),ev:[],d:{},ok:0,tot:0,falt:0};stu.set(id,s);}
+      if(r.st==='faltou'){e.falt++;s.falt++;continue;}if(r.st!=='ok')continue;
       let ok=0,tot=0;
       for(let q=0;q<av.nq;q++){const k=av.key[q];if(!k)continue;const hit=((r.resp||[])[q]||'')===k?1:0;tot++;ok+=hit;
         const dn=normDesc(av.desc[q])||SEMD,d=D[dn]||(D[dn]={nome:dn,ok:0,tot:0,ev:{},st:{},qs:{}});
@@ -515,52 +599,59 @@ function anData(t){
     E.push(e);});
   const Dl=Object.values(D);Dl.forEach(d=>{d.ns=Object.keys(d.st).length;d.qa=Object.values(d.qs);});
   const Q=[];Dl.forEach(d=>d.qa.forEach(q=>Q.push({ev:evs[q.ei],q:q.q,desc:d.nome,ok:q.ok,n:q.n})));
-  return{evs,E,stu:Array.from(stu.values()),D:Dl,Q};}
+  return{evs,todas,E,stu:Array.from(stu.values()),D:Dl,Q};}
 function lineMulti(labels,series){
   const n=labels.length,W=360,H=205,pl=36,pr=12,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,X=i=>pl+(n===1?iw/2:i*iw/(n-1)),Y=p=>pt+ih*(1-p/100);
   let s='<svg viewBox="0 0 '+W+' '+H+'" class="ln" role="img">';
   [[0,25,'r'],[25,50,'o'],[50,75,'y'],[75,100,'g']].forEach(b=>{s+='<rect x="'+pl+'" y="'+Y(b[1])+'" width="'+iw+'" height="'+(Y(b[0])-Y(b[1]))+'" fill="'+BANDS[b[2]][0]+'" opacity=".10"/>';});
-  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)"/><text x="'+(pl-5)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+v+'%</text>';});
-  const stp=n>24?4:n>12?2:1;labels.forEach((l,i)=>{if(i%stp===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+l+'</text>';});
+  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)"/><text x="'+(pl-5)+'" y="'+(Y(v)+3)+'" font-size="11" text-anchor="end" fill="var(--mut)">'+v+'%</text>';});
+  const stp=n>24?4:n>12?2:1;labels.forEach((l,i)=>{if(i%stp===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="var(--mut)">'+l+'</text>';});
   series.forEach(se=>{let seg=[];const fl=()=>{if(seg.length>1)s+='<polyline fill="none" stroke="'+se.color+'" stroke-width="'+(se.w||1.8)+'"'+(se.dash?' stroke-dasharray="4 3"':'')+' points="'+seg.join(' ')+'"/>';seg=[];};
     se.v.forEach((p,i)=>{if(p==null){fl();return;}seg.push(X(i).toFixed(1)+','+Y(p).toFixed(1));});fl();
     if(se.dots)se.v.forEach((p,i)=>{if(p==null)return;const c=se.dots==='band'?BANDS[bandOf(Math.round(p),100)][0]:se.color;s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="4" fill="'+c+'" stroke="var(--card)" stroke-width="1.2"/>';});});
   return s+'</svg>';}
-function bandRow(label,ok,tot,extra){const p=tot?pct(ok,tot):0,c=tot?BANDS[bandOf(ok,tot)][0]:'#999';
-  return '<div class="al2"><span class="an">'+label+'</span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+ok+'</b>/'+tot+' · <b>'+p+'%</b>'+(extra||'')+'</span></div>';}
+function bandRow(label,ok,tot,extra,act,id){const p=tot?pct(ok,tot):0,c=tot?BANDS[bandOf(ok,tot)][0]:'#999';
+  return '<div class="al2'+(act?' click':'')+'"'+(act?' data-act="'+act+'" data-id="'+id+'"':'')+'><span class="an">'+label+'</span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+ok+'</b>/'+tot+' · <b>'+p+'%</b>'+(extra||'')+'</span></div>';}
+function periodoHtml(nIn,nAll){
+  const ativo=periodo.de||periodo.ate;
+  let h='<div class="per"><label>Período — de<input id="perDe" type="date" value="'+esc(periodo.de)+'"></label><label>até<input id="perAte" type="date" value="'+esc(periodo.ate)+'"></label></div>'
+   +'<div class="btns" style="margin-top:.6rem"><button class="btn2" data-act="perApply">'+ico('calendar')+'Aplicar período</button><button class="btn2" data-act="perClear">'+ico('x')+'Limpar</button></div>';
+  if(ativo)h+='<div class="alert" style="margin:.7rem 0 0">'+ico('calendar')+'<span><b>Filtro de período ativo:</b> '+(periodo.de?'de '+fmtDate(periodo.de):'')+(periodo.de&&periodo.ate?' ':'')+(periodo.ate?'até '+fmtDate(periodo.ate):'')+' · <b>'+nIn+' de '+nAll+' avaliações</b> entraram na análise.</span></div>';
+  else h+='<p class="muted" style="margin:8px 0 0">Sem filtro: entram todas as '+nAll+' avaliações. Preencha as datas para isolar um bimestre.</p>';
+  return h;}
 function vAn(){
   let h=topbar('Análises','home')+'<section><h2>Escolha a turma</h2>';
-  if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
-  for(const t of DB.turmas){const n=DB.avaliacoes.filter(a=>a.turmaId===t.id).length;h+='<div class="item" data-act="anTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+n+' avaliações<br>'+t.alunos.length+' alunos</div></div>';}
-  return h+'<p class="muted" style="margin-top:10px">A análise de cada aluno vem na próxima entrega.</p></section>';}
+  if(!DB.turmas.length)h+='<div class="empty">'+ico('users',40)+'<p>Nenhuma turma ainda.</p></div>';
+  for(const t of DB.turmas){const n=DB.avaliacoes.filter(a=>a.turmaId===t.id).length;h+='<div class="item" data-act="anTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+n+' avaliações<br>'+t.alunos.length+' alunos</div><span class="chev">'+ico('chevR',20)+'</span></div>';}
+  return h+'<p class="muted" style="margin-top:10px">Dentro da análise da turma, toque num aluno para ver a análise dele.</p></section>';}
 function vAnT(){
-  const t=turmaById(view.id),A=anData(t);let h=topbar(t.nome+' · análise','an')+'<section>';
+  const t=turmaById(view.id),A=anData(t);let h=topbar(t.nome+' · análise','an')+'<section>'+periodoHtml(A.evs.length,A.todas.length)+'</section><section>';
   const part=A.E.reduce((a,e)=>a+e.n,0),falt=A.E.reduce((a,e)=>a+e.falt,0),sok=A.E.reduce((a,e)=>a+e.ok,0),stot=A.E.reduce((a,e)=>a+e.tot,0);
-  if(!part)return h+'<p>Ainda não há cartões corrigidos nesta turma.</p></section>';
-  h+='<div class="chips"><span>Alunos na turma: '+t.alunos.length+'</span><span>Avaliações: '+A.evs.length+'</span><span>Acerto geral: <b>'+pct(sok,stot)+'%</b> ('+sok+'/'+stot+')</span><span>Faltas: '+pct(falt,falt+part)+'%</span></div></section>';
+  if(!part)return h+'<p>Ainda não há cartões corrigidos nesta turma'+((periodo.de||periodo.ate)?' no período escolhido':'')+'.</p><button class="btn2" data-act="csvAn" style="margin:0">'+ico('download')+'Exportar análise da turma (CSV)</button></section>';
+  h+='<div class="chips"><span>Alunos na turma: '+t.alunos.length+'</span><span>Avaliações: '+A.evs.length+((periodo.de||periodo.ate)?' de '+A.todas.length:'')+'</span><span>Acerto geral: <b>'+pct(sok,stot)+'%</b> ('+sok+'/'+stot+')</span><span>Faltas: '+pct(falt,falt+part)+'%</span></div><button class="btn2" data-act="csvAn" style="margin:0">'+ico('download')+'Exportar análise da turma (CSV)</button></section>';
   // evolução
   const lab=A.evs.map((e,i)=>String(i+1)),mean=A.E.map(e=>e.n?e.pcts.reduce((a,b)=>a+b,0)/e.n:null);
   h+='<section><h2>Evolução da turma</h2>'+lineMulti(lab,[{v:A.E.map(e=>e.n?Math.max.apply(null,e.pcts):null),color:'#2e7d32',dash:1,w:1},{v:A.E.map(e=>e.n?Math.min.apply(null,e.pcts):null),color:'#c62828',dash:1,w:1},{v:mean,color:'#5c6bc0',dots:'band',w:2.2}])
-   +'<div class="muted" style="font-size:12px"><span style="color:#5c6bc0">━</span> média da turma · <span style="color:#2e7d32">- -</span> maior · <span style="color:#c62828">- -</span> menor (em % de acertos)</div>';
+   +'<div class="note"><span style="color:#5c6bc0">━</span> média da turma · <span style="color:#2e7d32">- -</span> maior · <span style="color:#c62828">- -</span> menor (em % de acertos)</div>';
   A.E.forEach((e,i)=>{const m=mean[i],pv=i>0?mean[i-1]:null;let d='';if(m!=null&&pv!=null){const x=Math.round(m-pv);d=x>0?' <b class="ok">▲ +'+x+' pts</b>':x<0?' <b class="bad">▼ '+x+' pts</b>':' <span class="muted">= igual</span>';}
     h+='<div class="al2"><span class="an">'+(i+1)+' · '+esc(e.av.nome)+' <small class="muted">'+fmtDate(e.av.data)+'</small></span><span></span><span class="av">'+(m==null?'<span class="muted">sem notas</span>':'<b>'+Math.round(m)+'%</b> · '+e.n+' alunos'+d)+'</span></div>';});
   h+='</section>';
   // descritores
   const Dl=A.D.slice().sort((a,b)=>(a.nome===SEMD)-(b.nome===SEMD)||a.ok/a.tot-b.ok/b.tot);
-  h+='<section><h2>Acerto por descritor</h2><div class="leg">'+Object.keys(BANDS).map(k=>'<span><i style="background:'+BANDS[k][0]+'"></i>'+BANDS[k][1]+'</span>').join('')+'</div><p class="muted">Do mais fraco ao mais forte. Em cada linha: acertos/questões <b>em média por aluno</b> e o %. Toque para detalhar.</p>';
+  h+='<section><h2>Acerto por descritor</h2><div class="leg">'+Object.keys(BANDS).map(k=>'<span><i style="background:'+BANDS[k][0]+'"></i>'+BANDS[k][1]+'</span>').join('')+'</div><p class="muted">Do mais fraco ao mais forte. Em cada linha: <b>acertos/questões da turma toda</b> e o %. Toque para detalhar (a média por aluno fica no detalhe).</p>';
   Dl.forEach(d=>{const op=view.dopen===d.nome;
     const p=pct(d.ok,d.tot),c=BANDS[bandOf(d.ok,d.tot)][0];
-    h+='<div data-act="ddet" data-d="'+esc(d.nome)+'" class="drow'+(op?' open':'')+'"><div class="al2"><span class="an"><b>'+esc(d.nome)+'</b></span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+fmtN(d.ok/d.ns)+'</b>/'+fmtN(d.tot/d.ns)+' · <b>'+p+'%</b></span></div></div>';
+    h+='<div data-act="ddet" data-d="'+esc(d.nome)+'" class="drow'+(op?' open':'')+'"><div class="al2"><span class="an"><b>'+esc(d.nome)+'</b></span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+d.ok+'</b>/'+d.tot+' · <b>'+p+'%</b></span></div></div>';
     if(op)h+=descDetail(A,d);});
   h+='</section>';
   // alunos
   const S=A.stu.filter(s=>s.tot).sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'));
   const parts=['r','o','y','g'].map(k=>({c:S.filter(s=>bandOf(s.ok,s.tot)===k).length,color:BANDS[k][0],label:BANDS[k][1]}));
-  h+='<section><h2>Alunos (todas as avaliações)</h2><div class="pieRow">'+pieSvg(parts)+'<div class="pieLeg">'+parts.slice().reverse().map(p=>'<div><i style="background:'+p.color+'"></i>'+p.label+': <b>'+p.c+'</b> ('+pct(p.c,S.length)+'%)</div>').join('')+'</div></div><div style="margin-top:8px"></div>';
-  S.forEach(s=>{h+=bandRow(esc(s.nome)+(s.saiu?' <small class="muted">(saiu)</small>':''),s.ok,s.tot,'');});
+  h+='<section><h2>Alunos ('+((periodo.de||periodo.ate)?'no período':'todas as avaliações')+')</h2><p class="muted">Toque num aluno para ver a análise dele.</p><div class="pieRow">'+pieSvg(parts)+'<div class="pieLeg">'+parts.slice().reverse().map(p=>'<div><i style="background:'+p.color+'"></i>'+p.label+': <b>'+p.c+'</b> ('+pct(p.c,S.length)+'%)</div>').join('')+'</div></div><div style="margin-top:8px"></div>';
+  S.forEach(s=>{h+=bandRow(esc(s.nome)+(s.saiu?' <small class="muted">(saiu)</small>':''),s.ok,s.tot,'','anAluno',s.id);});
   const aten=S.filter(s=>s.ok*2<s.tot),queda=S.filter(s=>{if(s.ev.length<2)return false;const a=s.ev[s.ev.length-1],b=s.ev[s.ev.length-2];return a.ok/a.tot-b.ok/b.tot<=-0.10;});
-  h+='<h2 style="margin-top:14px">Em atenção (abaixo de 50%)</h2>'+(aten.length?aten.map(s=>'<div class="al2"><span class="an">'+esc(s.nome)+'</span><span></span><span class="av"><b>'+pct(s.ok,s.tot)+'%</b></span></div>').join(''):'<p class="muted">Nenhum aluno.</p>');
-  h+='<h2 style="margin-top:14px">Em queda</h2><p class="muted">Caíram 10 pontos ou mais da penúltima para a última prova.</p>'+(queda.length?queda.map(s=>{const a=s.ev[s.ev.length-1],b=s.ev[s.ev.length-2];return '<div class="al2"><span class="an">'+esc(s.nome)+'</span><span></span><span class="av">'+pct(b.ok,b.tot)+'% → <b class="bad">'+pct(a.ok,a.tot)+'%</b></span></div>';}).join(''):'<p class="muted">Nenhum aluno.</p>');
+  h+='<h2 style="margin-top:14px">Em atenção (abaixo de 50%)</h2>'+(aten.length?aten.map(s=>'<div class="al2 click" data-act="anAluno" data-id="'+s.id+'"><span class="an">'+esc(s.nome)+'</span><span></span><span class="av"><b>'+pct(s.ok,s.tot)+'%</b></span></div>').join(''):'<p class="muted">Nenhum aluno.</p>');
+  h+='<h2 style="margin-top:14px">Em queda</h2><p class="muted">Caíram 10 pontos ou mais da penúltima para a última prova.</p>'+(queda.length?queda.map(s=>{const a=s.ev[s.ev.length-1],b=s.ev[s.ev.length-2];return '<div class="al2 click" data-act="anAluno" data-id="'+s.id+'"><span class="an">'+esc(s.nome)+'</span><span></span><span class="av">'+pct(b.ok,b.tot)+'% → <b class="bad">'+pct(a.ok,a.tot)+'%</b></span></div>';}).join(''):'<p class="muted">Nenhum aluno.</p>');
   h+='</section>';
   // questões difíceis
   const QH=A.Q.filter(q=>q.n).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,8);
@@ -568,20 +659,208 @@ function vAnT(){
   return h;}
 function descDetail(A,d){
   const lab=A.evs.map((e,i)=>String(i+1)),v=A.evs.map((e,i)=>d.ev[i]?d.ev[i].ok/d.ev[i].tot*100:null);
-  let h='<div class="qd2"><div class="chips"><span>Total da turma: <b>'+d.ok+'/'+d.tot+'</b> ('+pct(d.ok,d.tot)+'%)</span><span>Alunos: '+d.ns+'</span><span>Questões: '+d.qa.length+'</span></div>';
+  let h='<div class="qd2"><div class="chips"><span>Total da turma: <b>'+d.ok+'/'+d.tot+'</b> ('+pct(d.ok,d.tot)+'%)</span><span>Alunos: '+d.ns+'</span><span>Questões: '+d.qa.length+'</span></div>'
+   +'<p style="margin:6px 0"><b>Média por aluno: '+fmtN(d.ok/d.ns)+' acertos de '+fmtN(d.tot/d.ns)+' questões</b> <span class="muted">(a média de questões pode ser fracionária por causa das faltas)</span></p>';
   h+='<div class="muted" style="margin-top:6px">Evolução do descritor (por avaliação)</div>'+lineMulti(lab,[{v,color:'#5c6bc0',dots:'band',w:2}]);
   h+='<div class="muted">Questões que cobrem este descritor</div>'+d.qa.slice().sort((a,b)=>a.ei-b.ei||a.q-b.q).map(q=>bandRow(esc(A.evs[q.ei].nome)+' · Q'+(q.q+1),q.ok,q.n,'')).join('');
-  const rk=Object.keys(d.st).map(id=>({nome:alunoNome(id),ok:d.st[id].ok,tot:d.st[id].tot})).sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'));
-  h+='<div class="muted" style="margin-top:8px">Alunos neste descritor</div>'+rk.map(s=>bandRow(esc(s.nome),s.ok,s.tot,'')).join('')+'</div>';
+  const rk=Object.keys(d.st).map(id=>({id,nome:alunoNome(id),ok:d.st[id].ok,tot:d.st[id].tot})).sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'));
+  h+='<div class="muted" style="margin-top:8px">Alunos neste descritor (toque para abrir o aluno)</div>'+rk.map(s=>bandRow(esc(s.nome),s.ok,s.tot,'','anAluno',s.id)).join('')+'</div>';
   return h;}
+
+function vAnAluno(){
+  const t=turmaById(view.id);if(!t)return topbar('Aluno','an')+'<section><p>Turma não encontrada.</p></section>';
+  const A=anData(t),id=view.aluno,nome=alunoNome(id);
+  const saiu=!t.alunos.some(a=>a.id===id);
+  const s=A.stu.find(x=>x.id===id)||{id,nome,saiu,ev:[],d:{},ok:0,tot:0,falt:0};
+  const backTo=view.from==='turma'?'turma':'anT';
+  let h=topbar(nome+' · análise',backTo,t.id)+'<section><div class="muted">'+esc(t.nome)+(saiu?' · ex-aluno desta turma':'')+'</div>'
+   +periodoHtml(A.evs.length,A.todas.length)+'</section><section>';
+  const feitas=s.ev.length;
+  h+='<div class="chips"><span>Acertos: <b>'+s.ok+'/'+s.tot+'</b> ('+pct(s.ok,s.tot)+'%)</span><span>Avaliações feitas: '+feitas+' de '+A.evs.length+'</span><span>Faltas: '+s.falt+((feitas+s.falt)?' ('+pct(s.falt,feitas+s.falt)+'%)':'')+'</span></div>';
+  if(!s.tot)h+='<p class="muted">Sem cartões corrigidos'+((periodo.de||periodo.ate)?' no período escolhido':'')+'.</p>';
+  h+='<div class="btns"><button class="btn2" data-act="renAluno" data-id="'+id+'">'+ico('pencil')+'Corrigir nome</button>'+(saiu?'':'<button class="btn2" data-act="transAluno" data-id="'+id+'">'+ico('swap')+'Transferir de turma</button>')+'</div></section>';
+  // evolução
+  const lab=A.evs.map((e,i)=>String(i+1));
+  const mean=A.E.map(e=>e.n?e.pcts.reduce((a,b)=>a+b,0)/e.n:null);
+  const meu=A.evs.map((av,i)=>{const e=s.ev.find(x=>x.ei===i);return e&&e.tot?e.ok/e.tot*100:null;});
+  h+='<section><h2>Evolução por avaliação</h2>'+lineMulti(lab,[{v:mean,color:'#5c6bc0',dash:1,w:1.4},{v:meu,color:'#0a64d8',dots:'band',w:2.2}])
+   +'<div class="note"><span style="color:#0a64d8">━</span> aluno · <span style="color:#5c6bc0">- -</span> média da turma (em % de acertos)</div>';
+  A.evs.forEach((av,i)=>{const r=av.res&&av.res[id],e=s.ev.find(x=>x.ei===i),m=mean[i];
+    let right;
+    if(r&&r.st==='faltou')right='<span class="warn">faltou</span>'+(m!=null?' · <span class="muted">turma '+Math.round(m)+'%</span>':'');
+    else if(e){const p=pct(e.ok,e.tot);let dif='';
+      if(m!=null){const dd=Math.round(p-m);dif=dd>0?' <b class="ok">+'+dd+' pts vs turma</b>':dd<0?' <b class="bad">'+dd+' pts vs turma</b>':' <span class="muted">= média da turma</span>';}
+      right='<b>'+e.ok+'/'+e.tot+' · '+p+'%</b>'+(m!=null?' <span class="muted">(turma '+Math.round(m)+'%)</span>':'')+dif;}
+    else right='<span class="muted">sem resultado</span>'+(m!=null?' · <span class="muted">turma '+Math.round(m)+'%</span>':'');
+    h+='<div class="al2"><span class="an">'+(i+1)+' · '+esc(av.nome)+' <small class="muted">'+fmtDate(av.data)+'</small></span><span></span><span class="av">'+right+'</span></div>';});
+  if(!A.evs.length)h+='<p class="muted">Nenhuma avaliação no período.</p>';
+  h+='</section>';
+  // descritores do aluno
+  const Dl=Object.keys(s.d).map(k=>({nome:k,ok:s.d[k].ok,tot:s.d[k].tot}))
+    .sort((a,b)=>(a.nome===SEMD)-(b.nome===SEMD)||a.ok/a.tot-b.ok/b.tot);
+  h+='<section><h2>Acerto por descritor</h2>';
+  if(!Dl.length)h+='<p class="muted">Sem dados de descritores no período.</p>';
+  else{
+    const reais=Dl.filter(d=>d.nome!==SEMD),base=reais.length?reais:Dl;
+    const fraco=base[0],forte=base[base.length-1];
+    h+='<div class="chips"><span>Mais fraco: <b>'+esc(fraco.nome)+'</b> '+fraco.ok+'/'+fraco.tot+' ('+pct(fraco.ok,fraco.tot)+'%)</span>'
+      +(forte!==fraco?'<span>Mais forte: <b>'+esc(forte.nome)+'</b> '+forte.ok+'/'+forte.tot+' ('+pct(forte.ok,forte.tot)+'%)</span>':'')+'</div>'
+      +'<p class="muted">Do mais fraco ao mais forte, em valores absolutos.</p>'
+      +Dl.map(d=>bandRow('<b>'+esc(d.nome)+'</b>',d.ok,d.tot,'')).join('');}
+  return h+'</section>';}
+function csvAnalise(t,A){
+  const cell=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const rows=[];
+  rows.push(['Análise da turma',t.nome]);
+  rows.push(['Período',(periodo.de||periodo.ate)?((periodo.de?'de '+fmtDate(periodo.de)+' ':'')+(periodo.ate?'até '+fmtDate(periodo.ate):'')).trim():'todas as avaliações']);
+  rows.push(['Avaliações incluídas',A.evs.length+' de '+A.todas.length]);rows.push([]);
+  rows.push(['ALUNOS x AVALIAÇÕES']);
+  const head=['Aluno','Situação'];
+  A.evs.forEach(av=>{const nm=av.nome+' ('+fmtDate(av.data)+')';head.push(nm+' acertos',nm+' total',nm+' %');});
+  head.push('Total de acertos','Total de questões','Percentual geral','Faltas');rows.push(head);
+  const ids=new Map();
+  t.alunos.forEach(a=>ids.set(a.id,{id:a.id,nome:a.nome,saiu:false}));
+  exAlunos(t).forEach(a=>{if(!ids.has(a.id))ids.set(a.id,{id:a.id,nome:a.nome,saiu:true});});
+  A.stu.forEach(s=>{if(!ids.has(s.id))ids.set(s.id,{id:s.id,nome:s.nome,saiu:s.saiu});});
+  const alunos=Array.from(ids.values()).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  for(const a of alunos){const row=[a.nome,a.saiu?'saiu da turma':'na turma'];let ok=0,tot=0,falt=0;
+    for(const av of A.evs){const r=av.res&&av.res[a.id];
+      if(!r){row.push('sem resultado','','');}
+      else if(r.st==='faltou'){row.push('faltou','','');falt++;}
+      else{const sc=score(av,r);row.push(sc.ok,sc.tot,sc.tot?pct(sc.ok,sc.tot):'');ok+=sc.ok;tot+=sc.tot;}}
+    row.push(ok,tot,tot?pct(ok,tot):'',falt);rows.push(row);}
+  rows.push([]);rows.push(['DESCRITORES (turma toda)']);
+  rows.push(['Descritor','Acertos','Questões','Percentual','Alunos','Média de acertos por aluno','Média de questões por aluno']);
+  const Dl=A.D.slice().sort((a,b)=>(a.nome===SEMD)-(b.nome===SEMD)||a.ok/a.tot-b.ok/b.tot);
+  for(const d of Dl)rows.push([d.nome,d.ok,d.tot,pct(d.ok,d.tot),d.ns,fmtN(d.ok/d.ns),fmtN(d.tot/d.ns)]);
+  for(const d of Dl){rows.push([]);rows.push(['DESCRITOR '+d.nome+' — alunos']);
+    rows.push(['Aluno','Acertos','Questões','Percentual']);
+    Object.keys(d.st).map(id=>({nome:alunoNome(id),ok:d.st[id].ok,tot:d.st[id].tot}))
+      .sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'))
+      .forEach(x=>rows.push([x.nome,x.ok,x.tot,pct(x.ok,x.tot)]));}
+  return '\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n');}
+// ---------- gerador de cartões ----------
+function genPadrao(){return{modelo:20,nopt:5,turmaId:'',avalId:'',modo:'branco',copias:10,
+  escola:DB.escola||'',turmaTxt:'',avalTxt:'',data:todayStr(),nqProva:''};}
+function sheetPrintSVG(L,info){
+  info=info||{};
+  const corte=(txt,n)=>{txt=String(txt||'').trim();return txt.length>n?txt.slice(0,n-1)+'…':txt;};
+  const t=(x,y,str,size,anchor,weight)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+(anchor||'start')+'" font-weight="'+(weight||'normal')+'" fill="#000">'+esc(str)+'</text>';
+  let extra='';
+  if(info.escola)extra+=t(105,29.5,corte(info.escola,58),4.4,'middle','bold');
+  if(info.nome)extra+=t(45,55.2,corte(info.nome,46),3.8);
+  if(info.turma)extra+=t(47,64.2,corte(info.turma,26),3.8);
+  if(info.data)extra+=t(124,64.2,fmtDate(info.data),3.8);
+  if(info.aval)extra+=t(30,73.5,'Avaliação: '+corte(info.aval,52),3.4);
+  return sheetSVG(L).replace('</svg>',extra+'</svg>');}
+function genCards(){
+  const L=makeLayout(gen.modelo,gen.nopt),t=gen.turmaId?turmaById(gen.turmaId):null;
+  const base={escola:gen.escola,turma:gen.turmaTxt||(t?t.nome:''),aval:gen.avalTxt,data:gen.data};
+  if(gen.modo==='alunos'){
+    if(!t)return{erro:'Escolha a turma para gerar um cartão por aluno.',cards:[]};
+    if(!t.alunos.length)return{erro:'A turma escolhida não tem alunos.',cards:[]};
+    return{cards:t.alunos.map(a=>Object.assign({},base,{nome:a.nome}))};}
+  const n=Math.max(1,Math.min(200,parseInt(gen.copias)||1));
+  return{cards:Array.from({length:n},()=>Object.assign({},base,{nome:''}))};}
+function syncGen(){const g=id=>{const e=document.getElementById(id);return e?e.value:null;};
+  const m=g('gModelo');if(m!==null)gen.modelo=+m;
+  const n=g('gNopt');if(n!==null)gen.nopt=+n;
+  const nq=g('gNqProva');if(nq!==null)gen.nqProva=nq;
+  const es=g('gEscola');if(es!==null)gen.escola=es;
+  const tt=g('gTurmaTxt');if(tt!==null)gen.turmaTxt=tt;
+  const dt=g('gData');if(dt!==null)gen.data=dt;
+  const at=g('gAvalTxt');if(at!==null)gen.avalTxt=at;
+  const md=g('gModo');if(md!==null)gen.modo=md;
+  const cp=g('gCopias');if(cp!==null)gen.copias=cp;}
+function vGen(){
+  if(!gen)gen=genPadrao();
+  const t=gen.turmaId?turmaById(gen.turmaId):null;
+  const nq=parseInt(gen.nqProva)||0;
+  let h=topbar('Gerar cartões','home')+'<section>'
+   +'<p class="muted">Usa os mesmos modelos fixos de 20, 40 ou 60 questões que o leitor já conhece — as bolhas ficam exatamente nas mesmas posições.</p>'
+   +'<div class="two"><label>Modelo do cartão<select id="gModelo">'+[20,40,60].map(m=>'<option value="'+m+'"'+(gen.modelo===m?' selected':'')+'>'+m+' questões</option>').join('')+'</select></label>'
+   +'<label>Alternativas<select id="gNopt"><option value="5"'+(gen.nopt===4?'':' selected')+'>A a E</option><option value="4"'+(gen.nopt===4?' selected':'')+'>A a D</option></select></label></div>'
+   +'<label>Questões da prova (opcional)<input id="gNqProva" type="number" min="1" max="60" inputmode="numeric" value="'+esc(gen.nqProva)+'" placeholder="ex.: 12"></label>';
+  if(nq&&nq<gen.modelo)h+='<div class="alert">'+ico('alert')+'<span>A prova tem <b>'+nq+' questões</b> e o cartão é o modelo de <b>'+gen.modelo+'</b>: as linhas '+(nq+1)+' a '+gen.modelo+' ficam <b>em branco</b> no cartão (é assim que o leitor espera).</span></div>';
+  if(nq&&nq>gen.modelo)h+='<div class="alert">'+ico('alert')+'<span><b>Atenção:</b> a prova tem '+nq+' questões, mais que o modelo de '+gen.modelo+'. Escolha um modelo maior antes de imprimir.</span></div>';
+  h+='<label>Nome da escola (fica guardado para reutilizar)<input id="gEscola" type="text" value="'+esc(gen.escola)+'" placeholder="Ex.: E. E. ..."></label>'
+   +'<label>Turma<select id="gTurma"><option value="">(nenhuma)</option>'+DB.turmas.map(x=>'<option value="'+x.id+'"'+(gen.turmaId===x.id?' selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select></label>'
+   +'<label>Avaliação (preenche modelo, turma e data)<select id="gAval"><option value="">(nenhuma / manual)</option>'+DB.avaliacoes.slice().reverse().map(av=>{const tt=turmaById(av.turmaId);return '<option value="'+av.id+'"'+(gen.avalId===av.id?' selected':'')+'>'+esc(av.nome)+(tt?' · '+esc(tt.nome):'')+' · '+fmtDate(av.data)+'</option>';}).join('')+'</select></label>'
+   +'<div class="two"><label>Turma impressa no cartão<input id="gTurmaTxt" type="text" value="'+esc(gen.turmaTxt)+'" placeholder="'+esc(t?t.nome:'ex.: 7º A')+'"></label>'
+   +'<label>Data<input id="gData" type="date" value="'+esc(gen.data)+'"></label></div>'
+   +'<label>Avaliação impressa no cartão<input id="gAvalTxt" type="text" value="'+esc(gen.avalTxt)+'" placeholder="ex.: Diagnóstica 1"></label>'
+   +'<label>Como gerar<select id="gModo"><option value="branco"'+(gen.modo==='alunos'?'':' selected')+'>Cópias em branco</option><option value="alunos"'+(gen.modo==='alunos'?' selected':'')+'>Um cartão por aluno da turma</option></select></label>';
+  if(gen.modo==='alunos')h+='<p class="muted">'+(t?'Serão gerados <b>'+t.alunos.length+' cartões</b>, um para cada aluno de '+esc(t.nome)+', com o nome impresso.':'Escolha a turma acima para gerar um cartão por aluno.')+'</p>';
+  else h+='<label>Quantidade de cópias em branco<input id="gCopias" type="number" min="1" max="200" inputmode="numeric" value="'+esc(gen.copias)+'"></label>';
+  const gc=genCards();
+  h+='<button class="btn" data-act="genPrint">'+ico('printer')+'Imprimir / salvar em PDF</button>'
+   +'<p class="muted">Uma folha A4 por cartão, sem a interface do app. No diálogo de impressão dá para salvar/compartilhar como PDF. Imprima em tamanho real (100%), sem "ajustar à página".</p></section>'
+   +'<section><h2>Prévia do primeiro cartão</h2>'+(gc.erro?'<p class="warn">'+esc(gc.erro)+'</p>':'<div class="sheetPrev">'+sheetPrintSVG(makeLayout(gen.modelo,gen.nopt),gc.cards[0])+'</div>')+'</section>';
+  return h;}
+// ---------- etapa 6: impacto de editar avaliação ----------
+function avalEditImpact(a,nq,nopt,key,desc){
+  const res=a.res||{},ids=Object.keys(res);
+  const nOk=ids.filter(id=>res[id].st==='ok').length,nFalt=ids.filter(id=>res[id].st==='faltou').length;
+  const changes=[];
+  if(nq!==a.nq)changes.push('número de questões: '+a.nq+' → '+nq);
+  if(nopt!==a.nopt)changes.push('alternativas: A a '+'ABCDE'[a.nopt-1]+' → A a '+'ABCDE'[nopt-1]);
+  let kMud=0,dMud=0;const lim=Math.max(nq,a.nq);
+  for(let q=0;q<lim;q++){
+    if((key[q]||'')!==(a.key[q]||''))kMud++;
+    if(normDesc(desc[q])!==normDesc((a.desc||[])[q]))dMud++;}
+  if(kMud)changes.push('gabarito alterado em '+kMud+' questão(ões)');
+  if(dMud)changes.push('descritor alterado em '+dMud+' questão(ões)');
+  let discardEntries=0;const discardAlunos=new Set();
+  for(const id of ids){const r=res[id];if(r.st!=='ok')continue;
+    (r.resp||[]).forEach((v,q)=>{if(!v)return;
+      if(q>=nq){discardEntries++;discardAlunos.add(id);}
+      else if(nopt<a.nopt&&v.split('').some(l=>'ABCDE'.indexOf(l)>=nopt)){discardEntries++;discardAlunos.add(id);}});}
+  return{structural:changes.length>0,changes,nRes:ids.length,nOk,nFalt,
+    discardEntries,discardAlunos:discardAlunos.size};}
 function render(){
-  const v=view,fn={home:vHome,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT}[v.name];
+  const v=view,fn={home:vHome,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT,anAluno:vAnAluno,gen:vGen}[v.name];
   $('#app').innerHTML=fn();
   if(v.name==='avalForm'&&$('#anq')){const a=v.id?avalById(v.id):null;form=a?{key:a.key.slice(),desc:a.desc.slice()}:form;buildQTab();}
   if(v.name==='cap'&&cap&&cap.res&&cap.res.ok)drawOverlay();}
 const acts={
+  fontSize(el){try{localStorage.setItem(KEY_FONT,el.dataset.id);}catch(e){}applyFont();render();},
   openAn(){nav('an');},anTurma(el){nav('anT',{id:el.dataset.id});},ddet(el){const d=el.dataset.d;view.dopen=view.dopen===d?null:d;render();},
-  back(el){const to=el.dataset.to;if(to==='aval'&&el.dataset.id)nav('aval',{id:el.dataset.id});else if(to==='aval')nav('aval',{id:view.aval||view.id});else nav(to);},
+  anAluno(el){nav('anAluno',{id:view.id,aluno:el.dataset.id,from:view.name});},
+  perApply(){const de=$('#perDe').value,ate=$('#perAte').value;
+    if(de&&ate&&de>ate){toast('A data inicial é depois da final');return;}
+    periodo={de,ate};view.dopen=null;render();},
+  perClear(){periodo={de:'',ate:''};view.dopen=null;render();},
+  gen(){gen=genPadrao();nav('gen');},
+  genTurma(el){gen=genPadrao();gen.turmaId=el.dataset.id;gen.modo='alunos';const t=turmaById(el.dataset.id);if(t)gen.turmaTxt=t.nome;nav('gen');},
+  genAval(el){const av=avalById(el.dataset.id);gen=genPadrao();gen.avalId=av.id;gen.turmaId=av.turmaId;gen.modelo=modelFor(av.nq);gen.nopt=av.nopt;gen.nqProva=av.nq;gen.avalTxt=av.nome;gen.data=av.data||todayStr();gen.modo='alunos';const t=turmaById(av.turmaId);if(t)gen.turmaTxt=t.nome;nav('gen');},
+  genPrint(){syncGen();
+    const nq=parseInt(gen.nqProva)||0;
+    if(nq>gen.modelo){infoBox('<p><b>Modelo menor que a prova.</b></p><p>A prova tem '+nq+' questões e o cartão escolhido é o de '+gen.modelo+'. Escolha um modelo maior antes de imprimir.</p>');return;}
+    const gc=genCards();if(gc.erro){toast(gc.erro);return;}
+    DB.escola=gen.escola||'';save();
+    const L=makeLayout(gen.modelo,gen.nopt);
+    document.getElementById('printArea').innerHTML=gc.cards.map(c=>'<div class="sheetPage">'+sheetPrintSVG(L,c)+'</div>').join('');
+    setTimeout(()=>window.print(),50);},
+  async csvAn(){const t=turmaById(view.id),A=anData(t),text=csvAnalise(t,A);
+    const name=('analise-'+t.nome+((periodo.de||periodo.ate)?'-'+(periodo.de||'')+'-a-'+(periodo.ate||''):'')).replace(/[^\w\-]+/g,'_')+'.csv';
+    const m=modal('<h2>Análise da turma (CSV)</h2><p class="muted">Alunos × avaliações e descritores'+((periodo.de||periodo.ate)?', só do período escolhido':'')+'. Abra no Google Planilhas ou no Excel.</p><div class="btns col"><button class="btn" data-x="share">'+ico('share')+'Compartilhar / salvar arquivo</button><button class="btn2" data-x="copy">'+ico('copy')+'Copiar como texto</button><button class="btn2" data-x="ok">Fechar</button></div>');
+    m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(!x)return;if(x==='ok')m.remove();if(x==='share'){await sendFile(name,text,'text/csv');}if(x==='copy'){await copyText(text,'Análise da turma (CSV)');}});},
+  renAluno(el){const id=el.dataset.id;
+    const m=modal('<h2>Corrigir nome</h2><label>Nome do aluno<input id="rnNome" type="text" value="'+esc(alunoNome(id))+'"></label><p class="muted">O histórico e os resultados continuam os mesmos; só o nome muda.</p><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar nome</button></div>');
+    m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;
+      if(x==='ok'){if(!renameAluno(id,m.querySelector('#rnNome').value)){toast('Digite o nome');return;}save();toast('Nome corrigido');}
+      m.remove();if(x==='ok')render();});},
+  transAluno(el){const id=el.dataset.id,fromId=view.id;
+    const dests=DB.turmas.filter(t=>t.id!==fromId);
+    if(!dests.length){infoBox('<p>Não há outra turma cadastrada para transferir '+esc(alunoNome(id))+'.</p>');return;}
+    const m=modal('<h2>Transferir aluno</h2><p>Transferir <b>'+esc(alunoNome(id))+'</b> para:</p><label>Turma de destino<select id="trDest">'+dests.map(t=>'<option value="'+t.id+'">'+esc(t.nome)+'</option>').join('')+'</select></label><p class="muted">Os resultados já lançados continuam guardados nas avaliações da turma atual (ele aparece lá como ex-aluno).</p><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Transferir</button></div>');
+    m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;
+      if(x==='ok'){if(!transferirAluno(id,fromId,m.querySelector('#trDest').value)){toast('Não foi possível transferir');return;}save();toast('Aluno transferido');}
+      m.remove();if(x==='ok')render();});},
+  back(el){const to=el.dataset.to;
+    if((to==='aval'||to==='anT'||to==='turma')&&el.dataset.id)nav(to,{id:el.dataset.id});
+    else if(to==='aval')nav('aval',{id:view.aval||view.id});
+    else nav(to);},
   newTurma(){nav('turma',{id:null});},openTurma(el){nav('turma',{id:el.dataset.id});},
   newAval(){form={key:[],desc:[]};nav('avalForm',{id:null});},openAval(el){nav('aval',{id:el.dataset.id});},editAval(){nav('avalForm',{id:view.id});},
   saveTurma(){
@@ -597,19 +876,37 @@ const acts={
     const nome=$('#anome').value.trim(),nq=parseInt($('#anq').value),nopt=+$('#anopt').value;
     if(!nome){toast('Digite o nome da avaliação');return;}if(!(nq>=1&&nq<=60)){toast('Questões: de 1 a 60');return;}
     const key=[...document.querySelectorAll('.qk')].map(s=>s.value),desc=[...document.querySelectorAll('.qd')].map(s=>normDesc(s.value));
+    const data=$('#adata').value||todayStr();
     let a=view.id?avalById(view.id):null;
-    if(!a){a={id:uid(),turmaId:$('#aturma').value,res:{}};DB.avaliacoes.push(a);}
-    Object.assign(a,{nome,data:$('#adata').value||todayStr(),nq,nopt,key,desc});save();toast('Avaliação salva');nav('aval',{id:a.id});},
+    const aplicar=()=>{
+      if(!a){a={id:uid(),turmaId:$('#aturma').value,res:{}};DB.avaliacoes.push(a);}
+      else{const LT='ABCDE'.slice(0,nopt);
+        for(const id in (a.res||{})){const r=a.res[id];
+          if(r.st==='ok'&&Array.isArray(r.resp))r.resp=r.resp.slice(0,nq).map(v=>(v||'').split('').filter(l=>LT.indexOf(l)>=0).join(''));}}
+      Object.assign(a,{nome,data,nq,nopt,key,desc});save();toast('Avaliação salva');nav('aval',{id:a.id});};
+    if(a){
+      const imp=avalEditImpact(a,nq,nopt,key,desc);
+      if(imp.nRes>0&&imp.structural){
+        let msg='<h2>Esta avaliação já tem resultados</h2><p>Você está mudando:</p><ul>'+imp.changes.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>'
+         +'<p>Impacto: <b>'+imp.nOk+' cartão(ões) corrigido(s)</b> serão recalculados com a nova configuração'
+         +(imp.nFalt?' e '+imp.nFalt+' falta(s) continuam registradas':'')+'.</p>';
+        if(imp.discardEntries)msg+='<p class="bad"><b>Atenção:</b> '+imp.discardEntries+' resposta(s) já registrada(s), de '+imp.discardAlunos+' aluno(s), serão <b>descartadas ou terão a alternativa removida</b> (questões removidas ou alternativa que deixa de existir). Isso não tem desfazer.</p>';
+        msg+='<p class="muted">Se era só corrigir título ou data, cancele e desfaça as outras mudanças.</p>'
+         +'<div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn danger" data-x="ok">Salvar mesmo assim</button></div>';
+        const m=modal(msg);
+        m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;m.remove();if(x==='ok')aplicar();});
+        return;}}
+    aplicar();},
   capAluno(el){cap=null;nav('cap',{aval:view.id,aluno:el.dataset.id});},
   faltou(el){const av=avalById(view.id);av.res[el.dataset.id]={st:'faltou'};save();render();},
   limpar(el){const av=avalById(view.id);delete av.res[el.dataset.id];save();render();},
   sum(){nav('sum',{id:view.id});},
   async csv(){const av=avalById(view.id),t=turmaById(av.turmaId),text=csvAval(av,t),name=(av.nome+' '+t.nome).replace(/[^\w\-]+/g,'_')+'.csv';
-    const m=modal('<h2>Planilha</h2><p class="muted">Abra no Google Planilhas ou no Excel.</p><div class="btns col"><button class="btn" data-x="share">Compartilhar / salvar arquivo</button><button class="btn2" data-x="copy">Copiar como texto</button><button class="btn2" data-x="ok">Fechar</button></div>');
+    const m=modal('<h2>Planilha</h2><p class="muted">Abra no Google Planilhas ou no Excel.</p><div class="btns col"><button class="btn" data-x="share">'+ico('share')+'Compartilhar / salvar arquivo</button><button class="btn2" data-x="copy">'+ico('copy')+'Copiar como texto</button><button class="btn2" data-x="ok">Fechar</button></div>');
     m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(!x)return;if(x==='ok')m.remove();if(x==='share'){await sendFile(name,text,'text/csv');}if(x==='copy'){await copyText(text,'Planilha (CSV)');}});},
-  pick(el){const q=+el.dataset.q,l=el.dataset.l;cap.resp[q]=cap.resp[q]===l?'':l;cap.sets[q].done=true;cap.edited=true;render();},
+  pick(el){const q=+el.dataset.q,l=el.dataset.l;cap.resp[q]=cap.resp[q]===l?'':l;cap.sets[q].done=true;cap.edited=true;(cap.manual=cap.manual||{})[q]={resp:cap.resp[q]};render();},
   qdet(el){const q=+el.dataset.q;view.qopen=view.qopen===q?null:q;render();},
-  conf(el){const q=+el.dataset.q;cap.sets[q].done=true;render();},
+  conf(el){const q=+el.dataset.q;cap.sets[q].done=true;(cap.manual=cap.manual||{})[q]={resp:cap.resp[q]};render();},
   saveCap(){doSave(true);},saveStay(){doSave(false);},
   bkShare(){const name='backup-cartao-'+todayStr()+'.txt';const text=backupText();
     const done=()=>{DB.lastBackup=Date.now();save();render();};
@@ -622,7 +919,7 @@ const acts={
         if(x==='ok'){m.remove();done();toast('Backup registrado');}});});},
   bkCopy(){copyText(backupText(),'Backup (texto)').then(ok=>{if(ok){DB.lastBackup=Date.now();save();render();}});},
   bkUndo(){confirmBox('Voltar aos dados que existiam antes da última restauração? Os dados atuais serão substituídos.','Desfazer',()=>{try{const o=migrate(JSON.parse(localStorage.getItem(KEY_PREV)));const err=validateBackup(o);if(err)throw 0;const atual=JSON.stringify(DB);DB=o;if(!save()){DB=JSON.parse(atual);throw 0;}localStorage.removeItem(KEY_PREV);nav('home');toast('Dados anteriores recuperados');}catch(e){infoBox('<p>Não foi possível desfazer. Seus dados atuais foram mantidos.</p>');}});},
-  bkImport(){const m=modal('<h2>Restaurar backup</h2><p class="muted">Isto substitui os dados atuais deste aparelho.</p><label class="btn2">Escolher arquivo de backup<input class="hid" id="bkf" type="file" accept=".json,application/json,text/plain"></label><label>Ou cole o texto do backup<textarea id="bkt" rows="4"></textarea></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="go">Restaurar</button></div>');
+  bkImport(){const m=modal('<h2>Restaurar backup</h2><p class="muted">Isto substitui os dados atuais deste aparelho.</p><label class="btn2">'+ico('upload')+'Escolher arquivo de backup<input class="hid" id="bkf" type="file" accept=".json,application/json,text/plain"></label><label>Ou cole o texto do backup<textarea id="bkt" rows="4"></textarea></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="go">Restaurar</button></div>');
     const apply=text=>{let o;
       try{o=JSON.parse(text);}catch(e){m.remove();infoBox('<p><b>Backup não restaurado.</b></p><p>O arquivo não pôde ser lido. Seus dados atuais não foram alterados.</p>');return;}
       const err=validateBackup(o);
@@ -631,7 +928,7 @@ const acts={
       confirmBox('Este backup contém: '+backupResumo(o)+'. Os dados atuais deste aparelho ('+backupResumo(DB)+') serão substituídos. Uma cópia de segurança dos dados atuais será guardada antes. Continuar?','Restaurar',()=>{
         const antes=JSON.stringify(DB);
         try{localStorage.setItem(KEY_PREV,antes);}catch(e){}
-        const novo=Object.assign({v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null},migrate(o));delete novo.app;delete novo.exportadoEm;
+        const novo=Object.assign({v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null,escola:''},migrate(o));delete novo.app;delete novo.exportadoEm;
         DB=novo;
         if(!save()){DB=JSON.parse(antes);infoBox('<p><b>Não foi possível gravar o backup neste aparelho.</b></p><p>Seus dados anteriores foram mantidos.</p>');return;}
         nav('home');toast('Backup restaurado');});};
@@ -651,23 +948,39 @@ function loadBitmap(file){return new Promise((ok,err)=>{const u=URL.createObject
   im.onerror=()=>err(new Error('img'));im.src=u;});}
 function applyRead(img){
   const av=avalById(view.aval),L=makeLayout(modelFor(av.nq),av.nopt);
-  cap={aval:av.id,L,thr:cap&&cap.thr||0.25,msg:'',res:null};
+  cap={aval:av.id,L,thr:cap&&cap.thr||0.25,msg:'',res:null,manual:{}};
   let res;try{res=analyze(img,L);}catch(e){res={ok:false};}
   if(!res.ok){cap.msg='Não achei os 4 quadrados pretos dos cantos. Fotografe o cartão inteiro, de cima, com boa luz e sem cortar os cantos. Confira se o cartão é o modelo de '+modelFor(av.nq)+' questões, alternativas A a '+'ABCDE'[av.nopt-1]+'.';render();return;}
   cap.res=res;cap.img=img;cap.rc=rectify(img,res.H,L,3);recompute();render();}
-function recompute(){const av=avalById(cap.aval);cap.sets=decideSets(cap.res,cap.L,cap.thr,av.nq);cap.resp=cap.sets.map(s=>s.letters);}
+function recompute(){const av=avalById(cap.aval);cap.sets=decideSets(cap.res,cap.L,cap.thr,av.nq);cap.resp=cap.sets.map(s=>s.letters);
+  const man=cap.manual||{};for(const q in man){cap.resp[q]=man[q].resp;if(cap.sets[q])cap.sets[q].done=true;}}
 async function onPhoto(file){
   cap=cap||{};cap.msg='Lendo...';render();
   try{const img=await loadBitmap(file);setTimeout(()=>applyRead(img),30);}catch(e){cap.msg='Não consegui abrir essa imagem.';render();}}
 window.__readImage=function(img){applyRead(img);};
 document.addEventListener('DOMContentLoaded',()=>{
-  load();
+  applyFont();load();
   $('#app').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&acts[el.dataset.act])acts[el.dataset.act](el,e);});
   $('#app').addEventListener('change',e=>{
     if(e.target.id==='f1'||e.target.id==='f2'){const f=e.target.files&&e.target.files[0];if(f){onPhoto(f);}e.target.value='';}
     if(e.target.id==='anq'||e.target.id==='anopt')buildQTab();
     if(e.target.id==='akey'){const s=e.target.value.toUpperCase().replace(/[^A-E]/g,'');document.querySelectorAll('.qk').forEach((sel,i)=>{sel.value=s[i]||'';if(sel.value!==(s[i]||''))sel.value='';});}
     if(e.target.id==='adesc'){const parts=e.target.value.split(/[\n,;\s]+/).filter(Boolean);document.querySelectorAll('.qd').forEach((inp,i)=>{if(parts[i])inp.value=parts[i];});}
+    if(gen&&view.name==='gen'&&/^g(Modelo|Nopt|NqProva|Escola|Turma|Aval|TurmaTxt|Data|AvalTxt|Modo|Copias)$/.test(e.target.id)){
+      const id=e.target.id,v=e.target.value;
+      if(id==='gModelo')gen.modelo=+v;
+      else if(id==='gNopt')gen.nopt=+v;
+      else if(id==='gNqProva')gen.nqProva=v;
+      else if(id==='gEscola'){gen.escola=v;DB.escola=v;save();}
+      else if(id==='gTurma'){gen.turmaId=v;const t=v?turmaById(v):null;gen.turmaTxt=t?t.nome:'';}
+      else if(id==='gAval'){gen.avalId=v;const av=v?avalById(v):null;
+        if(av){gen.turmaId=av.turmaId;gen.modelo=modelFor(av.nq);gen.nopt=av.nopt;gen.nqProva=av.nq;gen.avalTxt=av.nome;gen.data=av.data||gen.data;const t=turmaById(av.turmaId);gen.turmaTxt=t?t.nome:'';}}
+      else if(id==='gTurmaTxt')gen.turmaTxt=v;
+      else if(id==='gData')gen.data=v;
+      else if(id==='gAvalTxt')gen.avalTxt=v;
+      else if(id==='gModo')gen.modo=v;
+      else if(id==='gCopias')gen.copias=v;
+      render();}
   });
   $('#app').addEventListener('input',e=>{
     if(e.target.id==='thr'&&cap&&cap.res){cap.thr=e.target.value/100;$('#thrv').textContent=cap.thr.toFixed(2);recompute();$('#ans').innerHTML=ansRows(avalById(cap.aval));$('#pend').innerHTML=pendHtml();drawOverlay();}
