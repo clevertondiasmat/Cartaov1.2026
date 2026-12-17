@@ -36,6 +36,11 @@ details{margin:0 0 20px}pre{overflow:auto}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:4px 0}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .bar{display:flex;align-items:center;gap:8px;padding:6px 2px;border-top:1px solid var(--ln);cursor:pointer}.bar.open{background:rgba(120,120,120,.08)}.bq{width:34px;font-weight:600;font-size:13px}.bt{flex:1;height:16px;background:var(--bg);border:1px solid var(--ln);border-radius:5px;overflow:hidden;display:block}.bf{display:block;height:100%}.bp{width:60px;text-align:right;font-size:13px}
 .qd2{padding:8px 4px 12px;border-top:1px dashed var(--ln)}.dt td{text-align:left;vertical-align:top}.dt tr.kk{background:rgba(0,150,70,.1)}.who{font-size:12px;color:var(--mut)}.dis{margin:4px 0 0 18px;padding:0;font-size:13px}
+
+.pieRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pie{width:150px;height:150px;flex:none}.pieLeg{font-size:13px;display:grid;gap:5px}.pieLeg i,.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ln{width:100%;height:auto;display:block;margin:6px 0 2px}
+.al2{display:grid;grid-template-columns:minmax(80px,1.2fr) 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:14px}.al2 .ab{height:12px;background:var(--bg);border:1px solid var(--ln);border-radius:5px;overflow:hidden;display:block}.al2 .ab span{display:block;height:100%}.al2 .av{font-size:13px;text-align:right;white-space:nowrap}
+table.full td{line-height:1.15;min-width:44px;padding:4px 6px}table.full .pc{font-size:11px;color:var(--mut)}
 </style></head><body><div id="app"></div>
 <script>
 function makeLayout(model,nopt){
@@ -235,16 +240,37 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const todayStr=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());};
 const fmtDate=s=>s?s.split('-').reverse().join('/'):'';
-let DB={v:1,turmas:[],avaliacoes:[],lastBackup:null},storageOK=true,view={name:'home'},form={key:[],desc:[]},cap=null;
+let DB={v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null},storageOK=true,view={name:'home'},form={key:[],desc:[]},cap=null;
 const KEY='cartao_db_v1',KEY_PREV='cartao_db_v1_antes_restauracao';
 const hasPrev=()=>{try{return !!localStorage.getItem(KEY_PREV);}catch(e){return false;}};
-function load(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&Array.isArray(o.turmas)&&Array.isArray(o.avaliacoes))DB=Object.assign(DB,o);}}catch(e){storageOK=false;}}
+const KEY_V1='cartao_db_v1_antes_do_formato_2';let migrou=false;
+function migrate(o){
+  if(o&&o.v>=2&&Array.isArray(o.alunos))return o;
+  const reg=new Map();(o.alunos||[]).forEach(a=>reg.set(a.id,{id:a.id,nome:a.nome}));
+  for(const t of o.turmas)for(const a of t.alunos)if(!reg.has(a.id))reg.set(a.id,{id:a.id,nome:a.nome});
+  for(const v of o.avaliacoes)for(const id in (v.res||{}))if(!reg.has(id))reg.set(id,{id:id,nome:'(aluno sem nome)'});
+  return Object.assign({},o,{v:2,alunos:Array.from(reg.values())});}
+const sizes=d=>[d.turmas.length,d.avaliacoes.length,d.turmas.reduce((a,t)=>a+t.alunos.length,0),d.avaliacoes.reduce((a,v)=>a+Object.keys(v.res||{}).length,0)].join('/');
+function load(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);
+  if(o&&Array.isArray(o.turmas)&&Array.isArray(o.avaliacoes)){
+    if(o.v>=2&&Array.isArray(o.alunos))DB=Object.assign(DB,o);
+    else{const m=migrate(o);let safe=false;try{if(!localStorage.getItem(KEY_V1))localStorage.setItem(KEY_V1,raw);safe=localStorage.getItem(KEY_V1)!==null;}catch(e){}
+      DB=Object.assign(DB,m);
+      if(safe&&sizes(m)===sizes(o)){try{localStorage.setItem(KEY,JSON.stringify(DB));if(sizes(JSON.parse(localStorage.getItem(KEY)))===sizes(o))migrou=true;else localStorage.setItem(KEY,raw);}catch(e){try{localStorage.setItem(KEY,raw);}catch(e2){}}}}}}}catch(e){storageOK=false;}
+  if(!DB.alunos)DB.alunos=[];}
+const alunoNome=id=>{const a=(DB.alunos||[]).find(x=>x.id===id);return a?a.nome:'(aluno removido)';};
+function listAv(av,t){const cur=t.alunos.map(a=>({id:a.id,nome:a.nome,saiu:false})),ids=new Set(cur.map(a=>a.id));
+  for(const id in (av.res||{}))if(!ids.has(id))cur.push({id,nome:alunoNome(id),saiu:true});return cur;}
+function exAlunos(t){const ids=new Set(t.alunos.map(a=>a.id)),out=new Map();
+  (t.saiu||[]).forEach(id=>{if(!ids.has(id))out.set(id,alunoNome(id));});
+  for(const av of DB.avaliacoes)if(av.turmaId===t.id)for(const id in (av.res||{}))if(!ids.has(id))out.set(id,alunoNome(id));
+  return Array.from(out,e=>({id:e[0],nome:e[1]}));}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true;}catch(e){storageOK=false;return false;}}
 const turmaById=id=>DB.turmas.find(t=>t.id===id),avalById=id=>DB.avaliacoes.find(a=>a.id===id);
 const modelFor=n=>n<=20?20:n<=40?40:60;
 function nav(name,p){view=Object.assign({name},p||{});render();window.scrollTo(0,0);}
 function score(av,r){let ok=0,tot=0;for(let q=0;q<av.nq;q++){const k=av.key[q];if(!k)continue;tot++;if(((r.resp||[])[q]||'')===k)ok++;}return{ok,tot};}
-function counts(av,t){let c=0,f=0,p=0;for(const a of t.alunos){const r=av.res[a.id];if(!r)p++;else if(r.st==='faltou')f++;else c++;}return{c,f,p};}
+function counts(av,t){let c=0,f=0,p=0;for(const a of listAv(av,t)){const r=av.res[a.id];if(!r)p++;else if(r.st==='faltou')f++;else c++;}return{c,f,p};}
 // ---------- dialogs ----------
 function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box">'+html+'</div>';document.body.appendChild(m);return m;}
 function confirmBox(msg,label,cb){const m=modal('<p>'+esc(msg)+'</p><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn danger" data-x="ok">'+esc(label)+'</button></div>');m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;m.remove();if(x==='ok')cb();});}
@@ -277,13 +303,14 @@ function vHome(){
   if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
   for(const t of DB.turmas)h+='<div class="item" data-act="openTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+t.alunos.length+' alunos</div></div>';
   h+='</section><section><h2>Backup dos dados</h2><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
-    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 4 (estatísticas por questão) · 16/12</p>'
+    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 5 (histórico do aluno) · 16/12</p>'
     +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Imprima o cartão do tamanho indicado (20, 40 ou 60 questões).</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details>';
   return h;}
 function vTurma(){
   const t=view.id?turmaById(view.id):null;
   let h=topbar(t?'Turma':'Nova turma','home')+'<section><label>Nome da turma<input id="tnome" type="text" value="'+esc(t?t.nome:'')+'" placeholder="Ex.: 7º A"></label>';
-  if(t){h+='<h2>Alunos ('+t.alunos.length+')</h2>';t.alunos.forEach((a,i)=>{h+='<div class="al"><span>'+(i+1)+'. '+esc(a.nome)+'</span><button class="sm danger" data-act="delAluno" data-id="'+a.id+'">remover</button></div>';});}
+  if(t){h+='<h2>Alunos ('+t.alunos.length+')</h2>';t.alunos.forEach((a,i)=>{h+='<div class="al"><span>'+(i+1)+'. '+esc(a.nome)+'</span><button class="sm danger" data-act="retAluno" data-id="'+a.id+'">retirar da turma</button></div>';});
+    const ex=exAlunos(t);if(ex.length){h+='<h2>Ex-alunos desta turma ('+ex.length+')</h2><p class="muted">O histórico deles continua guardado nas avaliações.</p>';ex.forEach(a=>{h+='<div class="al"><span>'+esc(a.nome)+'</span><button class="sm" data-act="reativar" data-id="'+a.id+'">voltar para a turma</button></div>';});}}
   h+='<label>'+(t?'Adicionar alunos':'Alunos')+' (um por linha)<textarea id="tlista" rows="6" placeholder="Ana Souza&#10;Bruno Lima"></textarea></label><button class="btn" data-act="saveTurma">Salvar</button>'+(t?'<button class="btn2 danger" data-act="delTurma">Excluir turma</button>':'')+'</section>';
   return h;}
 function vAvalForm(){
@@ -321,6 +348,7 @@ function vAval(){
     if(r&&r.st==='faltou'){st='<span class="warn">faltou</span>';x='<button class="sm" data-act="limpar" data-id="'+a.id+'">desfazer</button>';}
     else if(r){const s=score(av,r);st='<b class="ok">'+s.ok+'/'+s.tot+'</b>';x='<button class="sm" data-act="limpar" data-id="'+a.id+'">apagar</button>';}
     h+='<div class="al"><span class="nm" data-act="capAluno" data-id="'+a.id+'">'+(i+1)+'. '+esc(a.nome)+'</span><span class="st" data-act="capAluno" data-id="'+a.id+'">'+st+'</span>'+x+'</div>';});
+  const exs=listAv(av,t).filter(a=>a.saiu);if(exs.length){h+='<h2 style="margin-top:14px">Ex-alunos com resultado</h2>';exs.forEach(a=>{const r=av.res[a.id];let st=r.st==='faltou'?'<span class="warn">faltou</span>':(()=>{const s=score(av,r);return '<b class="ok">'+s.ok+'/'+s.tot+'</b>';})();h+='<div class="al"><span class="nm muted">'+esc(a.nome)+'</span><span class="st">'+st+'</span></div>';});}
   return h+'</section>';}
 function vCap(){
   const av=avalById(view.aval),t=turmaById(av.turmaId),al=t.alunos.find(a=>a.id===view.aluno);
@@ -352,21 +380,60 @@ function drawOverlay(){
 const BANDS={r:['#c62828','0 a 25%'],o:['#ef6c00','25 a 50%'],y:['#f9a825','50 a 75%'],g:['#2e7d32','75 a 100%']};
 const bandOf=(ok,n)=>ok*4<=n?'r':ok*2<=n?'o':ok*4<=3*n?'y':'g';
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+function pieSvg(parts){
+  const tot=parts.reduce((a,p)=>a+p.c,0);if(!tot)return '';
+  let s='<svg viewBox="0 0 160 160" class="pie" role="img" aria-label="Alunos por faixa de acerto">',a0=-Math.PI/2;
+  const live=parts.filter(p=>p.c>0);
+  if(live.length===1)s+='<circle cx="80" cy="80" r="72" fill="'+live[0].color+'"/>';
+  else for(const p of live){const f=p.c/tot,a1=a0+f*2*Math.PI,x0=80+72*Math.cos(a0),y0=80+72*Math.sin(a0),x1=80+72*Math.cos(a1),y1=80+72*Math.sin(a1);
+    s+='<path d="M80 80 L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A72 72 0 '+(f>0.5?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+p.color+'" stroke="var(--card)" stroke-width="2"/>';a0=a1;}
+  return s+'</svg>';}
+function lineSvg(av,st){
+  const n=av.nq,W=360,H=200,pl=36,pr=12,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,X=i=>pl+(n===1?iw/2:i*iw/(n-1)),Y=p=>pt+ih*(1-p/100);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="ln" role="img" aria-label="Percentual de acerto por questão">';
+  [[0,25,'r'],[25,50,'o'],[50,75,'y'],[75,100,'g']].forEach(b=>{s+='<rect x="'+pl+'" y="'+Y(b[1])+'" width="'+iw+'" height="'+(Y(b[0])-Y(b[1]))+'" fill="'+BANDS[b[2]][0]+'" opacity=".10"/>';});
+  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)" stroke-width="1"/><text x="'+(pl-5)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+v+'%</text>';});
+  const stp=n>40?5:n>20?2:1;for(let i=0;i<n;i++)if(i%stp===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+(i+1)+'</text>';
+  const avg=st.tot&&st.n?st.somaOk/(st.n*st.tot)*100:null;
+  if(avg!==null)s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(avg)+'" y2="'+Y(avg)+'" stroke="#5c6bc0" stroke-width="1.2" stroke-dasharray="4 3"/>';
+  let seg=[];const flush=()=>{if(seg.length>1)s+='<polyline fill="none" stroke="#5c6bc0" stroke-width="1.8" points="'+seg.join(' ')+'"/>';seg=[];};
+  const pts=[];st.q.forEach((o,i)=>{if(!o.key){flush();return;}const p=o.ok/st.n*100;seg.push(X(i).toFixed(1)+','+Y(p).toFixed(1));pts.push([i,p,o]);});flush();
+  pts.forEach(q=>{s+='<circle cx="'+X(q[0]).toFixed(1)+'" cy="'+Y(q[1]).toFixed(1)+'" r="4" fill="'+BANDS[bandOf(q[2].ok,st.n)][0]+'" stroke="var(--card)" stroke-width="1.2"/>';});
+  return s+'</svg>'+(avg!==null?'<div class="muted" style="font-size:12px"><span style="color:#5c6bc0">- - -</span> média geral de acertos: '+Math.round(avg)+'%</div>':'');}
+function cellAlt(n,tot,rgb,min,ring){const p=tot?n/tot:0,a=(min+(0.55-min)*p).toFixed(2);
+  return '<td style="background:rgba('+rgb+','+a+');'+(ring?'box-shadow:inset 0 0 0 2px rgba(255,167,38,.95);':'')+'"><b>'+n+'</b><br><span class="pc">'+pct(n,tot)+'%</span></td>';}
 function vSum(){
-  const av=avalById(view.id),t=turmaById(av.turmaId),st=stats(av,t),L='ABCDE'.slice(0,av.nopt).split('');
+  const av=avalById(view.id),t=turmaById(av.turmaId),st=stats(av,t),L='ABCDE'.slice(0,av.nopt).split(''),la=listAv(av,t);
   let h=topbar('Resumo','aval',av.id)+'<section><b>'+esc(av.nome)+'</b><div class="muted">'+esc(t.nome)+' · '+fmtDate(av.data)+'</div>';
   if(!st.n)return h+'<p>Ainda não há cartões corrigidos.</p></section>';
   h+='<div class="chips"><span>Participantes: '+st.n+(st.falt?' ('+st.falt+' faltaram)':'')+'</span><span>Média da turma: '+st.media.toFixed(1)+' de '+st.tot+'</span><span>Acertos gerais: '+pct(st.somaOk,st.n*st.tot)+'%</span><span>Maior nota: '+st.max+'</span><span>Menor nota: '+st.min+'</span></div></section>';
+  // alunos por aluno
+  const rows=la.map(a=>{const r=av.res[a.id];if(!r)return{a,k:'pend'};if(r.st==='faltou')return{a,k:'faltou'};const s=score(av,r);return{a,k:'ok',ok:s.ok,tot:s.tot,b:s.tot?bandOf(s.ok,s.tot):null};});
+  const done=rows.filter(x=>x.k==='ok'&&x.b);
+  const parts=['r','o','y','g'].map(k=>({k,c:done.filter(x=>x.b===k).length,color:BANDS[k][0],label:BANDS[k][1]}));
+  h+='<section><h2>Alunos por faixa de acerto</h2><div class="pieRow">'+pieSvg(parts)+'<div class="pieLeg">'+parts.slice().reverse().map(p=>'<div><i style="background:'+p.color+'"></i>'+p.label+': <b>'+p.c+'</b> aluno(s) ('+pct(p.c,done.length)+'%)</div>').join('')+'</div></div></section>';
+  // barras por questão
   h+='<section><h2>Acertos por questão</h2><div class="leg">'+Object.keys(BANDS).map(k=>'<span><i style="background:'+BANDS[k][0]+'"></i>'+BANDS[k][1]+'</span>').join('')+'</div><p class="muted">Toque numa questão para ver os detalhes.</p>';
   st.q.forEach((o,i)=>{
     if(!o.key){h+='<div class="bar" data-act="qdet" data-q="'+i+'"><span class="bq">Q'+(i+1)+'</span><span class="bt"><span class="bf" style="width:0"></span></span><span class="bp muted">sem gabarito</span></div>';return;}
     const p=pct(o.ok,st.n),c=BANDS[bandOf(o.ok,st.n)][0];
     h+='<div class="bar'+(view.qopen===i?' open':'')+'" data-act="qdet" data-q="'+i+'"><span class="bq">Q'+(i+1)+'</span><span class="bt"><span class="bf" style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="bp"><b>'+p+'%</b></span></div>';
     if(view.qopen===i)h+=qDetail(av,st,o,i,L);});
-  h+='</section><section><details><summary>Tabela completa por alternativa</summary><div class="scroll"><table class="sm"><tr><th>Q</th><th>Gab</th><th>%</th>'+L.map(l=>'<th>'+l+'</th>').join('')+'<th>Br.</th><th>Inv.</th></tr>';
-  st.q.forEach((o,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+(o.key||'-')+'</td><td><b>'+(o.key?pct(o.ok,st.n):'-')+'</b></td>';
-    L.forEach(l=>{const p=o.cnt[l]/st.n,isK=l===o.key,isD=l===o.top;h+='<td style="background:'+(isK?'rgba(0,150,70,':isD?'rgba(230,130,0,':'rgba(120,120,120,')+(0.08+p*0.6).toFixed(2)+')">'+(p?Math.round(p*100):'')+'</td>';});
-    h+='<td>'+(o.blank?pct(o.blank,st.n):'')+'</td><td>'+(o.inv?pct(o.inv,st.n):'')+'</td></tr>';});
+  h+='</section><section><h2>Linha de acertos por questão</h2>'+lineSvg(av,st)+'</section>';
+  // lista por aluno
+  const ord=view.ord==='nome'?'nome':'nota';
+  const ok=rows.filter(x=>x.k==='ok').sort((a,b)=>ord==='nome'?a.a.nome.localeCompare(b.a.nome,'pt-BR'):(b.ok/(b.tot||1))-(a.ok/(a.tot||1))||a.a.nome.localeCompare(b.a.nome,'pt-BR'));
+  const rest=rows.filter(x=>x.k!=='ok').sort((a,b)=>a.a.nome.localeCompare(b.a.nome,'pt-BR'));
+  h+='<section><div class="hd"><h2>Acertos por aluno</h2><button class="sm" data-act="ord">Ordem: '+(ord==='nota'?'maior nota':'nome')+'</button></div>';
+  ok.forEach(x=>{const p=x.tot?pct(x.ok,x.tot):0,c=x.b?BANDS[x.b][0]:'#999';
+    h+='<div class="al2"><span class="an">'+esc(x.a.nome)+(x.a.saiu?' <small class="muted">(saiu da turma)</small>':'')+'</span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+x.ok+'</b> de '+x.tot+' · <b>'+p+'%</b></span></div>';});
+  rest.forEach(x=>{h+='<div class="al2 muted"><span class="an">'+esc(x.a.nome)+(x.a.saiu?' (saiu da turma)':'')+'</span><span class="ab"></span><span class="av">'+(x.k==='faltou'?'faltou':'pendente')+'</span></div>';});
+  h+='</section>';
+  // tabela completa
+  h+='<section><details><summary>Tabela completa por alternativa</summary><p class="muted" style="margin-top:8px">Cada célula mostra o <b>número de alunos</b> e o <b>percentual</b>. <span class="sw" style="background:rgba(46,125,50,.45)"></span>verde = gabarito · <span class="sw" style="background:rgba(79,110,230,.4)"></span>azul = demais alternativas (mais forte = mais alunos) · anel âmbar = distrator mais marcado · cinza = branco · rosa = inválida.</p><div class="scroll"><table class="sm full"><tr><th>Q</th><th>Gab</th>'+L.map(l=>'<th>'+l+'</th>').join('')+'<th>Br.</th><th>Inv.</th></tr>';
+  st.q.forEach((o,i)=>{h+='<tr><td><b>'+(i+1)+'</b></td><td>'+(o.key||'-')+'</td>';
+    L.forEach(l=>{const isK=l===o.key;h+=isK?cellAlt(o.cnt[l],st.n,'46,125,50',.18):cellAlt(o.cnt[l],st.n,'79,110,230',.05,!!o.key&&l===o.top&&o.cnt[l]>0);});
+    h+=cellAlt(o.blank,st.n,'150,150,150',.05)+cellAlt(o.inv,st.n,'216,67,120',.05)+'</tr>';});
   h+='</table></div></details></section>';
   return h+'<section><button class="btn2" data-act="csv">Exportar planilha (CSV)</button></section>';}
 function qDetail(av,st,o,i,L){
@@ -379,8 +446,8 @@ function qDetail(av,st,o,i,L){
   h+='<div class="muted" style="margin-top:6px">Distratores mais escolhidos</div>'+(dis.length?'<ol class="dis">'+dis.map(l=>'<li><b>'+l+'</b> — '+o.cnt[l]+' aluno(s), '+pct(o.cnt[l],n)+'%</li>').join('')+'</ol>':'<p class="muted">Nenhum erro por alternativa nesta questão.</p>')+'</div>';
   return h;}
 function stats(av,t){
-  const L='ABCDE'.slice(0,av.nopt).split(''),al=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='ok'),n=al.length,
-    falt=t.alunos.filter(a=>av.res[a.id]&&av.res[a.id].st==='faltou').length;
+  const L='ABCDE'.slice(0,av.nopt).split(''),LA=listAv(av,t),al=LA.filter(a=>av.res[a.id]&&av.res[a.id].st==='ok'),n=al.length,
+    falt=LA.filter(a=>av.res[a.id]&&av.res[a.id].st==='faltou').length;
   const notas=al.map(a=>score(av,av.res[a.id]).ok),tot=score(av,{resp:[]}).tot;
   const q=[];for(let i=0;i<av.nq;i++){const cnt={},who={blank:[],inv:[]};L.forEach(l=>{cnt[l]=0;who[l]=[];});let blank=0,inv=0,ok=0;
     for(const a of al){const v=(av.res[a.id].resp||[])[i]||'';
@@ -395,9 +462,9 @@ function csvAval(av,t){
   const q=av.nq,cell=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
   const rows=[['Aluno','Status','Acertos','Questões pontuadas','Percentual']];for(let i=0;i<q;i++)rows[0].push('Q'+(i+1));
   rows.push(['GABARITO','','','',''].concat(av.key.slice(0,q)));rows.push(['DESCRITOR','','','',''].concat(av.desc.slice(0,q)));
-  for(const a of t.alunos){const r=av.res[a.id];if(!r){rows.push([a.nome,'pendente']);continue;}
-    if(r.st==='faltou'){rows.push([a.nome,'faltou']);continue;}
-    const s=score(av,r),row=[a.nome,'corrigido',s.ok,s.tot,s.tot?Math.round(s.ok/s.tot*100):''];for(let i=0;i<q;i++)row.push((r.resp||[])[i]||'');rows.push(row);}
+  for(const a of listAv(av,t)){const r=av.res[a.id],nm=a.nome+(a.saiu?' (saiu da turma)':'');if(!r){rows.push([nm,'pendente']);continue;}
+    if(r.st==='faltou'){rows.push([nm,'faltou']);continue;}
+    const s=score(av,r),row=[nm,'corrigido',s.ok,s.tot,s.tot?Math.round(s.ok/s.tot*100):''];for(let i=0;i<q;i++)row.push((r.resp||[])[i]||'');rows.push(row);}
   return '﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n');}
 function backupText(){return JSON.stringify(Object.assign({app:'cartao-resposta',exportadoEm:new Date().toISOString()},DB));}
 function validateBackup(o){
@@ -436,9 +503,11 @@ const acts={
     const nome=$('#tnome').value.trim();if(!nome){toast('Digite o nome da turma');return;}
     const lines=($('#tlista').value||'').split('\n').map(s=>s.trim()).filter(Boolean);
     let t=view.id?turmaById(view.id):null;if(!t){t={id:uid(),nome,alunos:[]};DB.turmas.push(t);}t.nome=nome;
-    for(const l of lines)t.alunos.push({id:uid(),nome:l});save();toast('Turma salva');nav('home');},
-  delAluno(el){const t=turmaById(view.id),a=t.alunos.find(x=>x.id===el.dataset.id);confirmBox('Remover '+a.nome+'? As correções dele serão apagadas.','Remover',()=>{t.alunos=t.alunos.filter(x=>x.id!==a.id);DB.avaliacoes.forEach(av=>{delete av.res[a.id];});save();render();});},
-  delTurma(){const t=turmaById(view.id);confirmBox('Excluir a turma '+t.nome+' e as avaliações dela?','Excluir',()=>{DB.avaliacoes=DB.avaliacoes.filter(a=>a.turmaId!==t.id);DB.turmas=DB.turmas.filter(x=>x.id!==t.id);save();nav('home');});},
+    for(const l of lines){const a={id:uid(),nome:l};(DB.alunos=DB.alunos||[]).push({id:a.id,nome:l});t.alunos.push({id:a.id,nome:l});}save();toast('Turma salva');nav('home');},
+  retAluno(el){const t=turmaById(view.id),a=t.alunos.find(x=>x.id===el.dataset.id);confirmBox('Retirar '+a.nome+' da turma? Os resultados dele nas avaliações continuam guardados e ele pode voltar depois.','Retirar',()=>{t.alunos=t.alunos.filter(x=>x.id!==a.id);t.saiu=(t.saiu||[]).filter(x=>x!==a.id).concat(a.id);save();render();});},
+  reativar(el){const t=turmaById(view.id),id=el.dataset.id;if(!t.alunos.some(x=>x.id===id)){t.alunos.push({id:id,nome:alunoNome(id)});}t.saiu=(t.saiu||[]).filter(x=>x!==id);save();render();},
+  ord(){view.ord=view.ord==='nome'?'nota':'nome';render();},
+  delTurma(){const t=turmaById(view.id);confirmBox('Excluir a turma '+t.nome+' e as avaliações dela? Os resultados dessas avaliações serão apagados (os alunos continuam cadastrados).','Excluir',()=>{DB.avaliacoes=DB.avaliacoes.filter(a=>a.turmaId!==t.id);DB.turmas=DB.turmas.filter(x=>x.id!==t.id);save();nav('home');});},
   saveAval(){
     const nome=$('#anome').value.trim(),nq=parseInt($('#anq').value),nopt=+$('#anopt').value;
     if(!nome){toast('Digite o nome da avaliação');return;}if(!(nq>=1&&nq<=60)){toast('Questões: de 1 a 60');return;}
@@ -467,7 +536,7 @@ const acts={
         else{ta.select();toast('Selecione o texto e copie manualmente');}}
         if(x==='ok'){m.remove();done();toast('Backup registrado');}});});},
   bkCopy(){copyText(backupText(),'Backup (texto)').then(ok=>{if(ok){DB.lastBackup=Date.now();save();render();}});},
-  bkUndo(){confirmBox('Voltar aos dados que existiam antes da última restauração? Os dados atuais serão substituídos.','Desfazer',()=>{try{const o=JSON.parse(localStorage.getItem(KEY_PREV));const err=validateBackup(o);if(err)throw 0;const atual=JSON.stringify(DB);DB=o;if(!save()){DB=JSON.parse(atual);throw 0;}localStorage.removeItem(KEY_PREV);nav('home');toast('Dados anteriores recuperados');}catch(e){infoBox('<p>Não foi possível desfazer. Seus dados atuais foram mantidos.</p>');}});},
+  bkUndo(){confirmBox('Voltar aos dados que existiam antes da última restauração? Os dados atuais serão substituídos.','Desfazer',()=>{try{const o=migrate(JSON.parse(localStorage.getItem(KEY_PREV)));const err=validateBackup(o);if(err)throw 0;const atual=JSON.stringify(DB);DB=o;if(!save()){DB=JSON.parse(atual);throw 0;}localStorage.removeItem(KEY_PREV);nav('home');toast('Dados anteriores recuperados');}catch(e){infoBox('<p>Não foi possível desfazer. Seus dados atuais foram mantidos.</p>');}});},
   bkImport(){const m=modal('<h2>Restaurar backup</h2><p class="muted">Isto substitui os dados atuais deste aparelho.</p><label class="btn2">Escolher arquivo de backup<input class="hid" id="bkf" type="file" accept=".json,application/json,text/plain"></label><label>Ou cole o texto do backup<textarea id="bkt" rows="4"></textarea></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="go">Restaurar</button></div>');
     const apply=text=>{let o;
       try{o=JSON.parse(text);}catch(e){m.remove();infoBox('<p><b>Backup não restaurado.</b></p><p>O arquivo não pôde ser lido. Seus dados atuais não foram alterados.</p>');return;}
@@ -477,7 +546,7 @@ const acts={
       confirmBox('Este backup contém: '+backupResumo(o)+'. Os dados atuais deste aparelho ('+backupResumo(DB)+') serão substituídos. Uma cópia de segurança dos dados atuais será guardada antes. Continuar?','Restaurar',()=>{
         const antes=JSON.stringify(DB);
         try{localStorage.setItem(KEY_PREV,antes);}catch(e){}
-        const novo=Object.assign({v:1,turmas:[],avaliacoes:[],lastBackup:null},o);delete novo.app;delete novo.exportadoEm;
+        const novo=Object.assign({v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null},migrate(o));delete novo.app;delete novo.exportadoEm;
         DB=novo;
         if(!save()){DB=JSON.parse(antes);infoBox('<p><b>Não foi possível gravar o backup neste aparelho.</b></p><p>Seus dados anteriores foram mantidos.</p>');return;}
         nav('home');toast('Backup restaurado');});};
@@ -518,7 +587,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#app').addEventListener('input',e=>{
     if(e.target.id==='thr'&&cap&&cap.res){cap.thr=e.target.value/100;$('#thrv').textContent=cap.thr.toFixed(2);recompute();$('#ans').innerHTML=ansRows(avalById(cap.aval));$('#pend').innerHTML=pendHtml();drawOverlay();}
     if(e.target.id==='anq')buildQTab();});
-  render();});
+  render();
+  if(migrou)setTimeout(()=>infoBox('<p><b>Dados atualizados para o novo formato.</b></p><p>Seus alunos agora têm cadastro permanente, e retirar um aluno da turma não apaga mais o histórico dele. Uma cópia dos dados antigos ficou guardada neste aparelho.</p>'),300);});
 
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
