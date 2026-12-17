@@ -41,6 +41,8 @@ details{margin:0 0 20px}pre{overflow:auto}
 .ln{width:100%;height:auto;display:block;margin:6px 0 2px}
 .al2{display:grid;grid-template-columns:minmax(80px,1.2fr) 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:14px}.al2 .ab{height:12px;background:var(--bg);border:1px solid var(--ln);border-radius:5px;overflow:hidden;display:block}.al2 .ab span{display:block;height:100%}.al2 .av{font-size:13px;text-align:right;white-space:nowrap}
 table.full td{line-height:1.15;min-width:44px;padding:4px 6px}table.full .pc{font-size:11px;color:var(--mut)}
+
+.drow{cursor:pointer}.drow.open{background:rgba(120,120,120,.08)}.drow .al2{border-top:1px solid var(--ln)}
 </style></head><body><div id="app"></div>
 <script>
 function makeLayout(model,nopt){
@@ -294,7 +296,7 @@ function bannerBackup(){
     else if(days>=7)h+='<div class="alert">Último backup há '+days+' dias. Faça outro.</div>';}
   return h;}
 function vHome(){
-  let h='<h1>Cartão-resposta</h1>'+bannerBackup();
+  let h='<h1>Cartão-resposta</h1>'+bannerBackup()+'<section><button class="btn2" data-act="openAn" style="margin:0">Análises (turmas, descritores, evolução)</button></section>';
   h+='<section><div class="hd"><h2>Avaliações</h2><button class="sm" data-act="newAval">+ Nova</button></div>';
   if(!DB.avaliacoes.length)h+='<p class="muted">Nenhuma avaliação ainda. Cadastre uma turma e depois a avaliação.</p>';
   for(const a of DB.avaliacoes.slice().reverse()){const t=turmaById(a.turmaId);const c=t?counts(a,t):{c:0,f:0,p:0};
@@ -303,13 +305,13 @@ function vHome(){
   if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
   for(const t of DB.turmas)h+='<div class="item" data-act="openTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+t.alunos.length+' alunos</div></div>';
   h+='</section><section><h2>Backup dos dados</h2><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
-    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Etapa 5 (histórico do aluno) · 16/12</p>'
+    +'<button class="btn" data-act="bkShare">Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">Copiar backup como texto</button><button class="btn2" data-act="bkImport">Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">Desfazer última restauração</button>':'')+'</section>'+'<p class="muted" style="text-align:center;margin-top:18px">Versão: Análises 1 (turma) · 17/12</p>'
     +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Imprima o cartão do tamanho indicado (20, 40 ou 60 questões).</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details>';
   return h;}
 function vTurma(){
   const t=view.id?turmaById(view.id):null;
   let h=topbar(t?'Turma':'Nova turma','home')+'<section><label>Nome da turma<input id="tnome" type="text" value="'+esc(t?t.nome:'')+'" placeholder="Ex.: 7º A"></label>';
-  if(t){h+='<h2>Alunos ('+t.alunos.length+')</h2>';t.alunos.forEach((a,i)=>{h+='<div class="al"><span>'+(i+1)+'. '+esc(a.nome)+'</span><button class="sm danger" data-act="retAluno" data-id="'+a.id+'">retirar da turma</button></div>';});
+  if(t){h+='<button class="btn2" data-act="anTurma" data-id="'+t.id+'">Análise desta turma</button><h2>Alunos ('+t.alunos.length+')</h2>';t.alunos.forEach((a,i)=>{h+='<div class="al"><span>'+(i+1)+'. '+esc(a.nome)+'</span><button class="sm danger" data-act="retAluno" data-id="'+a.id+'">retirar da turma</button></div>';});
     const ex=exAlunos(t);if(ex.length){h+='<h2>Ex-alunos desta turma ('+ex.length+')</h2><p class="muted">O histórico deles continua guardado nas avaliações.</p>';ex.forEach(a=>{h+='<div class="al"><span>'+esc(a.nome)+'</span><button class="sm" data-act="reativar" data-id="'+a.id+'">voltar para a turma</button></div>';});}}
   h+='<label>'+(t?'Adicionar alunos':'Alunos')+' (um por linha)<textarea id="tlista" rows="6" placeholder="Ana Souza&#10;Bruno Lima"></textarea></label><button class="btn" data-act="saveTurma">Salvar</button>'+(t?'<button class="btn2 danger" data-act="delTurma">Excluir turma</button>':'')+'</section>';
   return h;}
@@ -332,8 +334,8 @@ function buildQTab(){
   const key=oldK.length?oldK:form.key,desc=oldD.length?oldD:form.desc;
   const opts='<option value="">(sem gab.)</option>'+'ABCDE'.slice(0,nopt).split('').map(l=>'<option>'+l+'</option>').join('');
   let h='<table class="qt"><tr><th>Q</th><th>Gabarito</th><th>Descritor</th></tr>';
-  for(let i=0;i<n;i++)h+='<tr><td>'+(i+1)+'</td><td><select class="qk">'+opts+'</select></td><td><input class="qd" type="text" autocomplete="off"></td></tr>';
-  $('#qtab').innerHTML=h+'</table><p class="muted">Questão sem gabarito não entra na nota (anulada).</p>';
+  for(let i=0;i<n;i++)h+='<tr><td>'+(i+1)+'</td><td><select class="qk">'+opts+'</select></td><td><input class="qd" type="text" autocomplete="off" list="dlist"></td></tr>';
+  $('#qtab').innerHTML=h+'</table><datalist id="dlist">'+descUsados().map(d=>'<option value="'+esc(d)+'">').join('')+'</datalist><p class="muted">Questão sem gabarito não entra na nota (anulada).</p>';
   document.querySelectorAll('.qk').forEach((s,i)=>{if(key[i])s.value=key[i];if(s.value!==(key[i]||''))s.value='';});
   document.querySelectorAll('.qd').forEach((s,i)=>{s.value=desc[i]||'';});
   const m=modelFor(n);$('#amodel').textContent='Cartão a imprimir: modelo de '+m+' questões, alternativas A a '+'ABCDE'[nopt-1]+(m>n?' (as '+(m-n)+' últimas linhas ficam em branco)':'')+'.';
@@ -490,12 +492,95 @@ function validateBackup(o){
 function backupResumo(o){let al=0,rs=0;for(const t of o.turmas)al+=t.alunos.length;for(const v of o.avaliacoes)for(const k in v.res)if(v.res[k].st==='ok')rs++;
   return o.turmas.length+' turmas, '+al+' alunos, '+o.avaliacoes.length+' avaliações, '+rs+' cartões lidos';}
 // ---------- rendering ----------
+function normDesc(s){return String(s||'').trim().toUpperCase().replace(/\s+/g,'');}
+const SEMD='SEM DESCRITOR';
+function descUsados(){const s=new Set();for(const a of DB.avaliacoes)for(const d of (a.desc||[])){const n=normDesc(d);if(n)s.add(n);}return Array.from(s).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));}
+const fmtN=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace('.',',');
+function anData(t){
+  const evs=DB.avaliacoes.filter(a=>a.turmaId===t.id).slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')||a.nome.localeCompare(b.nome,'pt-BR'));
+  const cur=new Set(t.alunos.map(a=>a.id)),stu=new Map(),D={},E=[];
+  evs.forEach((av,ei)=>{const e={av,n:0,falt:0,pcts:[],ok:0,tot:0};
+    for(const id in (av.res||{})){const r=av.res[id];
+      if(r.st==='faltou'){e.falt++;continue;}if(r.st!=='ok')continue;
+      let s=stu.get(id);if(!s){s={id,nome:alunoNome(id),saiu:!cur.has(id),ev:[],d:{},ok:0,tot:0};stu.set(id,s);}
+      let ok=0,tot=0;
+      for(let q=0;q<av.nq;q++){const k=av.key[q];if(!k)continue;const hit=((r.resp||[])[q]||'')===k?1:0;tot++;ok+=hit;
+        const dn=normDesc(av.desc[q])||SEMD,d=D[dn]||(D[dn]={nome:dn,ok:0,tot:0,ev:{},st:{},qs:{}});
+        d.ok+=hit;d.tot++;
+        const de=d.ev[ei]||(d.ev[ei]={ok:0,tot:0});de.ok+=hit;de.tot++;
+        const ds=d.st[id]||(d.st[id]={ok:0,tot:0});ds.ok+=hit;ds.tot++;
+        const sd=s.d[dn]||(s.d[dn]={ok:0,tot:0});sd.ok+=hit;sd.tot++;
+        const qk=ei+'_'+q,qq=d.qs[qk]||(d.qs[qk]={ei,q,ok:0,n:0});qq.n++;qq.ok+=hit;}
+      if(tot){s.ev.push({ei,ok,tot});s.ok+=ok;s.tot+=tot;e.pcts.push(ok/tot*100);e.ok+=ok;e.tot+=tot;e.n++;}}
+    E.push(e);});
+  const Dl=Object.values(D);Dl.forEach(d=>{d.ns=Object.keys(d.st).length;d.qa=Object.values(d.qs);});
+  const Q=[];Dl.forEach(d=>d.qa.forEach(q=>Q.push({ev:evs[q.ei],q:q.q,desc:d.nome,ok:q.ok,n:q.n})));
+  return{evs,E,stu:Array.from(stu.values()),D:Dl,Q};}
+function lineMulti(labels,series){
+  const n=labels.length,W=360,H=205,pl=36,pr=12,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,X=i=>pl+(n===1?iw/2:i*iw/(n-1)),Y=p=>pt+ih*(1-p/100);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="ln" role="img">';
+  [[0,25,'r'],[25,50,'o'],[50,75,'y'],[75,100,'g']].forEach(b=>{s+='<rect x="'+pl+'" y="'+Y(b[1])+'" width="'+iw+'" height="'+(Y(b[0])-Y(b[1]))+'" fill="'+BANDS[b[2]][0]+'" opacity=".10"/>';});
+  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--ln)"/><text x="'+(pl-5)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+v+'%</text>';});
+  const stp=n>24?4:n>12?2:1;labels.forEach((l,i)=>{if(i%stp===0||i===n-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+l+'</text>';});
+  series.forEach(se=>{let seg=[];const fl=()=>{if(seg.length>1)s+='<polyline fill="none" stroke="'+se.color+'" stroke-width="'+(se.w||1.8)+'"'+(se.dash?' stroke-dasharray="4 3"':'')+' points="'+seg.join(' ')+'"/>';seg=[];};
+    se.v.forEach((p,i)=>{if(p==null){fl();return;}seg.push(X(i).toFixed(1)+','+Y(p).toFixed(1));});fl();
+    if(se.dots)se.v.forEach((p,i)=>{if(p==null)return;const c=se.dots==='band'?BANDS[bandOf(Math.round(p),100)][0]:se.color;s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="4" fill="'+c+'" stroke="var(--card)" stroke-width="1.2"/>';});});
+  return s+'</svg>';}
+function bandRow(label,ok,tot,extra){const p=tot?pct(ok,tot):0,c=tot?BANDS[bandOf(ok,tot)][0]:'#999';
+  return '<div class="al2"><span class="an">'+label+'</span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+ok+'</b>/'+tot+' · <b>'+p+'%</b>'+(extra||'')+'</span></div>';}
+function vAn(){
+  let h=topbar('Análises','home')+'<section><h2>Escolha a turma</h2>';
+  if(!DB.turmas.length)h+='<p class="muted">Nenhuma turma ainda.</p>';
+  for(const t of DB.turmas){const n=DB.avaliacoes.filter(a=>a.turmaId===t.id).length;h+='<div class="item" data-act="anTurma" data-id="'+t.id+'"><div><b>'+esc(t.nome)+'</b></div><div class="muted r">'+n+' avaliações<br>'+t.alunos.length+' alunos</div></div>';}
+  return h+'<p class="muted" style="margin-top:10px">A análise de cada aluno vem na próxima entrega.</p></section>';}
+function vAnT(){
+  const t=turmaById(view.id),A=anData(t);let h=topbar(t.nome+' · análise','an')+'<section>';
+  const part=A.E.reduce((a,e)=>a+e.n,0),falt=A.E.reduce((a,e)=>a+e.falt,0),sok=A.E.reduce((a,e)=>a+e.ok,0),stot=A.E.reduce((a,e)=>a+e.tot,0);
+  if(!part)return h+'<p>Ainda não há cartões corrigidos nesta turma.</p></section>';
+  h+='<div class="chips"><span>Alunos na turma: '+t.alunos.length+'</span><span>Avaliações: '+A.evs.length+'</span><span>Acerto geral: <b>'+pct(sok,stot)+'%</b> ('+sok+'/'+stot+')</span><span>Faltas: '+pct(falt,falt+part)+'%</span></div></section>';
+  // evolução
+  const lab=A.evs.map((e,i)=>String(i+1)),mean=A.E.map(e=>e.n?e.pcts.reduce((a,b)=>a+b,0)/e.n:null);
+  h+='<section><h2>Evolução da turma</h2>'+lineMulti(lab,[{v:A.E.map(e=>e.n?Math.max.apply(null,e.pcts):null),color:'#2e7d32',dash:1,w:1},{v:A.E.map(e=>e.n?Math.min.apply(null,e.pcts):null),color:'#c62828',dash:1,w:1},{v:mean,color:'#5c6bc0',dots:'band',w:2.2}])
+   +'<div class="muted" style="font-size:12px"><span style="color:#5c6bc0">━</span> média da turma · <span style="color:#2e7d32">- -</span> maior · <span style="color:#c62828">- -</span> menor (em % de acertos)</div>';
+  A.E.forEach((e,i)=>{const m=mean[i],pv=i>0?mean[i-1]:null;let d='';if(m!=null&&pv!=null){const x=Math.round(m-pv);d=x>0?' <b class="ok">▲ +'+x+' pts</b>':x<0?' <b class="bad">▼ '+x+' pts</b>':' <span class="muted">= igual</span>';}
+    h+='<div class="al2"><span class="an">'+(i+1)+' · '+esc(e.av.nome)+' <small class="muted">'+fmtDate(e.av.data)+'</small></span><span></span><span class="av">'+(m==null?'<span class="muted">sem notas</span>':'<b>'+Math.round(m)+'%</b> · '+e.n+' alunos'+d)+'</span></div>';});
+  h+='</section>';
+  // descritores
+  const Dl=A.D.slice().sort((a,b)=>(a.nome===SEMD)-(b.nome===SEMD)||a.ok/a.tot-b.ok/b.tot);
+  h+='<section><h2>Acerto por descritor</h2><div class="leg">'+Object.keys(BANDS).map(k=>'<span><i style="background:'+BANDS[k][0]+'"></i>'+BANDS[k][1]+'</span>').join('')+'</div><p class="muted">Do mais fraco ao mais forte. Em cada linha: acertos/questões <b>em média por aluno</b> e o %. Toque para detalhar.</p>';
+  Dl.forEach(d=>{const op=view.dopen===d.nome;
+    const p=pct(d.ok,d.tot),c=BANDS[bandOf(d.ok,d.tot)][0];
+    h+='<div data-act="ddet" data-d="'+esc(d.nome)+'" class="drow'+(op?' open':'')+'"><div class="al2"><span class="an"><b>'+esc(d.nome)+'</b></span><span class="ab"><span style="width:'+Math.max(p,1)+'%;background:'+c+'"></span></span><span class="av"><b>'+fmtN(d.ok/d.ns)+'</b>/'+fmtN(d.tot/d.ns)+' · <b>'+p+'%</b></span></div></div>';
+    if(op)h+=descDetail(A,d);});
+  h+='</section>';
+  // alunos
+  const S=A.stu.filter(s=>s.tot).sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'));
+  const parts=['r','o','y','g'].map(k=>({c:S.filter(s=>bandOf(s.ok,s.tot)===k).length,color:BANDS[k][0],label:BANDS[k][1]}));
+  h+='<section><h2>Alunos (todas as avaliações)</h2><div class="pieRow">'+pieSvg(parts)+'<div class="pieLeg">'+parts.slice().reverse().map(p=>'<div><i style="background:'+p.color+'"></i>'+p.label+': <b>'+p.c+'</b> ('+pct(p.c,S.length)+'%)</div>').join('')+'</div></div><div style="margin-top:8px"></div>';
+  S.forEach(s=>{h+=bandRow(esc(s.nome)+(s.saiu?' <small class="muted">(saiu)</small>':''),s.ok,s.tot,'');});
+  const aten=S.filter(s=>s.ok*2<s.tot),queda=S.filter(s=>{if(s.ev.length<2)return false;const a=s.ev[s.ev.length-1],b=s.ev[s.ev.length-2];return a.ok/a.tot-b.ok/b.tot<=-0.10;});
+  h+='<h2 style="margin-top:14px">Em atenção (abaixo de 50%)</h2>'+(aten.length?aten.map(s=>'<div class="al2"><span class="an">'+esc(s.nome)+'</span><span></span><span class="av"><b>'+pct(s.ok,s.tot)+'%</b></span></div>').join(''):'<p class="muted">Nenhum aluno.</p>');
+  h+='<h2 style="margin-top:14px">Em queda</h2><p class="muted">Caíram 10 pontos ou mais da penúltima para a última prova.</p>'+(queda.length?queda.map(s=>{const a=s.ev[s.ev.length-1],b=s.ev[s.ev.length-2];return '<div class="al2"><span class="an">'+esc(s.nome)+'</span><span></span><span class="av">'+pct(b.ok,b.tot)+'% → <b class="bad">'+pct(a.ok,a.tot)+'%</b></span></div>';}).join(''):'<p class="muted">Nenhum aluno.</p>');
+  h+='</section>';
+  // questões difíceis
+  const QH=A.Q.filter(q=>q.n).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,8);
+  h+='<section><h2>Questões mais difíceis</h2>'+QH.map(q=>bandRow(esc(q.ev.nome)+' · Q'+(q.q+1)+' <small class="muted">'+esc(q.desc)+'</small>',q.ok,q.n,'')).join('')+'</section>';
+  return h;}
+function descDetail(A,d){
+  const lab=A.evs.map((e,i)=>String(i+1)),v=A.evs.map((e,i)=>d.ev[i]?d.ev[i].ok/d.ev[i].tot*100:null);
+  let h='<div class="qd2"><div class="chips"><span>Total da turma: <b>'+d.ok+'/'+d.tot+'</b> ('+pct(d.ok,d.tot)+'%)</span><span>Alunos: '+d.ns+'</span><span>Questões: '+d.qa.length+'</span></div>';
+  h+='<div class="muted" style="margin-top:6px">Evolução do descritor (por avaliação)</div>'+lineMulti(lab,[{v,color:'#5c6bc0',dots:'band',w:2}]);
+  h+='<div class="muted">Questões que cobrem este descritor</div>'+d.qa.slice().sort((a,b)=>a.ei-b.ei||a.q-b.q).map(q=>bandRow(esc(A.evs[q.ei].nome)+' · Q'+(q.q+1),q.ok,q.n,'')).join('');
+  const rk=Object.keys(d.st).map(id=>({nome:alunoNome(id),ok:d.st[id].ok,tot:d.st[id].tot})).sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'));
+  h+='<div class="muted" style="margin-top:8px">Alunos neste descritor</div>'+rk.map(s=>bandRow(esc(s.nome),s.ok,s.tot,'')).join('')+'</div>';
+  return h;}
 function render(){
-  const v=view,fn={home:vHome,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum}[v.name];
+  const v=view,fn={home:vHome,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT}[v.name];
   $('#app').innerHTML=fn();
   if(v.name==='avalForm'&&$('#anq')){const a=v.id?avalById(v.id):null;form=a?{key:a.key.slice(),desc:a.desc.slice()}:form;buildQTab();}
   if(v.name==='cap'&&cap&&cap.res&&cap.res.ok)drawOverlay();}
 const acts={
+  openAn(){nav('an');},anTurma(el){nav('anT',{id:el.dataset.id});},ddet(el){const d=el.dataset.d;view.dopen=view.dopen===d?null:d;render();},
   back(el){const to=el.dataset.to;if(to==='aval'&&el.dataset.id)nav('aval',{id:el.dataset.id});else if(to==='aval')nav('aval',{id:view.aval||view.id});else nav(to);},
   newTurma(){nav('turma',{id:null});},openTurma(el){nav('turma',{id:el.dataset.id});},
   newAval(){form={key:[],desc:[]};nav('avalForm',{id:null});},openAval(el){nav('aval',{id:el.dataset.id});},editAval(){nav('avalForm',{id:view.id});},
@@ -511,7 +596,7 @@ const acts={
   saveAval(){
     const nome=$('#anome').value.trim(),nq=parseInt($('#anq').value),nopt=+$('#anopt').value;
     if(!nome){toast('Digite o nome da avaliação');return;}if(!(nq>=1&&nq<=60)){toast('Questões: de 1 a 60');return;}
-    const key=[...document.querySelectorAll('.qk')].map(s=>s.value),desc=[...document.querySelectorAll('.qd')].map(s=>s.value.trim());
+    const key=[...document.querySelectorAll('.qk')].map(s=>s.value),desc=[...document.querySelectorAll('.qd')].map(s=>normDesc(s.value));
     let a=view.id?avalById(view.id):null;
     if(!a){a={id:uid(),turmaId:$('#aturma').value,res:{}};DB.avaliacoes.push(a);}
     Object.assign(a,{nome,data:$('#adata').value||todayStr(),nq,nopt,key,desc});save();toast('Avaliação salva');nav('aval',{id:a.id});},
