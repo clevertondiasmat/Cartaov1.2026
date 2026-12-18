@@ -312,10 +312,10 @@ label input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;width
 .qcard h3{margin:0 0 .5rem;font-size:1rem;text-transform:none;border:0;background:none;padding:0}
 .qchips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}.qchips span{background:var(--band);border-radius:.7rem;padding:.3rem .5rem;font-size:.78rem}
 .qalt{border-top:1px solid var(--ln);padding:.55rem 0;cursor:pointer}.qalt:first-of-type{border-top:0}
-.qalt .qh{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:.55rem}
+.qalt .qh{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.55rem}
 .qalt .lt{width:2rem;height:2rem;border-radius:.6rem;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem}
 .qalt .qb{height:.85rem;border-radius:.5rem;background:var(--band);overflow:hidden}.qalt .qb i{display:block;height:100%;border-radius:.5rem}
-.qalt .qn{font-size:.85rem;white-space:nowrap}.qalt .qn b{font-weight:700}.qalt.kk .lt{box-shadow:0 0 0 2px var(--card),0 0 0 4px #2e9e57}
+.qalt .qh{width:100%;box-sizing:border-box}.qalt .qn{font-size:.85rem;white-space:nowrap;min-width:0}.qalt .qn b{font-weight:700}.qalt.kk .lt{box-shadow:0 0 0 2px var(--card),0 0 0 4px #2e9e57}
 .qalt ul{list-style:none;margin:.45rem 0 .1rem 2.55rem;padding:0}.qalt li{padding:.2rem 0;font-size:.92rem;border-bottom:1px dotted var(--ln)}.qalt li:last-child{border:0}
 .qch{display:flex;align-items:center;justify-content:center;color:var(--mut)}.qch svg{width:16px;height:16px}.qchips span{white-space:nowrap}
 .qdis{font-size:.82rem;color:var(--mut);margin:.4rem 0 .3rem}
@@ -713,7 +713,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: modos simples/completo, boletim com opções · 18/12</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: tópicos no boletim, % da questão corrigido · 18/12 (v3)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -987,14 +987,14 @@ function bolModel(t,A,s){
   const fracos=elig.filter(x=>x.df<0).sort((a,b)=>a.df-b.df||a.p-b.p).slice(0,3);
   return{per,mean,meu,nm,nesc:notas.length?notas[0].esc:10,tm,tt,Ds,elig,fortes,fracos};}
 function bolComment(A,s,m){
-  const p=pct(s.ok,s.tot),tp=pct(m.tm,m.tt),d=p-tp,o=[];
-  o.push('Acertou '+p+'% das questões no período, '+(d>0?d+(d===1?' ponto acima':' pontos acima')+' da média da turma':d<0?(-d)+(d===-1?' ponto abaixo':' pontos abaixo')+' da média da turma':'em linha com a média da turma')+' ('+tp+'%).');
+  const p=pct(s.ok,s.tot),tp=pct(m.tm,m.tt),d=p-tp,o=[],pt=n=>Math.abs(n)+(Math.abs(n)===1?' ponto':' pontos');
+  o.push(['Acertos',p+'% (turma '+tp+'%) · '+(d>0?pt(d)+' acima':d<0?pt(d)+' abaixo':'igual à turma')]);
   const vs=A.evs.map((av,i)=>{const e=s.ev.find(x=>x.ei===i);return e&&e.tot&&m.mean[i]!=null?{p:e.ok/e.tot*100,m:m.mean[i]}:null;}).filter(Boolean);
-  if(vs.length>=2)o.push('Ficou acima da média da turma em '+vs.filter(x=>x.p>x.m).length+' de '+vs.length+' avaliações.');
+  if(vs.length>=2)o.push(['Avaliações',"acima da turma em "+vs.filter(x=>x.p>x.m).length+' de '+vs.length]);
   const ev=s.ev.slice().sort((a,b)=>a.ei-b.ei);
-  if(ev.length>=2){const a=ev[ev.length-1],b=ev[ev.length-2],df=Math.round(a.ok/a.tot*100)-Math.round(b.ok/b.tot*100);o.push('Da penúltima para a última avaliação, '+(df>0?'subiu '+df+(df===1?' ponto':' pontos'):df<0?'caiu '+(-df)+(df===-1?' ponto':' pontos'):'manteve o resultado')+'.');}
-  if(m.elig.length){o.push('Está acima da turma em '+m.elig.filter(x=>x.df>0).length+' de '+m.elig.length+' descritores'+(m.fortes[0]?'; maior destaque: '+m.fortes[0].nome:'')+(m.fracos[0]?'; maior dificuldade: '+m.fracos[0].nome:'')+'.');}
-  return o.join(' ');}
+  if(ev.length>=2){const a=ev[ev.length-1],b=ev[ev.length-2],df=Math.round(a.ok/a.tot*100)-Math.round(b.ok/b.tot*100);o.push(['Última prova',(df>0?'subiu '+pt(df):df<0?'caiu '+pt(df):'manteve o resultado')+' em relação à anterior']);}
+  if(m.elig.length)o.push(['Descritores','acima da turma em '+m.elig.filter(x=>x.df>0).length+' de '+m.elig.length+(m.fortes[0]?' · destaque: '+m.fortes[0].nome:'')+(m.fracos[0]?' · dificuldade: '+m.fracos[0].nome:'')]);
+  return o;}
 function bolSvg(t,A,s,op){
   op=op||bolOpt();
   const W=595,H=842,M=34,IW=W-2*M,F='Helvetica,Arial,sans-serif',NV='#0a2a52',GR='#5a6b7f';
@@ -1011,7 +1011,7 @@ function bolSvg(t,A,s,op){
     const kp=[[pct(s.ok,s.tot)+'%','acertos ('+s.ok+'/'+s.tot+')'],[pct(m.tm,m.tt)+'%','média da turma'],[m.nm==null?'–':fmtNota(m.nm),'nota média'+(m.nm==null?'':' (de '+m.nesc+')')],[String(s.falt),'falta(s)']];
     const kw=(IW-24)/4;kp.forEach((k,i)=>{const x=M+i*(kw+8);o+='<rect x="'+x+'" y="'+y+'" width="'+kw+'" height="40" rx="4" fill="#f4f7fb" stroke="#cfd8e3"/>'+T(x+kw/2,y+21,k[0],16,700,NV,'middle')+T(x+kw/2,y+34,k[1],8,0,GR,'middle');});
     y+=52;}
-  if(op.com){const L=wrap(bolComment(A,s,m),112);o+='<rect x="'+M+'" y="'+y+'" width="2.5" height="'+(L.length*12+2)+'" fill="#2b4fb8"/>';L.forEach((l,i)=>{o+=T(M+9,y+10+i*12,l,9.5,0,'#26384f');});y+=L.length*12+12;}
+  if(op.com){const L=bolComment(A,s,m);o+='<rect x="'+M+'" y="'+y+'" width="2.5" height="'+(L.length*13+2)+'" fill="#2b4fb8"/>';L.forEach((l,i)=>{o+='<circle cx="'+(M+12)+'" cy="'+(y+7+i*13)+'" r="1.8" fill="#2b4fb8"/><text x="'+(M+19)+'" y="'+(y+10+i*13)+'" font-size="9.5" fill="#26384f"><tspan font-weight="700" fill="#0a2a52">'+esc(l[0])+':</tspan> '+esc(l[1])+'</text>';});y+=L.length*13+12;}
   const fcol=(x,yy,title,color,L)=>{o+=T(x,yy,title,10.5,700,color);yy+=14;
     if(!L.length)o+=T(x,yy,'Nenhum descritor neste critério.',9,0,GR);
     L.forEach(d=>{o+='<circle cx="'+(x+3)+'" cy="'+(yy-3)+'" r="1.8" fill="#0a1f38"/>'+T(x+10,yy,d.nome,9,700)+T(x+10+d.nome.length*5.6+6,yy,d.ok+'/'+d.tot+' ('+d.p+'%) · turma '+d.tp+'% · '+(d.df>0?'+':'')+d.df,9);yy+=13;});};
