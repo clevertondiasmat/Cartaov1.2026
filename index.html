@@ -168,7 +168,7 @@ table.full td{line-height:1.2;min-width:2.7rem;padding:.4rem .35rem}table.full .
 .themeOpt .ck{margin-left:auto;color:var(--mark);display:none}
 .themeOpt.on{border-color:var(--mark);box-shadow:0 0 0 2px var(--acTint),var(--btnShadow)}
 .themeOpt.on .ck{display:flex}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 1.7rem));bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--tabBg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:1.75rem;padding:.45rem;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 1.7rem));bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:var(--tabBg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:1.75rem;padding:.45rem;box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .tabbar button{border:0;background:none;border-radius:1.3rem;padding:.42rem .1rem .35rem;font-size:.68rem;font-weight:600;color:var(--tabFg);display:flex;flex-direction:column;align-items:center;gap:.12rem;cursor:pointer}.tabbar button .ico{transition:transform .16s ease,color .16s ease}
 .tabbar button.on{background:var(--tabOnBg);color:var(--tabOnFg);font-weight:800}
 .car{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}
@@ -338,6 +338,24 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 .dnm{display:block;font-size:.72rem;line-height:1.15;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dmid{display:block;min-width:0}.dmid .dtrack{margin-top:.15rem}.dfull{font-size:.82rem;line-height:1.3;color:var(--fg);margin:.2rem 0 .4rem}
 .hmwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.3rem -.85rem 0;padding:0 .85rem .3rem}.hm{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}.hm th,.hm td{min-width:2.5rem;height:2.1rem;text-align:center;font-size:.76rem;font-weight:700;border-radius:.3rem;padding:0 .15rem}.hm th{background:var(--band,#e6ebf2);color:var(--fg);cursor:pointer;font-size:.72rem}.hm th.g,.hm th.s{cursor:default}.hm .s{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;min-width:5.8rem;max-width:6.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0;box-shadow:2px 0 0 var(--ln)}.hm td.s{cursor:pointer}.hm .hn{background:rgba(125,143,179,.15);color:var(--mut);font-weight:500}.hm .hb{cursor:pointer}.hm .hbr{background:#d64545;color:#fff}.hm .hbo{background:#e67e22;color:#0a1f38}.hm .hby{background:#f2b01e;color:#0a1f38}.hm .hbg{background:#2e9e57;color:#fff}.hm .hmt td{border-top:2px solid var(--ln)}.hmdet{margin-top:.5rem;padding:.55rem .7rem;border-radius:.7rem;background:var(--band,#e6ebf2);font-size:.88rem;line-height:1.35}.hmdet.muted{background:none;padding-left:0}
 .hm td.s .dnm{font-weight:500;font-size:.64rem}.hm th small{font-weight:600;font-size:.6rem;opacity:.85}.hm td.hbr.hb,.hm td.hbg.hb{font-size:.78rem}
+
+.gOk{color:var(--ok);font-weight:800}.gBad{color:var(--bad);font-weight:800}.gWarn{color:var(--wn);font-weight:700}
+.gChip{display:inline-flex;align-items:center;justify-content:center;min-width:6rem;height:2.4rem;padding:0 .8rem;border-radius:999px;font-weight:800;font-size:.88rem;border:1.5px solid var(--ln)}
+.gChip.p{background:rgba(26,127,55,.12);color:var(--ok);border-color:rgba(26,127,55,.35)}.gChip.f{background:var(--badTint);color:var(--bad);border-color:var(--badLn)}
+.btn.gSis,button.gSis{background:#1a7f37;color:#fff;border-color:transparent;box-shadow:none}.sm.gSis{height:2.4rem;font-size:.82rem}
+#gAlert{position:fixed;top:0;left:0;right:0;z-index:36;display:none;align-items:center;gap:.6rem;padding:calc(.5rem + env(safe-area-inset-top)) .75rem .55rem;background:linear-gradient(180deg,#b45309,#d97706);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:.88rem;font-weight:700;line-height:1.3}
+#gAlert .ico{flex:none}.gAbtn{flex:none;height:2.3rem;padding:0 .9rem;border:0;border-radius:999px;background:#fff;color:#7c2d12;font-weight:800;font-size:.85rem}
+.gBox{border:1.5px solid var(--ln);border-radius:1rem;padding:.8rem .9rem;margin:0 0 .9rem}.gBox.ok{border-color:rgba(26,127,55,.45);background:rgba(26,127,55,.08)}.gBox.warn{border-color:rgba(217,119,6,.55);background:rgba(217,119,6,.1)}.gBox .btn{margin:.6rem 0 0}.gBox .sm{margin-top:.5rem}
+.gBlk{border-top:1px solid var(--ln);padding:.7rem 0}.gTop{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.gTop b{min-width:0}.gBig{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
+.gSub{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.3rem}.gCmp{display:flex;align-items:center;gap:.4rem;margin:0;font-size:.8rem}.gCmp input{width:5rem;min-height:2.4rem;margin:0;text-align:center}
+.gIns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}.gPt{display:block;margin:0;font-size:.75rem;color:var(--mut)}.gPt input{width:6.2rem;min-height:2.6rem;margin-top:.2rem;text-align:center}
+.gTab th,.gTab td{padding:.45rem .3rem;text-align:center;border-bottom:1px solid var(--ln)}.gTab th:first-child,.gTab td.nm{text-align:left;max-width:7.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gTa{width:100%;min-height:6rem;padding:.7rem .8rem;border:1.5px solid var(--btnln);border-radius:var(--btnR);background:var(--field);color:var(--fg);font-size:1rem;line-height:1.45;margin:0 0 .5rem}
+.gPr{display:grid;grid-template-columns:1fr 5rem 2.6rem;gap:.4rem;margin:0 0 .5rem}.gPr input{min-height:2.8rem;padding:.5rem;border:1.5px solid var(--btnln);border-radius:.7rem;background:var(--field);color:var(--fg);font-size:1rem}
+.gCalH{display:flex;align-items:center;justify-content:space-between;margin:.3rem 0 .6rem}.gCal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0 0 1rem}.gDh{text-align:center;font-size:.72rem;font-weight:800;color:var(--mut)}
+.gDay{position:relative;height:2.7rem;border:1px solid var(--ln);border-radius:.6rem;background:var(--card);color:var(--fg);font-weight:700;font-size:.95rem}.gDay.on{background:var(--grad);color:#fff;border-color:transparent}.gDay.hoje{outline:2px solid var(--mark,#2f6fb8)}.gDay i{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--wn)}.gDay.on i{background:#fff}
+@media print{#gAlert{display:none!important}}
+html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 </style></head><body><div id="app"></div><div id="printArea"></div>
 <script>
 function makeLayout(model,nopt){
@@ -547,6 +565,8 @@ trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><p
 share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
 download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
 upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
 alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
 backup:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
@@ -668,17 +688,17 @@ async function sendFile(name,text,mime,noDl){
 // ---------- views ----------
 const topbar=(title,to,id)=>'<div class="pageHead"><button class="back" data-act="back" data-to="'+to+'"'+(id?' data-id="'+id+'"':'')+'>'+ico('chevL',20)+'Voltar</button><h1>'+esc(title)+'</h1></div>';
 function bannerBackup(){
-  const has=DB.turmas.length||DB.avaliacoes.length;let h='';
+  const has=DB.turmas.length||DB.avaliacoes.length||(DB.gestao&&DB.gestao.turmas&&DB.gestao.turmas.length);let h='';
   if(!storageOK)h+='<div class="alert">'+ico('alert')+'<span>Este navegador não está guardando os dados. Faça backup sempre que usar e antes de fechar.</span></div>';
   else if(has){const days=DB.lastBackup?Math.floor((Date.now()-DB.lastBackup)/864e5):null;
     if(days===null)h+='<div class="alert">'+ico('alert')+'<span>Você ainda não fez backup.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';
     else if(days>=(DB.bkDias||7))h+='<div class="alert">'+ico('alert')+'<span>Último backup há '+days+' dias. Faça outro.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';}
   return h;}
-function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'turmas',turma:'turmas',gen:'mais',mais:'mais'}[name]||'inicio';}
+function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'turmas',turma:'turmas',gen:'mais',mais:'mais',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gA:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao'}[name]||'inicio';}
 function tabbarHtml(){
   const cur=tabOf(view.name);
   return '<nav class="tabbar" aria-label="Abas principais">'
-   +[['inicio','home','Início'],['avaliacoes','file','Avaliações'],['analises','chart','Análises'],['turmas','users','Turmas'],['mais','dots','Mais']]
+   +[['inicio','home','Início'],['avaliacoes','file','Avaliações'],['analises','chart','Análises'],['turmas','users','Turmas'],['gestao','book','Gestão'],['mais','dots','Mais']]
     .map(t=>'<button data-act="tab" data-id="'+t[0]+'"'+(cur===t[0]?' class="on" aria-current="page"':'')+'>'+ico(t[1],23)+t[2]+'</button>').join('')
    +'</nav>';}
 function avalRow(a){
@@ -745,7 +765,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: mapa de calor e notas dentro das análises, média do descritor · 20/12 (v10)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: aba Gestão: horário, chamada, notas e planejamento · 20/12 (v11)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1664,9 +1684,9 @@ function avalEditImpact(a,nq,nopt,key,desc,ex){ex=ex||{};
   return{structural:changes.length>0,changes,nRes:ids.length,nOk,nFalt,
     discardEntries,discardAlunos:discardAlunos.size};}
 function render(){
-  const v=view,fn={home:vHome,avaliacoes:vAvaliacoes,turmas:vTurmas,mais:vMais,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT,anPick:vAnPick,anAluno:vAnAluno,gen:vGen}[v.name];
+  const v=view,fn=Object.assign({},GV,{home:vHome,avaliacoes:vAvaliacoes,turmas:vTurmas,mais:vMais,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT,anPick:vAnPick,anAluno:vAnAluno,gen:vGen})[v.name];
   try{if(document.documentElement)document.documentElement.dataset.area=tabOf(v.name);}catch(e){}
-  $('#app').innerHTML=fn()+tabbarHtml();
+  $('#app').innerHTML=fn()+tabbarHtml();try{gAlertRender();}catch(e){}
   if(v.name==='avalForm'&&$('#anq')){const a=v.id?avalById(v.id):null;form=a?{key:a.key.slice(),desc:a.desc.slice(),pesos:(a.pesos||[]).slice(),anul:Array.from({length:a.nq},(_,i)=>(a.anul&&a.anul[i])||'')}:form;buildQTab();}
   if(v.name==='cap'&&cap&&cap.res&&cap.res.ok)drawOverlay();
   const car=document.getElementById('compCar');
@@ -1675,7 +1695,7 @@ function render(){
 const acts={
   fontSize(el){try{localStorage.setItem(KEY_FONT,el.dataset.id);}catch(e){}applyFont();render();},
   theme(el){try{localStorage.setItem(KEY_THEME,el.dataset.id);}catch(e){}applyTheme();render();},
-  tab(el){const t=el.dataset.id;nav(t==='inicio'?'home':t==='analises'?'an':t);},
+  tab(el){const t=el.dataset.id;nav(t==='inicio'?'home':t==='analises'?'an':t==='gestao'?'g':t);},
   compRemove(el){const t=turmaById(view.id);if(!t)return;compEnsure(t);
     if(compSel.ids.size>1){compSel.ids.delete(el.dataset.id);render();}
     else toast('Pelo menos uma avaliação fica selecionada');},
@@ -1892,6 +1912,316 @@ async function onPhoto(file){
   cap=cap||{};cap.msg='Lendo...';render();
   try{const img=await loadBitmap(file);setTimeout(()=>applyRead(img),30);}catch(e){cap.msg='Não consegui abrir essa imagem.';render();}}
 window.__readImage=function(img){applyRead(img);};
+// ================= GESTÃO (v11) =================
+const G_DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const G_MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function GD(){if(!DB.gestao||typeof DB.gestao!=='object')DB.gestao={};const g=DB.gestao;if(!Array.isArray(g.turmas))g.turmas=[];if(!Array.isArray(g.eventos))g.eventos=[];return g;}
+const gTurma=id=>GD().turmas.find(t=>t.id===id);
+const gAlunos=t=>t.alunos.filter(a=>!a.saiu).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+const gNum=s=>{const n=parseFloat(String(s).trim().replace(',','.'));return isFinite(n)?n:null;};
+const gF=x=>x==null?'–':String(Math.round(x*100)/100).replace('.',',');
+const gDow=d=>new Date(d+'T12:00:00').getDay();
+const gDm=d=>fmtDate(d).slice(0,5);
+const gDt=d=>G_DIAS[gDow(d)].slice(0,3)+' '+gDm(d);
+function gR(){const y=window.scrollY;render();window.scrollTo(0,y);}
+let gTimer=null;function gSaveSoon(){clearTimeout(gTimer);gTimer=setTimeout(()=>{gTimer=null;save();},500);}
+function gFlush(){if(gTimer){clearTimeout(gTimer);gTimer=null;save();}}
+window.addEventListener('pagehide',gFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)gFlush();});
+const gMissing=()=>'<h1>Gestão</h1><p class="muted">Turma não encontrada.</p><button class="btn" data-act="gHome">Voltar à Gestão</button>';
+const gTop=(title,to,id)=>'<div class="pageHead"><button class="back" data-act="gBack" data-to="'+to+'"'+(id?' data-id="'+id+'"':'')+'>'+ico('chevL',20)+'Voltar</button><h1>'+esc(title)+'</h1></div>';
+function gNewTurma(nome,disc){return{id:uid(),nome,disc:disc||'',V:10,M:6,cm:'sub',alunos:[],horario:[],ativ:[],notas:{},comp:{},cham:{},plan:{}};}
+// ---- notas ----
+function gAtivMax(a){return a.partes&&a.partes.length?a.partes.reduce((s,p)=>s+(+p.max||0),0):(+a.max||0);}
+function gAtivNota(t,aid,a){const v=t.notas[aid]&&t.notas[aid][a.id];
+  if(a.partes&&a.partes.length){if(!Array.isArray(v))return null;let s=0,n=0;v.forEach(x=>{if(x!=null){s+=x;n++;}});return n?s:null;}
+  return v==null?null:+v;}
+function gBim(t,aid,b){let s=0,n=0;t.ativ.forEach(a=>{if(a.bim!==b)return;const x=gAtivNota(t,aid,a);if(x!=null){s+=x;n++;}});
+  const base=n?s:null,c0=t.comp[aid]&&t.comp[aid][b],c=c0==null?null:+c0;let fin=base;
+  if(c!=null)fin=base==null?Math.min(t.V,c):(t.cm==='soma'?Math.min(t.V,base+c):Math.max(base,c));
+  return{base,c,fin};}
+function gTot(t,aid){let s=0,n=0;for(let b=1;b<=4;b++){const r=gBim(t,aid,b);if(r.fin!=null){s+=r.fin;n++;}}return{tot:n?s:null,n};}
+const gCls=(x,m)=>x==null?'':(x+1e-9>=m?'gOk':'gBad');
+// ---- pendências ----
+function gPend(){const out=[];GD().turmas.forEach(t=>{for(const d in t.cham){const r=t.cham[d];if(!r.sis)out.push({t,d,r});}});out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.nome.localeCompare(b.t.nome,'pt-BR'));return out;}
+function gAlertRender(){let el=document.getElementById('gAlert');const p=gPend();
+  if(!el){el=document.createElement('div');el.id='gAlert';el.setAttribute('role','alert');document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-x="open"]'))gOpenPend();});}
+  if(!p.length){el.style.display='none';document.body.style.paddingTop='';return;}
+  const f=p[0],txt=p.length===1?'Chamada não lançada no sistema: '+f.t.nome+' · '+gDm(f.d):p.length+' chamadas não lançadas no sistema (a mais antiga: '+f.t.nome+' · '+gDm(f.d)+')';
+  el.innerHTML=ico('alert',20)+'<span style="flex:1">'+esc(txt)+'</span><button class="gAbtn" data-x="open">Abrir</button>';
+  el.style.display='flex';document.body.style.paddingTop=el.offsetHeight+'px';}
+function gOpenPend(){const p=gPend();if(!p.length)return;nav('gCh',{id:p[0].t.id,date:p[0].d});}
+// ---- anexos (IndexedDB) ----
+function idb(){return new Promise((ok,err)=>{try{const r=indexedDB.open('cartao_gestao_anexos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>err(r.error);}catch(e){err(e);}});}
+async function idbPut(k,v){const d=await idb();return new Promise((ok,err)=>{const tx=d.transaction('f','readwrite');tx.objectStore('f').put(v,k);tx.oncomplete=()=>ok();tx.onerror=()=>err(tx.error);});}
+async function idbGet(k){const d=await idb();return new Promise((ok,err)=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>err(q.error);});}
+async function idbDel(k){try{const d=await idb();return new Promise(ok=>{const tx=d.transaction('f','readwrite');tx.objectStore('f').delete(k);tx.oncomplete=()=>ok();tx.onerror=()=>ok();});}catch(e){}}
+function gImgBlob(file){return new Promise((ok,err)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):err(new Error('blob')),'image/jpeg',.8);};im.onerror=()=>{URL.revokeObjectURL(u);err(new Error('img'));};im.src=u;});}
+// ---- telas ----
+function vG(){const g=GD(),hoje=todayStr(),dow=gDow(hoje);
+  let h='<h1>Gestão</h1><p class="sub">Horário, chamada, notas e planejamento · dados separados das outras abas</p>';
+  const p=gPend();
+  if(p.length){h+='<p class="secH">Pendentes no sistema ('+p.length+')</p><section>';
+    p.forEach(x=>{h+='<div class="item" data-act="gGoCh" data-id="'+x.t.id+'" data-d="'+x.d+'"><span class="leadIco">'+ico('alert')+'</span><div style="flex:1;min-width:0"><b>'+esc(x.t.nome)+'</b><div class="muted">chamada de '+gDt(x.d)+' · '+x.r.n+' aula(s)</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
+    h+='</section>';}
+  const aulas=[];g.turmas.forEach(t=>t.horario.filter(x=>x.dia===dow).forEach(x=>aulas.push({t,x})));aulas.sort((a,b)=>a.x.ini.localeCompare(b.x.ini));
+  h+='<p class="secH">Hoje · '+G_DIAS[dow]+' '+gDm(hoje)+'</p><section>';
+  if(!aulas.length)h+='<p class="muted">Nenhuma aula no horário de hoje.</p>';
+  aulas.forEach(a=>{const fez=!!a.t.cham[hoje];h+='<div class="item" data-act="gGoCh" data-id="'+a.t.id+'" data-d="'+hoje+'"><div style="flex:1;min-width:0"><b>'+esc(a.x.ini)+(a.x.fim?'–'+esc(a.x.fim):'')+' · '+esc(a.t.nome)+'</b><div class="muted">'+esc(a.t.disc||'')+(a.x.obs?' · '+esc(a.x.obs):'')+'</div></div><span class="muted">'+(fez?'chamada feita':'fazer chamada')+'</span><span class="chev">'+ico('chevR',20)+'</span></div>';});
+  h+='</section><button class="btn" data-act="gNewTurma">'+ico('plus')+'Nova turma</button><div class="two"><button class="btn2" data-act="gCal">'+ico('calendar')+'Calendário</button><button class="btn2" data-act="gSem">'+ico('clock')+'Horário da semana</button></div>';
+  h+='<p class="secH">Turmas da gestão</p><section>';
+  if(!g.turmas.length)h+='<div class="empty">'+ico('book',40)+'<p>Nenhuma turma na Gestão ainda.</p></div>';
+  g.turmas.forEach(t=>{const n=t.alunos.filter(a=>!a.saiu).length,pp=Object.values(t.cham).filter(r=>!r.sis).length;h+='<div class="item" data-act="gOpenT" data-id="'+t.id+'"><div style="flex:1;min-width:0"><b>'+esc(t.nome)+'</b><div class="muted">'+esc(t.disc||'sem disciplina')+' · '+n+' alunos'+(pp?' · <span class="gWarn">'+pp+' pendente(s)</span>':'')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
+  h+='</section>';
+  const lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10),ev=g.eventos.filter(e=>e.data>=hoje&&e.data<=lim).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,6);
+  if(ev.length){h+='<p class="secH">Próximos eventos</p><section>';ev.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item" data-act="gCalDay" data-d="'+e.data+'"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+gDt(e.data)+(t?' · '+esc(t.nome):'')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});h+='</section>';}
+  return h;}
+function vGT(){const t=gTurma(view.id);if(!t)return gMissing();const n=t.alunos.filter(a=>!a.saiu).length,pp=Object.values(t.cham).filter(r=>!r.sis).length;
+  const it=(act,ic,tt,sub)=>'<div class="item" data-act="'+act+'" data-id="'+t.id+'"><span class="leadIco">'+ico(ic)+'</span><div style="flex:1;min-width:0"><b>'+tt+'</b><div class="muted">'+sub+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';
+  return gTop(t.nome,'g')+'<p class="sub">'+esc(t.disc||'')+(t.disc?' · ':'')+n+' alunos · média '+gF(t.M)+' de '+gF(t.V)+' por bimestre</p><section>'
+   +it('gGoCh2','check','Chamada',pp?'<span class="gWarn">'+pp+' não lançada(s) no sistema</span>':'fazer e conferir lançamento no sistema')
+   +it('gGoN','chart','Notas','4 bimestres · atividades · complementar · nota final')
+   +it('gGoP','file','Planejamento e diário','o que planejou e o que aconteceu, com anexos')
+   +it('gGoF','alert','Faltas','resumo por aluno e alerta de 25%')
+   +it('gGoH','clock','Horário desta turma',t.horario.length+' aula(s) por semana')
+   +it('gGoAl','users','Alunos',n+' aluno(s) · importar de outra turma')
+   +it('gGoC','settings','Configurações','nome, valor e média do bimestre, complementar')+'</section>';}
+function vGC(){const t=view.id?gTurma(view.id):null;if(view.id&&!t)return gMissing();const novo=!t;
+  let h=gTop(novo?'Nova turma':'Configurações',novo?'g':'gT',novo?'':t.id)
+   +'<label>Nome da turma<input id="gcNome" value="'+esc(t?t.nome:'')+'" placeholder="ex.: 7º A"></label><label>Disciplina<input id="gcDisc" value="'+esc(t?t.disc:'')+'" placeholder="ex.: Matemática"></label>'
+   +'<div class="two"><label>Valor de cada bimestre<input id="gcV" inputmode="decimal" value="'+gF(t?t.V:10)+'"></label><label>Média do bimestre<input id="gcM" inputmode="decimal" value="'+gF(t?t.M:6)+'"></label></div>'
+   +'<p class="muted tight">A nota final é a soma dos 4 bimestres (máximo '+'4× o valor). Nota abaixo da média fica vermelha; igual ou acima, verde.</p>'
+   +'<label>Atividade complementar (recuperação do bimestre)<select id="gcCm"><option value="sub"'+((!t||t.cm==='sub')?' selected':'')+'>Substitui a nota do bimestre se for maior</option><option value="soma"'+(t&&t.cm==='soma'?' selected':'')+'>Soma à nota do bimestre (até o valor do bimestre)</option></select></label>';
+  if(novo){h+='<label>Nomes dos alunos (um por linha, opcional)<textarea id="gcNomes" rows="4"></textarea></label>';
+    if(DB.turmas.length)h+='<label>Copiar alunos de uma turma do app (opcional)<select id="gcImp"><option value="">Não copiar</option>'+DB.turmas.map(x=>'<option value="'+x.id+'">'+esc(x.nome)+' ('+x.alunos.length+' alunos)</option>').join('')+'</select></label>';}
+  h+='<button class="btn" data-act="gSaveC">'+ico('check')+'Salvar</button>';
+  if(!novo)h+='<p class="secH">Excluir</p><section><button class="btn2 danger" data-act="gDelT">'+ico('trash')+'Excluir esta turma da Gestão</button><p class="muted tight">Apaga chamadas, notas, horário e planejamento desta turma. Faça backup antes, se tiver dúvida.</p></section>';
+  return h;}
+function vGAl(){const t=gTurma(view.id);if(!t)return gMissing();const al=gAlunos(t),ex=t.alunos.filter(a=>a.saiu);
+  let h=gTop('Alunos','gT',t.id)+'<p class="sub">'+esc(t.nome)+' · '+al.length+' aluno(s)</p>'
+   +'<label>Adicionar alunos (um nome por linha)<textarea id="gaNomes" rows="3"></textarea></label><button class="btn" data-act="gAddAl">'+ico('plus')+'Adicionar</button>';
+  if(DB.turmas.length)h+='<label>Importar de uma turma do app<select id="gaImp">'+DB.turmas.map(x=>'<option value="'+x.id+'">'+esc(x.nome)+' ('+x.alunos.length+' alunos)</option>').join('')+'</select></label><button class="btn2" data-act="gImpAl">'+ico('copy')+'Importar nomes (cópia)</button><p class="muted tight">Copia só os nomes. Quem já está na lista não é repetido. Nada é ligado às outras abas.</p>';
+  h+='<p class="secH">Lista</p><section>';
+  if(!al.length)h+='<p class="muted">Nenhum aluno ainda.</p>';
+  al.forEach(a=>{h+='<div class="item" data-act="gRenAl" data-a="'+a.id+'"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><span class="muted">editar</span></div>';});
+  h+='</section>';
+  if(ex.length){h+='<p class="secH">Ex-alunos (histórico mantido)</p><section>';ex.forEach(a=>{h+='<div class="item"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><button class="sm" data-act="gBackAl" data-a="'+a.id+'">Voltar à turma</button></div>';});h+='</section>';}
+  return h;}
+function vGH(){const t=gTurma(view.id);if(!t)return gMissing();
+  let h=gTop('Horário','gT',t.id)+'<p class="sub">'+esc(t.nome)+'</p><section>';
+  if(!t.horario.length)h+='<p class="muted">Nenhuma aula cadastrada.</p>';
+  t.horario.slice().sort((a,b)=>a.dia-b.dia||a.ini.localeCompare(b.ini)).forEach(x=>{h+='<div class="item"><div style="flex:1;min-width:0"><b>'+G_DIAS[x.dia]+' · '+esc(x.ini)+(x.fim?'–'+esc(x.fim):'')+'</b><div class="muted">'+esc(x.obs||'')+'</div></div><button class="sm" data-act="gDelH" data-h="'+x.id+'">'+ico('trash')+'</button></div>';});
+  h+='</section><p class="secH">Adicionar aula</p><label>Dia<select id="ghDia">'+[1,2,3,4,5,6].map(d=>'<option value="'+d+'">'+G_DIAS[d]+'</option>').join('')+'</select></label><div class="two"><label>Início<input type="time" id="ghIni" value="07:30"></label><label>Fim<input type="time" id="ghFim" value="08:20"></label></div><label>Observação (sala, etc.)<input id="ghObs"></label><button class="btn" data-act="gAddH">'+ico('plus')+'Adicionar ao horário</button>';
+  return h;}
+function vGS(){const g=GD();let h=gTop('Horário da semana','g')+'<p class="sub">Todas as turmas da Gestão</p>';
+  for(let d=1;d<=6;d++){const l=[];g.turmas.forEach(t=>t.horario.filter(x=>x.dia===d).forEach(x=>l.push({t,x})));if(d===6&&!l.length)continue;l.sort((a,b)=>a.x.ini.localeCompare(b.x.ini));
+    h+='<p class="secH">'+G_DIAS[d]+'</p><section>';if(!l.length)h+='<p class="muted">Sem aulas.</p>';
+    l.forEach(a=>{h+='<div class="item" data-act="gOpenT" data-id="'+a.t.id+'"><div style="flex:1;min-width:0"><b>'+esc(a.x.ini)+(a.x.fim?'–'+esc(a.x.fim):'')+' · '+esc(a.t.nome)+'</b><div class="muted">'+esc(a.t.disc||'')+(a.x.obs?' · '+esc(a.x.obs):'')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});h+='</section>';}
+  return h;}
+// ---- chamada ----
+let gDraft=null;
+function gChState(t,d){const r=t.cham[d];if(r)return{rec:r,n:r.n,f:r.f};
+  if(!gDraft||gDraft.id!==t.id||gDraft.d!==d){const dn=t.horario.filter(h=>h.dia===gDow(d)).length;gDraft={id:t.id,d,n:Math.max(1,Math.min(5,dn||1)),f:{}};}
+  return{rec:null,n:gDraft.n,f:gDraft.f};}
+function gPlanRec(t,d,mk){let r=t.plan[d];if(!r&&mk){r={p:'',pa:[],d:'',da:[]};t.plan[d]=r;}return r||null;}
+function vGCh(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date||todayStr();view.date=d;const s=gChState(t,d),al=gAlunos(t),n=s.n,f=s.f;
+  const nf=al.filter(a=>f[a.id]>0).length;const pr=gPlanRec(t,d);
+  let h=gTop('Chamada','gT',t.id)+'<p class="sub">'+esc(t.nome)+(t.disc?' · '+esc(t.disc):'')+'</p>'
+   +'<div class="two"><label>Data<input type="date" id="gcDate" value="'+d+'" data-g="chDate"></label><label>Aulas no dia<select data-g="chN">'+[1,2,3,4,5].map(k=>'<option value="'+k+'"'+(k===n?' selected':'')+'>'+k+'</option>').join('')+'</select></label></div>';
+  if(s.rec){h+=s.rec.sis?'<div class="gBox ok"><b>✅ Lançada no sistema</b><div class="muted">em '+new Date(s.rec.sis).toLocaleString('pt-BR')+'</div><button class="sm" data-act="gSisUndo" data-d="'+d+'">Desfazer confirmação</button></div>'
+     :'<div class="gBox warn"><b>Falta lançar no sistema'+(s.rec.alt?' (chamada alterada)':'')+'</b><div class="muted">Enquanto não confirmar, o aviso fica no topo de todas as telas.</div><button class="btn gSis" data-act="gSis" data-d="'+d+'">✅ Já lancei no sistema</button></div>';}
+  else h+='<div class="gBox"><b>Chamada ainda não salva</b><div class="muted">Todos começam presentes. Toque no aluno que faltou.</div></div>';
+  h+='<p class="secH">Alunos · '+(al.length-nf)+' presente(s), '+nf+' faltoso(s)</p><section>';
+  if(!al.length)h+='<p class="muted">Cadastre alunos em Alunos.</p>';
+  al.forEach(a=>{const k=f[a.id]||0;h+='<div class="item" data-act="gFalta" data-a="'+a.id+'"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><span class="gChip '+(k?'f':'p')+'">'+(k?(n>1?'Falta ×'+k:'Falta'):'Presente')+'</span></div>';});
+  h+='</section>';if(n>1)h+='<p class="muted tight">Com mais de uma aula, cada toque soma uma falta; depois volta a presente.</p>';
+  if(!s.rec)h+='<button class="btn" data-act="gSalvarCh">'+ico('check')+'Salvar chamada</button>';
+  h+='<label style="margin-top:.8rem">Conteúdo dado na aula (diário)<textarea rows="3" data-g="chDiario" placeholder="O que foi trabalhado">'+esc(pr?pr.d:'')+'</textarea></label>';
+  const hist=Object.keys(t.cham).sort().reverse();
+  if(hist.length){h+='<p class="secH">Chamadas feitas</p><section>';hist.forEach(x=>{const r=t.cham[x],nf2=Object.values(r.f).filter(v=>v>0).length;h+='<div class="item" data-act="gGoCh" data-id="'+t.id+'" data-d="'+x+'"><div style="flex:1;min-width:0"><b>'+gDt(x)+'</b><div class="muted">'+r.n+' aula(s) · '+nf2+' faltoso(s)</div></div>'+(r.sis?'<span class="gOk">✅ lançada</span>':'<button class="sm gSis" data-act="gSis" data-d="'+x+'">✅ Lancei</button>')+'</div>';});h+='</section>';
+    h+='<button class="btn2 danger" data-act="gDelCh" style="margin-top:.8rem">'+ico('trash')+'Excluir a chamada de '+gDm(d)+'</button>';}
+  return h;}
+function gFaltasTot(t){const aulas=Object.values(t.cham).reduce((s,r)=>s+r.n,0),m={};gAlunos(t).forEach(a=>{let f=0;Object.values(t.cham).forEach(r=>{f+=Math.min(r.n,+r.f[a.id]||0);});m[a.id]=f;});return{aulas,m};}
+function vGF(){const t=gTurma(view.id);if(!t)return gMissing();const T=gFaltasTot(t);
+  let h=gTop('Faltas','gT',t.id)+'<p class="sub">'+esc(t.nome)+' · '+T.aulas+' aula(s) com chamada · limite legal de faltas: 25%</p><section>';
+  if(!T.aulas)h+='<p class="muted">Nenhuma chamada salva ainda.</p>';
+  else gAlunos(t).map(a=>({a,f:T.m[a.id],p:T.m[a.id]/T.aulas*100})).sort((x,y)=>y.p-x.p||x.a.nome.localeCompare(y.a.nome,'pt-BR')).forEach(x=>{const c=x.p>=25?'gBad':x.p>=20?'gWarn':'';h+='<div class="item"><div style="flex:1;min-width:0"><b>'+esc(x.a.nome)+'</b><div class="muted">'+x.f+' falta(s) em '+T.aulas+' aulas</div></div><span class="'+c+'">'+Math.round(x.p)+'%'+(x.p>=25?' ⚠':'')+'</span></div>';});
+  return h+'</section>';}
+// ---- notas ----
+function vGN(){const t=gTurma(view.id);if(!t)return gMissing();const b=view.bim||1;
+  let h=gTop('Notas','gT',t.id)+'<p class="sub">'+esc(t.nome)+' · média '+gF(t.M)+' de '+gF(t.V)+' por bimestre</p>'
+   +'<label>Ver<select data-g="gBim">'+[1,2,3,4].map(k=>'<option value="'+k+'"'+(b===k?' selected':'')+'>'+k+'º bimestre</option>').join('')+'<option value="f"'+(b==='f'?' selected':'')+'>Nota final (soma dos 4)</option></select></label>';
+  const al=gAlunos(t);
+  if(b==='f'){h+='<div class="scroll"><table class="sm gTab"><thead><tr><th>Aluno</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>Total</th></tr></thead><tbody>';
+    al.forEach(a=>{const bs=[1,2,3,4].map(k=>gBim(t,a.id,k).fin),T=gTot(t,a.id);h+='<tr><td class="nm">'+esc(a.nome)+'</td>'+bs.map(x=>'<td class="'+gCls(x,t.M)+'">'+gF(x)+'</td>').join('')+'<td class="'+gCls(T.tot,t.M*T.n)+'"><b>'+gF(T.tot)+'</b></td></tr>';});
+    return h+'</tbody></table></div><p class="muted tight">Total máximo: '+gF(t.V*4)+'. A cor do total compara com a média dos bimestres já lançados ('+gF(t.M)+' cada). Notas de recuperação já entram nos bimestres.</p>';}
+  const ats=t.ativ.filter(a=>a.bim===b),dist=ats.reduce((s,a)=>s+gAtivMax(a),0);
+  h+='<p class="secH">Atividades do '+b+'º bimestre</p><section>';
+  if(!ats.length)h+='<p class="muted">Nenhuma atividade ainda.</p>';
+  ats.forEach(a=>{const nn=al.filter(x=>gAtivNota(t,x.id,a)!=null).length;h+='<div class="item" data-act="gOpenAtiv" data-id="'+a.id+'"><div style="flex:1;min-width:0"><b>'+esc(a.nome)+'</b><div class="muted">vale '+gF(gAtivMax(a))+(a.partes&&a.partes.length?' · '+a.partes.length+' partes':'')+' · '+nn+'/'+al.length+' notas</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
+  h+='</section><p class="muted tight '+(Math.abs(dist-t.V)>1e-9?'gWarn':'')+'">Distribuído: '+gF(dist)+' de '+gF(t.V)+' pontos'+(dist>t.V+1e-9?' (passa do valor do bimestre)':dist<t.V-1e-9?' (faltam '+gF(t.V-dist)+')':' ✓')+'</p><button class="btn" data-act="gNewAtiv">'+ico('plus')+'Nova atividade</button>';
+  h+='<p class="secH">Nota do bimestre</p><section>';
+  al.forEach(a=>{const r=gBim(t,a.id,b),need=r.base!=null&&r.base+1e-9<t.M;
+    h+='<div class="gBlk"><div class="gTop"><b>'+esc(a.nome)+'</b><span class="gBig '+gCls(r.fin,t.M)+'">'+gF(r.fin)+'</span></div>';
+    if(r.c!=null||need)h+='<div class="gSub"><span class="muted">atividades: '+gF(r.base)+(need&&r.c==null?' · abaixo da média':'')+'</span><label class="gCmp">Complementar<input inputmode="decimal" data-g="comp" data-a="'+a.id+'" data-b="'+b+'" value="'+(r.c==null?'':gF(r.c))+'" placeholder="nota"></label></div>';
+    h+='</div>';});
+  return h+'</section><p class="muted tight">A complementar aparece para quem ficou abaixo da média. Regra: '+(t.cm==='soma'?'soma à nota (máx. '+gF(t.V)+')':'vale a maior entre a nota do bimestre e a complementar')+'. Dá para mudar em Configurações.</p>';}
+function vGA(){const t=gTurma(view.id);const a=t&&t.ativ.find(x=>x.id===view.ativ);if(!a)return gMissing();const al=gAlunos(t),pt=a.partes&&a.partes.length;
+  let h=gTop(a.nome,'gN',t.id)+'<p class="sub">'+a.bim+'º bimestre · vale '+gF(gAtivMax(a))+'</p><button class="btn2" data-act="gEditAtiv">'+ico('pencil')+'Editar atividade (nome, valor, partes)</button><section>';
+  al.forEach(s=>{const v=t.notas[s.id]&&t.notas[s.id][a.id],tot=gAtivNota(t,s.id,a);
+    h+='<div class="gBlk"><div class="gTop"><b>'+esc(s.nome)+'</b>'+(pt?'<span class="gBig" id="gt_'+s.id+'">'+gF(tot)+'</span>':'')+'</div><div class="gIns">';
+    if(pt)a.partes.forEach((p,i)=>{h+='<label class="gPt"><span>'+esc(p.nome||('Parte '+(i+1)))+' /'+gF(p.max)+'</span><input inputmode="decimal" data-g="nota" data-a="'+s.id+'" data-i="'+i+'" value="'+(Array.isArray(v)&&v[i]!=null?gF(v[i]):'')+'"></label>';});
+    else h+='<label class="gPt"><span>Nota /'+gF(a.max)+'</span><input inputmode="decimal" data-g="nota" data-a="'+s.id+'" data-i="" value="'+(v!=null?gF(v):'')+'"></label>';
+    h+='</div></div>';});
+  return h+'</section>';}
+function vGP(){const t=gTurma(view.id);if(!t)return gMissing();
+  let h=gTop('Planejamento e diário','gT',t.id)+'<p class="sub">'+esc(t.nome)+'</p><div class="two"><label>Data<input type="date" id="gpDate" value="'+todayStr()+'"></label><button class="btn" data-act="gOpenP" style="margin-top:1.5rem">Abrir</button></div><section>';
+  const ks=Object.keys(t.plan).filter(k=>{const r=t.plan[k];return r.p||r.d||r.pa.length||r.da.length;}).sort().reverse();
+  if(!ks.length)h+='<p class="muted">Nenhum registro ainda. Escolha uma data e toque em Abrir.</p>';
+  ks.forEach(k=>{const r=t.plan[k],tx=(r.d||r.p||'').slice(0,70);h+='<div class="item" data-act="gGoPd" data-id="'+t.id+'" data-d="'+k+'"><div style="flex:1;min-width:0"><b>'+gDt(k)+'</b><div class="muted">'+(r.p||r.pa.length?'planejado ✓ ':'')+(r.d||r.da.length?'aconteceu ✓ ':'')+'· '+esc(tx)+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
+  return h+'</section>';}
+function gAnxHtml(r,k){return (r[k+'a']||[]).map(x=>'<div class="item" data-act="gAnxOpen" data-i="'+x.id+'"><span class="leadIco">'+ico(x.tipo.indexOf('image')===0?'eye':'file')+'</span><div style="flex:1;min-width:0"><b>'+esc(x.nome)+'</b><div class="muted">'+Math.max(1,Math.round(x.tam/1024))+' KB</div></div><button class="sm" data-act="gAnxDel" data-k="'+k+'" data-i="'+x.id+'" aria-label="Remover anexo">'+ico('trash')+'</button></div>').join('');}
+function vGPd(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,r=gPlanRec(t,d)||{p:'',pa:[],d:'',da:[]};
+  const blk=(k,tt,ph)=>'<p class="secH">'+tt+'</p><textarea rows="5" class="gTa" data-g="plT" data-k="'+k+'" placeholder="'+ph+'">'+esc(r[k])+'</textarea><section>'+gAnxHtml(r,k)+'</section><label class="btn2">'+ico('upload')+'Anexar imagem ou PDF<input class="hid" type="file" id="gfile_'+k+'" data-g="file" data-k="'+k+'" accept="image/*,application/pdf" multiple></label>';
+  return gTop(gDt(d),'gP',t.id)+'<p class="sub">'+esc(t.nome)+'</p>'+blk('p','Planejado','O que você planejou para esta aula')+blk('d','O que aconteceu (diário)','O que realmente foi feito')
+   +'<button class="btn2" data-act="gCopyP">'+ico('copy')+'Copiar o planejado para o diário</button><p class="muted tight">Anexos ficam só neste aparelho e não entram no arquivo de backup.</p>';}
+function vGCal(){const g=GD(),hoje=todayStr(),ym=view.ym||hoje.slice(0,7),sel=view.sel||hoje,[Y,M]=ym.split('-').map(Number),first=new Date(Y,M-1,1).getDay(),dim=new Date(Y,M,0).getDate();
+  let h=gTop('Calendário','g')+'<div class="gCalH"><button class="sm" data-act="gCalNav" data-n="-1" aria-label="Mês anterior">'+ico('chevL',18)+'</button><b>'+G_MESES[M-1]+' '+Y+'</b><button class="sm" data-act="gCalNav" data-n="1" aria-label="Próximo mês">'+ico('chevR',18)+'</button></div><div class="gCal">'
+   +['D','S','T','Q','Q','S','S'].map(x=>'<span class="gDh">'+x+'</span>').join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=dim;d++){const ds=ym+'-'+String(d).padStart(2,'0'),has=g.eventos.some(e=>e.data===ds);h+='<button class="gDay'+(ds===sel?' on':'')+(ds===hoje?' hoje':'')+'" data-act="gCalDay" data-d="'+ds+'">'+d+(has?'<i></i>':'')+'</button>';}
+  h+='</div><p class="secH">'+G_DIAS[gDow(sel)]+', '+fmtDate(sel)+'</p><section>';
+  const ev=g.eventos.filter(e=>e.data===sel);if(!ev.length)h+='<p class="muted">Nada marcado neste dia.</p>';
+  ev.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+(t?esc(t.nome):'geral')+'</div></div><button class="sm" data-act="gDelEv" data-e="'+e.id+'" aria-label="Excluir">'+ico('trash')+'</button></div>';});
+  h+='</section><label>Novo evento neste dia<input id="geTit" placeholder="ex.: Prova de Matemática"></label><label>Turma (opcional)<select id="geTur"><option value="">Geral</option>'+g.turmas.map(t=>'<option value="'+t.id+'">'+esc(t.nome)+'</option>').join('')+'</select></label><button class="btn" data-act="gAddEv">'+ico('plus')+'Adicionar ao calendário</button>';
+  const prox=g.eventos.filter(e=>e.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10);
+  if(prox.length){h+='<p class="secH">Próximos</p><section>';prox.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item" data-act="gCalDay" data-d="'+e.data+'"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+gDt(e.data)+(t?' · '+esc(t.nome):'')+'</div></div></div>';});h+='</section>';}
+  return h;}
+const GV={g:vG,gT:vGT,gC:vGC,gAl:vGAl,gH:vGH,gS:vGS,gCh:vGCh,gF:vGF,gN:vGN,gA:vGA,gP:vGP,gPd:vGPd,gCal:vGCal};
+// ---- modal de atividade ----
+function gAtivModal(t,bim,a){let partes=a&&a.partes&&a.partes.length?a.partes.map((p,i)=>({nome:p.nome,max:gF(p.max),o:i})):[];let usa=partes.length>0;
+  const m=modal('<div id="gam"></div>');const box=m.querySelector('#gam');
+  const read=()=>{const nm=box.querySelector('#gaNome'),mx=box.querySelector('#gaMax');const o={nome:nm?nm.value:'',max:mx?mx.value:''};partes.forEach((p,i)=>{const pn=box.querySelector('[data-pn="'+i+'"]'),pm=box.querySelector('[data-pm="'+i+'"]');if(pn)p.nome=pn.value;if(pm)p.max=pm.value;});return o;};
+  const draw=(o)=>{o=o||{nome:a?a.nome:'',max:a&&a.max?gF(a.max):''};
+    box.innerHTML='<h2>'+(a?'Editar atividade':'Nova atividade')+' · '+bim+'º bim.</h2><label>Nome<input id="gaNome" value="'+esc(o.nome)+'" placeholder="ex.: Prova, Trabalho"></label>'
+     +'<label class="chk" style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" id="gaUsa"'+(usa?' checked':'')+' style="width:auto;min-height:0;margin:0"> Dividir a nota em partes</label>'
+     +(usa?'<div>'+partes.map((p,i)=>'<div class="gPr"><input data-pn="'+i+'" value="'+esc(p.nome)+'" placeholder="Parte '+(i+1)+'"><input inputmode="decimal" data-pm="'+i+'" value="'+esc(p.max)+'" placeholder="valor"><button class="sm" data-x="rp" data-i="'+i+'" aria-label="Remover parte">'+ico('x',16)+'</button></div>').join('')+'<button class="btn2" data-x="ap">'+ico('plus')+'Adicionar parte</button><p class="muted tight">Valor total: '+gF(partes.reduce((s,p)=>s+(gNum(p.max)||0),0))+'</p></div>'
+        :'<label>Valor da atividade<input id="gaMax" inputmode="decimal" value="'+esc(o.max)+'" placeholder="ex.: 3"></label>')
+     +'<div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>'+(a?'<button class="btn2 danger" data-x="del">'+ico('trash')+'Excluir atividade</button>':'');};
+  draw();
+  m.addEventListener('change',e=>{if(e.target.id==='gaUsa'){const o=read();usa=e.target.checked;if(usa&&!partes.length)partes=[{nome:'',max:'',o:-1},{nome:'',max:'',o:-1}];draw(o);}});
+  m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;
+    if(k==='no'){m.remove();return;}
+    if(k==='ap'){const o=read();partes.push({nome:'',max:'',o:-1});draw(o);return;}
+    if(k==='rp'){const o=read();partes.splice(+x.dataset.i,1);draw(o);return;}
+    if(k==='del'){confirmBox('Excluir a atividade "'+a.nome+'" e as notas dela?','Excluir',()=>{snapExcl();t.ativ=t.ativ.filter(z=>z.id!==a.id);for(const id in t.notas)delete t.notas[id][a.id];save();m.remove();nav('gN',{id:t.id,bim:a.bim});toast('Atividade excluída');});return;}
+    if(k==='ok'){const o=read();const nome=o.nome.trim();if(!nome){toast('Digite o nome da atividade');return;}
+      let max=null,ps=null;
+      if(usa){ps=partes.map(p=>({nome:p.nome.trim(),max:gNum(p.max),o:p.o}));if(!ps.length||ps.some(p=>p.max==null||p.max<=0)){toast('Informe o valor de cada parte');return;}}
+      else{max=gNum(o.max);if(max==null||max<=0){toast('Informe o valor da atividade');return;}}
+      const had=a&&a.partes&&a.partes.length;
+      const apply=()=>{
+        if(!a){a={id:uid(),bim,nome,max:0,partes:[]};t.ativ.push(a);}
+        const antes=a.partes&&a.partes.length?a.partes.length:0;
+        const oldN={};if(antes||true)for(const id in t.notas)if(t.notas[id][a.id]!==undefined)oldN[id]=t.notas[id][a.id];
+        a.nome=nome;
+        if(usa){const novoIdx=ps.map(p=>p.o);a.partes=ps.map(p=>({nome:p.nome,max:p.max}));a.max=0;
+          for(const id in oldN){if(Array.isArray(oldN[id]))t.notas[id][a.id]=novoIdx.map(i=>i>=0?(oldN[id][i]==null?null:oldN[id][i]):null);else delete t.notas[id][a.id];}}
+        else{a.partes=[];a.max=max;for(const id in oldN){if(Array.isArray(oldN[id]))delete t.notas[id][a.id];}}
+        save();m.remove();gR();toast('Atividade salva');};
+      const mudou=(!!had)!==usa&&a&&Object.keys(t.notas).some(id=>t.notas[id][a.id]!=null);
+      if(mudou)confirmBox('Mudar entre nota única e partes apaga as notas já lançadas desta atividade. Continuar?','Continuar',apply);else apply();}});}
+// ---- ações ----
+Object.assign(acts,{
+  gHome(){nav('g');},
+  gBack(el){const to=el.dataset.to,id=el.dataset.id;if(voltarRestaurando(to,id))return;nav(to,id?{id}:undefined);},
+  gOpenT(el){nav('gT',{id:el.dataset.id});},
+  gNewTurma(){nav('gC',{id:null});},
+  gGoC(el){nav('gC',{id:el.dataset.id});},gGoN(el){nav('gN',{id:el.dataset.id,bim:1});},gGoP(el){nav('gP',{id:el.dataset.id});},
+  gGoF(el){nav('gF',{id:el.dataset.id});},gGoH(el){nav('gH',{id:el.dataset.id});},gGoAl(el){nav('gAl',{id:el.dataset.id});},
+  gGoCh(el){nav('gCh',{id:el.dataset.id,date:el.dataset.d});},gGoCh2(el){nav('gCh',{id:el.dataset.id,date:todayStr()});},
+  gGoPd(el){nav('gPd',{id:el.dataset.id,date:el.dataset.d});},
+  gCal(){nav('gCal',{});},gSem(){nav('gS',{});},
+  gSaveC(){const nome=$('#gcNome').value.trim();if(!nome){toast('Digite o nome da turma');return;}
+    const V=gNum($('#gcV').value),M=gNum($('#gcM').value);if(V==null||V<=0||M==null||M<0||M>V){toast('Confira o valor e a média do bimestre');return;}
+    let t=view.id?gTurma(view.id):null;const novo=!t;if(novo){t=gNewTurma(nome,'');GD().turmas.push(t);}
+    t.nome=nome;t.disc=$('#gcDisc').value.trim();t.V=V;t.M=M;t.cm=$('#gcCm').value==='soma'?'soma':'sub';
+    if(novo){gAddNomes(t,($('#gcNomes').value||'').split('\n'));const imp=$('#gcImp')&&$('#gcImp').value;if(imp){const o=DB.turmas.find(x=>x.id===imp);if(o)gAddNomes(t,o.alunos.map(a=>a.nome));}}
+    save();toast('Turma salva');if(novo)nav('gT',{id:t.id});else{if(!voltarRestaurando('gT',t.id))nav('gT',{id:t.id});}},
+  gDelT(){const t=gTurma(view.id);if(!t)return;confirmBox('Excluir a turma "'+t.nome+'" da Gestão, com chamadas, notas, horário e planejamento? Isso não pode ser desfeito (a não ser por um backup).','Excluir',()=>{snapExcl();
+    Object.values(t.plan).forEach(r=>(r.pa||[]).concat(r.da||[]).forEach(x=>idbDel(x.id)));GD().turmas=GD().turmas.filter(x=>x.id!==t.id);save();navStack=[];nav('g');toast('Turma excluída');});},
+  gAddAl(){const t=gTurma(view.id);const n=gAddNomes(t,($('#gaNomes').value||'').split('\n'));save();toast(n+' aluno(s) adicionado(s)');gR();},
+  gImpAl(){const t=gTurma(view.id),o=DB.turmas.find(x=>x.id===$('#gaImp').value);if(!o)return;const n=gAddNomes(t,o.alunos.map(a=>a.nome));save();toast(n+' aluno(s) importado(s)');gR();},
+  gRenAl(el){const t=gTurma(view.id),a=t.alunos.find(x=>x.id===el.dataset.a);if(!a)return;
+    const m=modal('<h2>Aluno</h2><label>Nome<input id="graNome" value="'+esc(a.nome)+'"></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div><button class="btn2 danger" data-x="out">Retirar da turma (mantém o histórico)</button>');
+    m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;if(k==='no')m.remove();
+      if(k==='ok'){const v=m.querySelector('#graNome').value.trim();if(!v){toast('Digite o nome');return;}a.nome=v;save();m.remove();gR();}
+      if(k==='out'){a.saiu=true;save();m.remove();gR();toast('Aluno retirado da turma');}});},
+  gBackAl(el){const t=gTurma(view.id),a=t.alunos.find(x=>x.id===el.dataset.a);if(a){delete a.saiu;save();gR();}},
+  gAddH(){const t=gTurma(view.id),ini=$('#ghIni').value,fim=$('#ghFim').value;if(!ini){toast('Informe o horário de início');return;}
+    t.horario.push({id:uid(),dia:+$('#ghDia').value,ini,fim,obs:$('#ghObs').value.trim()});save();toast('Aula adicionada');gR();},
+  gDelH(el){const t=gTurma(view.id);t.horario=t.horario.filter(x=>x.id!==el.dataset.h);save();gR();},
+  // chamada
+  gFalta(el){const t=gTurma(view.id),d=view.date,s=gChState(t,d),id=el.dataset.a;s.f[id]=((s.f[id]||0)+1)%(s.n+1);if(!s.f[id])delete s.f[id];
+    if(s.rec){gTouch(t,d);save();}gR();},
+  gSalvarCh(){const t=gTurma(view.id),d=view.date,s=gChState(t,d);t.cham[d]={n:s.n,f:Object.assign({},s.f),sis:false,t:Date.now()};gDraft=null;save();toast('Chamada salva. Falta lançar no sistema.');gR();},
+  gSis(el){const t=gTurma(view.id),r=t.cham[el.dataset.d];if(!r)return;r.sis=Date.now();delete r.alt;save();toast('Marcada como lançada no sistema ✅');gR();},
+  gSisUndo(el){const t=gTurma(view.id),r=t.cham[el.dataset.d];if(!r)return;r.sis=false;save();gR();},
+  gDelCh(){const t=gTurma(view.id),d=view.date;if(!t.cham[d])return;confirmBox('Excluir a chamada de '+fmtDate(d)+'?','Excluir',()=>{snapExcl();delete t.cham[d];save();gR();toast('Chamada excluída');});},
+  // notas
+  gNewAtiv(){gAtivModal(gTurma(view.id),view.bim||1,null);},
+  gOpenAtiv(el){nav('gA',{id:view.id,bim:view.bim,ativ:el.dataset.id});},
+  gEditAtiv(){const t=gTurma(view.id);gAtivModal(t,view.bim,t.ativ.find(x=>x.id===view.ativ));},
+  // planejamento
+  gOpenP(){const d=$('#gpDate').value;if(!d){toast('Escolha a data');return;}nav('gPd',{id:view.id,date:d});},
+  gCopyP(){const t=gTurma(view.id),r=gPlanRec(t,view.date,true);const run=()=>{r.d=r.p;save();gR();toast('Copiado');};if(r.d&&r.d.trim())confirmBox('O diário desta data já tem texto. Substituir pelo planejado?','Substituir',run);else run();},
+  gAnxDel(el){const t=gTurma(view.id),r=gPlanRec(t,view.date),k=el.dataset.k;if(!r)return;confirmBox('Remover este anexo?','Remover',()=>{r[k+'a']=r[k+'a'].filter(x=>x.id!==el.dataset.i);idbDel(el.dataset.i);save();gR();});},
+  async gAnxOpen(el){let rec=null;try{rec=await idbGet(el.dataset.i);}catch(e){}if(!rec){toast('Arquivo não encontrado neste aparelho');return;}
+    const url=URL.createObjectURL(rec.blob),img=(rec.tipo||'').indexOf('image')===0;
+    const m=modal('<h2>'+esc(rec.nome)+'</h2>'+(img?'<img src="'+url+'" style="width:100%;border-radius:.6rem;margin-bottom:.8rem" alt="">':'')+'<div class="btns"><a class="btn" href="'+url+'" target="_blank" rel="noopener">Abrir</a><button class="btn2" data-x="sh">Compartilhar</button></div><button class="btn2" data-x="ok">Fechar</button>');
+    m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(x==='ok'){m.remove();setTimeout(()=>URL.revokeObjectURL(url),500);}
+      if(x==='sh'){try{const f=new File([rec.blob],rec.nome,{type:rec.tipo});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast('Use Abrir');}catch(er){}}});},
+  // calendário
+  gCalNav(el){const hoje=todayStr(),ym=view.ym||hoje.slice(0,7);let [Y,M]=ym.split('-').map(Number);M+=+el.dataset.n;if(M<1){M=12;Y--;}if(M>12){M=1;Y++;}view.ym=Y+'-'+String(M).padStart(2,'0');gR();},
+  gCalDay(el){const d=el.dataset.d;if(view.name!=='gCal'){nav('gCal',{ym:d.slice(0,7),sel:d});return;}view.sel=d;view.ym=d.slice(0,7);gR();},
+  gAddEv(){const tit=$('#geTit').value.trim();if(!tit){toast('Digite o título do evento');return;}GD().eventos.push({id:uid(),data:view.sel||todayStr(),titulo:tit,turmaId:$('#geTur').value||''});save();toast('Evento adicionado');gR();},
+  gDelEv(el){const g=GD();g.eventos=g.eventos.filter(e=>e.id!==el.dataset.e);save();gR();}
+});
+function gAddNomes(t,lista){let n=0;const have=new Set(t.alunos.map(a=>a.nome.trim().toLowerCase()));
+  lista.forEach(s=>{s=String(s||'').trim();if(!s)return;const k=s.toLowerCase();if(have.has(k))return;have.add(k);t.alunos.push({id:uid(),nome:s});n++;});return n;}
+function gTouch(t,d){const r=t.cham[d];if(r&&r.sis){r.sis=false;r.alt=Date.now();toast('Chamada alterada: lance de novo no sistema');}}
+// ---- campos (change / input) ----
+document.addEventListener('DOMContentLoaded',()=>{
+  const app=$('#app');
+  app.addEventListener('change',async e=>{const el=e.target,g=el.dataset&&el.dataset.g;if(!g)return;const t=view.id?gTurma(view.id):null;
+    if(g==='chDate'){if(el.value){view.date=el.value;gDraft=null;gR();}return;}
+    if(g==='chN'&&t){const s=gChState(t,view.date),n=+el.value;if(s.rec){s.rec.n=n;for(const id in s.rec.f)if(s.rec.f[id]>n)s.rec.f[id]=n;gTouch(t,view.date);save();}else gDraft.n=Math.min(n,5),Object.keys(gDraft.f).forEach(id=>{if(gDraft.f[id]>n)gDraft.f[id]=n;});gR();return;}
+    if(g==='gBim'){view.bim=el.value==='f'?'f':+el.value;gR();return;}
+    if(g==='comp'&&t){const aid=el.dataset.a,b=+el.dataset.b,v=el.value.trim(),n=v===''?null:gNum(v);
+      if(v!==''&&(n==null||n<0||n>t.V+1e-9)){toast(n==null?'Digite um número':'Máximo: '+gF(t.V));gR();return;}
+      t.comp[aid]=t.comp[aid]||{};if(n==null)delete t.comp[aid][b];else t.comp[aid][b]=n;save();gR();return;}
+    if(g==='nota'&&t){const a=t.ativ.find(x=>x.id===view.ativ);if(!a)return;const aid=el.dataset.a,i=el.dataset.i,pt=a.partes&&a.partes.length,v=el.value.trim(),n=v===''?null:gNum(v);
+      const mx=pt?+a.partes[+i].max:+a.max;
+      if(v!==''&&(n==null||n<0||n>mx+1e-9)){toast(n==null?'Digite um número':'Máximo: '+gF(mx));const cur=t.notas[aid]&&t.notas[aid][a.id],c=pt?(Array.isArray(cur)?cur[+i]:null):cur;el.value=c==null?'':gF(c);return;}
+      t.notas[aid]=t.notas[aid]||{};
+      if(pt){const arr=Array.isArray(t.notas[aid][a.id])?t.notas[aid][a.id]:a.partes.map(()=>null);arr[+i]=n;t.notas[aid][a.id]=arr;}else t.notas[aid][a.id]=n;
+      save();el.value=n==null?'':gF(n);const tt=document.getElementById('gt_'+aid);if(tt)tt.textContent=gF(gAtivNota(t,aid,a));return;}
+    if(g==='plT'&&t){const r=gPlanRec(t,view.date,true);r[el.dataset.k]=el.value;gFlush();save();return;}
+    if(g==='chDiario'&&t){const r=gPlanRec(t,view.date,true);r.d=el.value;save();return;}
+    if(g==='file'&&t){const k=el.dataset.k,files=Array.from(el.files||[]);el.value='';if(!files.length)return;const r=gPlanRec(t,view.date,true);let ok=0;
+      for(const f of files){try{let blob=f,tipo=f.type||'';
+        if(tipo.indexOf('image/')===0){blob=await gImgBlob(f);tipo='image/jpeg';}
+        else if(tipo!=='application/pdf'&&!/\.pdf$/i.test(f.name)){toast('Só imagem ou PDF');continue;}else tipo='application/pdf';
+        const id=uid();await idbPut(id,{blob,nome:f.name||'anexo',tipo});r[k+'a'].push({id,nome:f.name||'anexo',tipo,tam:blob.size});ok++;}
+        catch(er){toast('Não consegui guardar o arquivo');}}
+      if(ok){save();toast(ok+' anexo(s) guardado(s)');}gR();return;}
+  });
+  app.addEventListener('input',e=>{const el=e.target,g=el.dataset&&el.dataset.g,t=view.id?gTurma(view.id):null;
+    if(g==='plT'&&t){const r=gPlanRec(t,view.date,true);r[el.dataset.k]=el.value;gSaveSoon();}
+    if(g==='chDiario'&&t){const r=gPlanRec(t,view.date,true);r.d=el.value;gSaveSoon();}});
+  setTimeout(()=>{const p=gPend();if(p.length&&!document.querySelector('.modal')){const m=modal('<h2>Chamada não lançada</h2><p>'+(p.length===1?'Você tem 1 chamada ainda não lançada no sistema: '+esc(p[0].t.nome)+' · '+gDm(p[0].d)+'.':'Você tem '+p.length+' chamadas ainda não lançadas no sistema.')+'</p><div class="btns"><button class="btn2" data-x="no">Depois</button><button class="btn" data-x="ok">Abrir</button></div>');
+    m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;m.remove();if(x==='ok')gOpenPend();});}},600);
+});
+
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
