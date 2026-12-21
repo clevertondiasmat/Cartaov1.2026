@@ -357,6 +357,20 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 
+.gMx{display:grid;gap:5px;position:relative;margin:.2rem 0 .6rem}
+.gDh{text-align:center;font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;padding:.55rem 0 .35rem;position:relative;z-index:1}.gDh small{display:block;font-weight:500;font-size:.7rem;color:var(--mut);letter-spacing:0;text-transform:none}
+.gDh.hj,.gDh.hj small{color:#fff}.gDh u{display:block;width:max-content;margin:.25rem auto 0;text-decoration:none;background:#2F62D6;color:#fff;font-size:.58rem;font-weight:800;letter-spacing:.08em;padding:.12rem .5rem;border-radius:99px}
+.gHj{background:#12254A;border-radius:1.1rem;margin:0 -5px;z-index:0}
+.gSl{display:flex;flex-direction:column;gap:3px;z-index:1;min-width:0}
+button.gBx{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;text-align:left;background:#fff;border:1.5px solid rgba(60,80,120,.16);border-radius:.8rem;padding:.4rem .32rem;min-height:3.6rem;color:#14223F;position:relative;overflow:hidden;min-width:0}
+button.gBx b{font-size:.7rem;line-height:1.15;display:flex;align-items:center;gap:.18rem;white-space:nowrap;max-width:100%}
+.gBx .dtc{width:.42rem;height:.42rem;border-radius:50%;background:var(--cr);flex:0 0 auto}
+button.gBx small{font-size:.58rem;color:#4A5873;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.gBx .dc{font-size:.58rem;color:#4A5873;line-height:1.15;overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.gBx em{position:absolute;top:1px;right:3px;font-style:normal;font-size:.62rem}.gBx.off{opacity:.55}
+button.gLv{z-index:1;min-height:3.6rem;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px dashed rgba(100,115,150,.4);border-radius:.8rem;color:#8791A8;font-size:.78rem;font-weight:600;padding:0}
+.gHj ~ button.gLv{}
+
 .gTL{margin:.2rem 0}.gTLh,.gTLb{display:grid;gap:3px}.gTLh{grid-template-columns:2.3rem repeat(var(--n,5),minmax(0,1fr))}
 .gTLh span{text-align:center;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.2rem 0;border-radius:.5rem}.gTLh small{display:block;font-weight:500;font-size:.62rem;color:var(--mut);letter-spacing:0}.gTLh .hj{background:var(--acTint,rgba(47,111,184,.14));color:var(--mark,#2f6fb8)}
 .gTLb{position:relative;background-image:none}.gAx{position:relative}.gAx em{position:absolute;right:2px;transform:translateY(-50%);font-style:normal;font-size:.62rem;color:var(--mut);font-variant-numeric:tabular-nums}.gAx u{position:absolute;right:8px;text-decoration:none;color:var(--mut);font-size:.8rem}
@@ -799,7 +813,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade em linha do tempo com horário em cada aula · 21/12 (v16)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade por aulas com caixas centralizadas · 21/12 (v17)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2069,35 +2083,30 @@ function gHue(esc0){const e=(esc0||'').trim();if(!e)return 212;let h=7;for(let i
 function gMin(s){const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?+m[1]*60+ +m[2]:null;}
 function gHM(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
 function gNomeG(t){return t.curto||t.nome||'';}
-function gGridHtml(){const g=GD(),hoje=todayStr(),mon=view.sem||gMonday(hoje),use6=g.turmas.some(t=>t.horario.some(x=>x.dia===6)),dias=use6?[1,2,3,4,5,6]:[1,2,3,4,5],PX=1.45,DUR=50;
+const G_PAL=['#7B3FD6','#2E9D83','#2D62D6','#D2692B','#C2417A','#8A9A1B','#1B8FB5','#B8860B'];
+function gCorT(t){const g=GD();const i=g.turmas.findIndex(x=>x.id===t.id);return G_PAL[(i<0?0:i)%G_PAL.length];}
+function gGridHtml(){const g=GD(),hoje=todayStr(),mon=view.sem||gMonday(hoje),use6=g.turmas.some(t=>t.horario.some(x=>x.dia===6)),dias=use6?[1,2,3,4,5,6]:[1,2,3,4,5],DUR=50;
   let h='<div class="gCalH"><button class="sm" data-act="gSemNav" data-n="-7" aria-label="Semana anterior">'+ico('chevL',18)+'</button><b>Semana de '+gDm(mon)+' a '+gDm(gAddDias(mon,dias.length-1))+'</b><button class="sm" data-act="gSemNav" data-n="7" aria-label="Próxima semana">'+ico('chevR',18)+'</button></div>';
   if(mon!==gMonday(hoje))h+='<button class="btn2" data-act="gSemNav" data-n="0">Voltar para esta semana</button>';
   if(!g.turmas.length)return h+'<p class="muted">Crie uma turma para montar a grade.</p>';
-  const aulas=[];g.turmas.forEach(t=>t.horario.forEach(x=>{const a=gMin(x.ini);if(a==null)return;let b=gMin(x.fim);if(b==null||b<=a)b=a+DUR;aulas.push({t,x,a,b,d:x.dia});}));
+  const aulas=[];g.turmas.forEach(t=>t.horario.forEach(x=>{const a=gMin(x.ini);if(a==null)return;let b=gMin(x.fim);if(b==null||b<=a)b=a+DUR;if(dias.indexOf(x.dia)<0)return;aulas.push({t,x,a,b,d:x.dia});}));
   const addBtn='<button class="btn2" data-act="gAddAula" data-dow="1" data-ini="07:30" data-fim="08:20">'+ico('plus')+'Adicionar aula à grade</button>';
   if(!aulas.length)return h+'<p class="muted">Ainda não há aulas na grade.</p>'+addBtn;
-  const iv=aulas.map(o=>[o.a,o.b]).sort((p,q)=>p[0]-q[0]),segs=[];
-  iv.forEach(p=>{const l=segs[segs.length-1];if(l&&p[0]-l[1]<=40)l[1]=Math.max(l[1],p[1]);else segs.push([p[0],p[1]]);});
-  const BR=16;let off=0;segs.forEach((s,i)=>{s.off=off;off+=(s[1]-s[0])*PX+(i<segs.length-1?BR:0);});const H=Math.round(off);
-  const Y=m=>{for(const s of segs)if(m>=s[0]&&m<=s[1])return Math.round(s.off+(m-s[0])*PX);return 0;};
-  h+='<div class="gTL"><div class="gTLh" style="--n:'+dias.length+'"><span></span>'+dias.map(d=>{const dt=gAddDias(mon,d-1);return '<span class="'+(dt===hoje?'hj':'')+'">'+G_DIAS[d].slice(0,3)+'<small>'+gDm(dt)+'</small></span>';}).join('')+'</div>';
-  h+='<div class="gTLb" style="height:'+H+'px;grid-template-columns:2.3rem repeat('+dias.length+',minmax(0,1fr))"><div class="gAx">';
-  segs.forEach((s,i)=>{for(let m=Math.ceil(s[0]/60)*60;m<=s[1];m+=60)h+='<em style="top:'+Y(m)+'px">'+gHM(m)+'</em>';if(i<segs.length-1)h+='<u style="top:'+Math.round(s.off+(s[1]-s[0])*PX+BR/2-6)+'px">⋮</u>';});
-  h+='</div>';
-  dias.forEach(d=>{const dt=gAddDias(mon,d-1),L=aulas.filter(o=>o.d===d).sort((p,q)=>p.a-q.a||p.b-q.b),lanes=[];
-    L.forEach(o=>{let k=0;while(lanes[k]&&lanes[k]>o.a)k++;lanes[k]=o.b;o.k=k;});
-    L.forEach(o=>{o.n=Math.max.apply(null,L.filter(p=>p.a<o.b&&p.b>o.a).map(p=>p.k))+1;});
-    h+='<div class="gCol'+(dt===hoje?' hj':'')+'">';
-    segs.forEach(s=>{let c=s[0];const bus=L.filter(o=>o.b>s[0]&&o.a<s[1]).map(o=>[o.a,o.b]).sort((p,q)=>p[0]-q[0]);
-      const livres=[];bus.forEach(p=>{if(p[0]>c)livres.push([c,p[0]]);c=Math.max(c,p[1]);});if(c<s[1])livres.push([c,s[1]]);
-      livres.forEach(f=>{for(let m=f[0];f[1]-m>=45;m+=DUR){const e=Math.min(m+DUR,f[1]);h+='<button class="gAdd" style="top:'+Y(m)+'px;height:'+Math.round((e-m)*PX-3)+'px" data-act="gAddAula" data-dow="'+d+'" data-ini="'+gHM(m)+'" data-fim="'+gHM(e)+'" aria-label="Adicionar aula">+</button>';}});});
-    L.forEach(o=>{const t=o.t,lt=gLetivo(t,dt),r=t.cham[dt],st=!lt?'':(r&&r.sis)?'✅':(gDue(t,dt)?'⚠':'');
-      h+='<button class="gCell gBl'+(lt?'':' off')+(dt===hoje?' hj':'')+'" style="--gh:'+gHue(t.escola)+';top:'+Y(o.a)+'px;height:'+Math.round((o.b-o.a)*PX-3)+'px;left:'+(o.k*100/o.n)+'%;width:calc('+(100/o.n)+'% - 1px)" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b>'+esc(gNomeG(t))+'</b><small>'+gHM(o.a)+'–'+gHM(o.b)+'</small>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+(lt?'':'<small>não letivo</small>')+(st?'<i>'+st+'</i>':'')+'</button>';});
-    h+='</div>';});
-  h+='</div></div>';
-  const es=Array.from(new Set(g.turmas.filter(t=>t.horario.length&&t.escola).map(t=>t.escola)));
-  if(es.length)h+='<div class="gLeg">'+es.map(e=>'<span><i style="--gh:'+gHue(e)+'"></i>'+esc(e)+'</span>').join('')+'</div>';
-  h+='<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. ✅ lançada no sistema · ⚠ pendente · “+” adiciona aula no horário livre. Aula sem horário de fim conta 50 min.</p>';
+  const st=aulas.map(o=>o.a).sort((p,q)=>p-q),per=[];st.forEach(m=>{const l=per[per.length-1];if(l&&m-l.s<=25)return;per.push({s:m});});
+  aulas.forEach(o=>{let r=0;per.forEach((p,i)=>{if(o.a-p.s>=-25&&o.a>=p.s-0)r=i;});for(let i=per.length-1;i>=0;i--){if(o.a>=per[i].s){r=i;break;}}o.r=r;let e=r;per.forEach((p,i)=>{if(i>r&&p.s<o.b-10)e=i;});o.e=e;});
+  const nc=dias.length,P=per.length,occ={};
+  let body='';
+  dias.forEach((d,ci)=>{const dt=gAddDias(mon,d-1),hj=dt===hoje,grp={};
+    aulas.filter(o=>o.d===d).forEach(o=>{(grp[o.r]=grp[o.r]||[]).push(o);});
+    Object.keys(grp).forEach(r=>{const L=grp[r],e=Math.max.apply(null,L.map(o=>o.e));for(let i=+r;i<=e;i++)occ[d+'_'+i]=1;
+      body+='<div class="gSl" style="grid-column:'+(ci+1)+';grid-row:'+(+r+2)+' / span '+(e-(+r)+1)+'">'+L.map(o=>{const t=o.t,lt=gLetivo(t,dt),rc=t.cham[dt],s=!lt?'':(rc&&rc.sis)?'✅':(gDue(t,dt)?'⚠':'');
+        return '<button class="gBx'+(lt?'':' off')+'" style="--cr:'+gCorT(t)+'" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b><i class="dtc"></i>'+esc(gNomeG(t))+'</b><small>'+gHM(o.a)+'–'+gHM(o.b)+'</small>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+(lt?'':'<small>não letivo</small>')+(s?'<em>'+s+'</em>':'')+'</button>';}).join('')+'</div>';});
+    for(let i=0;i<P;i++)if(!occ[d+'_'+i])body+='<button class="gLv" style="grid-column:'+(ci+1)+';grid-row:'+(i+2)+'" data-act="gAddAula" data-dow="'+d+'" data-ini="'+gHM(per[i].s)+'" data-fim="'+gHM(per[i].s+DUR)+'" aria-label="Adicionar aula">livre</button>';
+    if(hj)body='<div class="gHj" style="grid-column:'+(ci+1)+';grid-row:1 / -1"></div>'+body;
+  });
+  let head='';dias.forEach((d,ci)=>{const dt=gAddDias(mon,d-1),hj=dt===hoje;head+='<div class="gDh'+(hj?' hj':'')+'" style="grid-column:'+(ci+1)+';grid-row:1">'+G_DIAS[d].slice(0,3)+'<small>'+gDm(dt)+'</small>'+(hj?'<u>HOJE</u>':'')+'</div>';});
+  h+='<div class="gMx" style="grid-template-columns:repeat('+nc+',minmax(0,1fr));grid-template-rows:auto repeat('+P+',auto)">'+body+head+'</div>';
+  h+='<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. ✅ lançada no sistema · ⚠ pendente · “livre” adiciona aula naquele horário. Aula sem horário de fim conta 50 min.</p>';
   return h+addBtn;}
 function vGS(){return gTop('Horário da semana','g')+gGridHtml();}
 function vGAu(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,lt=gLetivo(t,d),r=t.cham[d],pr=t.plan[d],hs=t.horario.filter(x=>x.dia===gDow(d)).sort((a,b)=>a.ini.localeCompare(b.ini));
