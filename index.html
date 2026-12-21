@@ -357,6 +357,16 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 
+.gTL{margin:.2rem 0}.gTLh,.gTLb{display:grid;gap:3px}.gTLh{grid-template-columns:2.3rem repeat(var(--n,5),minmax(0,1fr))}
+.gTLh span{text-align:center;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.2rem 0;border-radius:.5rem}.gTLh small{display:block;font-weight:500;font-size:.62rem;color:var(--mut);letter-spacing:0}.gTLh .hj{background:var(--acTint,rgba(47,111,184,.14));color:var(--mark,#2f6fb8)}
+.gTLb{position:relative;background-image:none}.gAx{position:relative}.gAx em{position:absolute;right:2px;transform:translateY(-50%);font-style:normal;font-size:.62rem;color:var(--mut);font-variant-numeric:tabular-nums}.gAx u{position:absolute;right:8px;text-decoration:none;color:var(--mut);font-size:.8rem}
+.gCol{position:relative;border-radius:.5rem;background:rgba(120,130,150,.06)}.gCol.hj{background:var(--acTint,rgba(47,111,184,.1))}
+button.gCell.gBl{position:absolute;min-height:0;margin:0;padding:.2rem .15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}
+button.gCell.gBl b{font-size:.8rem;line-height:1.1;white-space:normal;word-break:break-word}
+button.gCell.gBl small{font-size:.54rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+button.gCell.gBl .dc{font-size:.56rem;line-height:1.1;-webkit-line-clamp:2}
+.gAdd{position:absolute;left:0;right:0;border:1px dashed var(--ln);border-radius:.55rem;background:transparent;color:var(--mut);font-size:1.1rem;font-weight:700;padding:0;min-height:0}
+
 button.gCell{min-height:3.8rem;padding:.3rem .15rem;background:hsl(var(--gh,212) 75% 93%);border-color:hsl(var(--gh,212) 45% 72%)}.gCell b{font-size:.84rem;white-space:nowrap}.gCell .dc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.56rem;line-height:1.15;color:var(--mut);margin-top:.1rem;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 button.gCell.vazio{background:transparent;min-height:2.4rem}
 .gLeg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0;font-size:.72rem;color:var(--mut)}.gLeg span{display:inline-flex;align-items:center;gap:.35rem}.gLeg i{width:.8rem;height:.8rem;border-radius:.25rem;background:hsl(var(--gh) 75% 93%);border:1.5px solid hsl(var(--gh) 45% 62%)}
@@ -789,7 +799,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade com sigla da turma, disciplina e cor por escola · 21/12 (v15)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade em linha do tempo com horário em cada aula · 21/12 (v16)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2056,26 +2066,39 @@ function vGH(){const t=gTurma(view.id);if(!t)return gMissing();
 function gMonday(d){const w=gDow(d);return gAddDias(d,w===0?-6:1-w);}
 function gCurto(t){if(t.curto)return t.curto;const n=(t.nome||'').trim(),m=n.match(/^(\d{1,2})\s*[ºo°]?\s*(?:ano|série|serie)?\s*([A-Za-zÀ-ú]{1,2})?$/i);if(m)return m[1]+'º'+(m[2]?' '+m[2].toUpperCase():'');return n;}
 function gHue(esc0){const e=(esc0||'').trim();if(!e)return 212;let h=7;for(let i=0;i<e.length;i++)h=(h*31+e.charCodeAt(i))%360;return h;}
-function gGridHtml(){const g=GD(),hoje=todayStr(),mon=view.sem||gMonday(hoje),use6=g.turmas.some(t=>t.horario.some(x=>x.dia===6)),dias=use6?[1,2,3,4,5,6]:[1,2,3,4,5];
-  const slots=new Map();g.turmas.forEach(t=>t.horario.forEach(x=>{if(!slots.has(x.ini))slots.set(x.ini,new Set());slots.get(x.ini).add(x.fim||'');}));
-  const ord=Array.from(slots.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
+function gMin(s){const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?+m[1]*60+ +m[2]:null;}
+function gHM(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+function gNomeG(t){return t.curto||t.nome||'';}
+function gGridHtml(){const g=GD(),hoje=todayStr(),mon=view.sem||gMonday(hoje),use6=g.turmas.some(t=>t.horario.some(x=>x.dia===6)),dias=use6?[1,2,3,4,5,6]:[1,2,3,4,5],PX=1.45,DUR=50;
   let h='<div class="gCalH"><button class="sm" data-act="gSemNav" data-n="-7" aria-label="Semana anterior">'+ico('chevL',18)+'</button><b>Semana de '+gDm(mon)+' a '+gDm(gAddDias(mon,dias.length-1))+'</b><button class="sm" data-act="gSemNav" data-n="7" aria-label="Próxima semana">'+ico('chevR',18)+'</button></div>';
   if(mon!==gMonday(hoje))h+='<button class="btn2" data-act="gSemNav" data-n="0">Voltar para esta semana</button>';
   if(!g.turmas.length)return h+'<p class="muted">Crie uma turma para montar a grade.</p>';
-  if(ord.length){h+='<table class="gGrid"><thead><tr><th></th>'+dias.map(d=>{const dt=gAddDias(mon,d-1);return '<th class="'+(dt===hoje?'hj':'')+'">'+G_DIAS[d].slice(0,3)+'<small>'+gDm(dt)+'</small></th>';}).join('')+'</tr></thead><tbody>';
-    ord.forEach(([ini,fims])=>{const multi=fims.size>1,um=Array.from(fims)[0]||'';h+='<tr><th class="hr">'+esc(ini)+(!multi&&um?'<small>'+esc(um)+'</small>':'')+'</th>';
-      dias.forEach(d=>{const dt=gAddDias(mon,d-1);let c='';
-        g.turmas.forEach(t=>{t.horario.filter(x=>x.dia===d&&x.ini===ini).forEach(x=>{const lt=gLetivo(t,dt),r=t.cham[dt];
-          const st=!lt?'':(r&&r.sis)?'✅':(gDue(t,dt)?'⚠':'');
-          c+='<button class="gCell'+(lt?'':' off')+(dt===hoje?' hj':'')+'" style="--gh:'+gHue(t.escola)+'" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b>'+esc(gCurto(t))+'</b>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+(multi&&x.fim?'<small>até '+esc(x.fim)+'</small>':'')+(lt?'':'<small>não letivo</small>')+(st?'<i>'+st+'</i>':'')+'</button>';});});
-        if(!c)c='<button class="gCell vazio" data-act="gAddAula" data-dow="'+d+'" data-ini="'+esc(ini)+'" data-fim="'+esc(multi?'':um)+'" aria-label="Adicionar aula">+</button>';
-        h+='<td>'+c+'</td>';});h+='</tr>';});
-    h+='</tbody></table>';
-    const es=Array.from(new Set(g.turmas.filter(t=>t.horario.length&&t.escola).map(t=>t.escola)));
-    if(es.length)h+='<div class="gLeg">'+es.map(e=>'<span><i style="--gh:'+gHue(e)+'"></i>'+esc(e)+'</span>').join('')+'</div>';
-    h+='<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. ✅ lançada no sistema · ⚠ pendente · “+” adiciona aula naquele horário.</p>';}
-  else h+='<p class="muted">Ainda não há aulas na grade.</p>';
-  return h+'<button class="btn2" data-act="gAddAula" data-dow="1" data-ini="07:30" data-fim="08:20">'+ico('plus')+'Adicionar aula à grade</button>';}
+  const aulas=[];g.turmas.forEach(t=>t.horario.forEach(x=>{const a=gMin(x.ini);if(a==null)return;let b=gMin(x.fim);if(b==null||b<=a)b=a+DUR;aulas.push({t,x,a,b,d:x.dia});}));
+  const addBtn='<button class="btn2" data-act="gAddAula" data-dow="1" data-ini="07:30" data-fim="08:20">'+ico('plus')+'Adicionar aula à grade</button>';
+  if(!aulas.length)return h+'<p class="muted">Ainda não há aulas na grade.</p>'+addBtn;
+  const iv=aulas.map(o=>[o.a,o.b]).sort((p,q)=>p[0]-q[0]),segs=[];
+  iv.forEach(p=>{const l=segs[segs.length-1];if(l&&p[0]-l[1]<=40)l[1]=Math.max(l[1],p[1]);else segs.push([p[0],p[1]]);});
+  const BR=16;let off=0;segs.forEach((s,i)=>{s.off=off;off+=(s[1]-s[0])*PX+(i<segs.length-1?BR:0);});const H=Math.round(off);
+  const Y=m=>{for(const s of segs)if(m>=s[0]&&m<=s[1])return Math.round(s.off+(m-s[0])*PX);return 0;};
+  h+='<div class="gTL"><div class="gTLh" style="--n:'+dias.length+'"><span></span>'+dias.map(d=>{const dt=gAddDias(mon,d-1);return '<span class="'+(dt===hoje?'hj':'')+'">'+G_DIAS[d].slice(0,3)+'<small>'+gDm(dt)+'</small></span>';}).join('')+'</div>';
+  h+='<div class="gTLb" style="height:'+H+'px;grid-template-columns:2.3rem repeat('+dias.length+',minmax(0,1fr))"><div class="gAx">';
+  segs.forEach((s,i)=>{for(let m=Math.ceil(s[0]/60)*60;m<=s[1];m+=60)h+='<em style="top:'+Y(m)+'px">'+gHM(m)+'</em>';if(i<segs.length-1)h+='<u style="top:'+Math.round(s.off+(s[1]-s[0])*PX+BR/2-6)+'px">⋮</u>';});
+  h+='</div>';
+  dias.forEach(d=>{const dt=gAddDias(mon,d-1),L=aulas.filter(o=>o.d===d).sort((p,q)=>p.a-q.a||p.b-q.b),lanes=[];
+    L.forEach(o=>{let k=0;while(lanes[k]&&lanes[k]>o.a)k++;lanes[k]=o.b;o.k=k;});
+    L.forEach(o=>{o.n=Math.max.apply(null,L.filter(p=>p.a<o.b&&p.b>o.a).map(p=>p.k))+1;});
+    h+='<div class="gCol'+(dt===hoje?' hj':'')+'">';
+    segs.forEach(s=>{let c=s[0];const bus=L.filter(o=>o.b>s[0]&&o.a<s[1]).map(o=>[o.a,o.b]).sort((p,q)=>p[0]-q[0]);
+      const livres=[];bus.forEach(p=>{if(p[0]>c)livres.push([c,p[0]]);c=Math.max(c,p[1]);});if(c<s[1])livres.push([c,s[1]]);
+      livres.forEach(f=>{for(let m=f[0];f[1]-m>=45;m+=DUR){const e=Math.min(m+DUR,f[1]);h+='<button class="gAdd" style="top:'+Y(m)+'px;height:'+Math.round((e-m)*PX-3)+'px" data-act="gAddAula" data-dow="'+d+'" data-ini="'+gHM(m)+'" data-fim="'+gHM(e)+'" aria-label="Adicionar aula">+</button>';}});});
+    L.forEach(o=>{const t=o.t,lt=gLetivo(t,dt),r=t.cham[dt],st=!lt?'':(r&&r.sis)?'✅':(gDue(t,dt)?'⚠':'');
+      h+='<button class="gCell gBl'+(lt?'':' off')+(dt===hoje?' hj':'')+'" style="--gh:'+gHue(t.escola)+';top:'+Y(o.a)+'px;height:'+Math.round((o.b-o.a)*PX-3)+'px;left:'+(o.k*100/o.n)+'%;width:calc('+(100/o.n)+'% - 1px)" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b>'+esc(gNomeG(t))+'</b><small>'+gHM(o.a)+'–'+gHM(o.b)+'</small>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+(lt?'':'<small>não letivo</small>')+(st?'<i>'+st+'</i>':'')+'</button>';});
+    h+='</div>';});
+  h+='</div></div>';
+  const es=Array.from(new Set(g.turmas.filter(t=>t.horario.length&&t.escola).map(t=>t.escola)));
+  if(es.length)h+='<div class="gLeg">'+es.map(e=>'<span><i style="--gh:'+gHue(e)+'"></i>'+esc(e)+'</span>').join('')+'</div>';
+  h+='<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. ✅ lançada no sistema · ⚠ pendente · “+” adiciona aula no horário livre. Aula sem horário de fim conta 50 min.</p>';
+  return h+addBtn;}
 function vGS(){return gTop('Horário da semana','g')+gGridHtml();}
 function vGAu(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,lt=gLetivo(t,d),r=t.cham[d],pr=t.plan[d],hs=t.horario.filter(x=>x.dia===gDow(d)).sort((a,b)=>a.ini.localeCompare(b.ini));
   const it=(act,ic,tt,sub)=>'<div class="item" data-act="'+act+'" data-id="'+t.id+'" data-d="'+d+'"><span class="leadIco">'+ico(ic)+'</span><div style="flex:1;min-width:0"><b>'+tt+'</b><div class="muted">'+sub+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';
