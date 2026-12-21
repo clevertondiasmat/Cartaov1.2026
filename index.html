@@ -357,6 +357,11 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 
+button.gCell{min-height:3.8rem;padding:.3rem .15rem;background:hsl(var(--gh,212) 75% 93%);border-color:hsl(var(--gh,212) 45% 72%)}.gCell b{font-size:.84rem;white-space:nowrap}.gCell .dc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.56rem;line-height:1.15;color:var(--mut);margin-top:.1rem;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+button.gCell.vazio{background:transparent;min-height:2.4rem}
+.gLeg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0;font-size:.72rem;color:var(--mut)}.gLeg span{display:inline-flex;align-items:center;gap:.35rem}.gLeg i{width:.8rem;height:.8rem;border-radius:.25rem;background:hsl(var(--gh) 75% 93%);border:1.5px solid hsl(var(--gh) 45% 62%)}
+@media (prefers-color-scheme:dark){button.gCell{background:hsl(var(--gh,212) 35% 22%);border-color:hsl(var(--gh,212) 35% 40%)}.gLeg i{background:hsl(var(--gh) 35% 22%);border-color:hsl(var(--gh) 35% 45%)}}
+
 .gCell.vazio{min-height:2.4rem;background:transparent;border:1px dashed var(--ln);color:var(--mut);font-size:1.1rem;font-weight:700}
 
 .gDia{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border:1.5px solid var(--ln);border-radius:1rem;padding:.7rem .85rem;margin:0 0 .9rem}.gDia.off{background:rgba(124,58,237,.09);border-color:rgba(124,58,237,.45)}
@@ -784,7 +789,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade semanal na tela inicial, começando na segunda · 21/12 (v14)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade com sigla da turma, disciplina e cor por escola · 21/12 (v15)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2022,7 +2027,7 @@ function vGT(){const t=gTurma(view.id);if(!t)return gMissing();const n=t.alunos.
    +it('gGoC','settings','Configurações','nome, valor e média do bimestre, complementar')+'</section>';}
 function vGC(){const t=view.id?gTurma(view.id):null;if(view.id&&!t)return gMissing();const novo=!t;
   let h=gTop(novo?'Nova turma':'Configurações',novo?'g':'gT',novo?'':t.id)
-   +'<label>Nome da turma<input id="gcNome" value="'+esc(t?t.nome:'')+'" placeholder="ex.: 7º A"></label><label>Escola<input id="gcEsc" value="'+esc(t?t.escola:'')+'" placeholder="ex.: E. M. Raimundo Barreto"></label><label>Disciplina<input id="gcDisc" value="'+esc(t?t.disc:'')+'" placeholder="ex.: Matemática"></label>'
+   +'<label>Nome da turma<input id="gcNome" value="'+esc(t?t.nome:'')+'" placeholder="ex.: 7º A"></label><label>Escola<input id="gcEsc" value="'+esc(t?t.escola:'')+'" placeholder="ex.: E. M. Raimundo Barreto"></label><label>Nome curto na grade (opcional)<input id="gcCurto" value="'+esc(t?(t.curto||''):'')+'" placeholder="ex.: 8º A (se vazio, o app abrevia)"></label><label>Disciplina<input id="gcDisc" value="'+esc(t?t.disc:'')+'" placeholder="ex.: Matemática"></label>'
    +'<div class="two"><label>Valor de cada bimestre<input id="gcV" inputmode="decimal" value="'+gF(t?t.V:10)+'"></label><label>Média do bimestre<input id="gcM" inputmode="decimal" value="'+gF(t?t.M:6)+'"></label></div>'
    +'<p class="muted tight">A nota final é a soma dos 4 bimestres (máximo '+'4× o valor). Nota abaixo da média fica vermelha; igual ou acima, verde.</p>'
    +'<label>Atividade complementar: quando altera a nota<select id="gcCm"><option value="media"'+((!t||t.cm==='media')?' selected':'')+'>Média entre a nota do bimestre e a complementar (nunca abaixa a nota)</option><option value="sub"'+(t&&t.cm==='sub'?' selected':'')+'>Substitui a nota se a complementar for maior</option><option value="soma"'+(t&&t.cm==='soma'?' selected':'')+'>Soma à nota (até o valor do bimestre)</option></select></label>'
@@ -2049,21 +2054,26 @@ function vGH(){const t=gTurma(view.id);if(!t)return gMissing();
   h+='</section><p class="secH">Adicionar aula</p><label>Dia<select id="ghDia">'+[1,2,3,4,5,6].map(d=>'<option value="'+d+'">'+G_DIAS[d]+'</option>').join('')+'</select></label><div class="two"><label>Início<input type="time" id="ghIni" value="07:30"></label><label>Fim<input type="time" id="ghFim" value="08:20"></label></div><label>Observação (sala, etc.)<input id="ghObs"></label><button class="btn" data-act="gAddH">'+ico('plus')+'Adicionar ao horário</button>';
   return h;}
 function gMonday(d){const w=gDow(d);return gAddDias(d,w===0?-6:1-w);}
+function gCurto(t){if(t.curto)return t.curto;const n=(t.nome||'').trim(),m=n.match(/^(\d{1,2})\s*[ºo°]?\s*(?:ano|série|serie)?\s*([A-Za-zÀ-ú]{1,2})?$/i);if(m)return m[1]+'º'+(m[2]?' '+m[2].toUpperCase():'');return n;}
+function gHue(esc0){const e=(esc0||'').trim();if(!e)return 212;let h=7;for(let i=0;i<e.length;i++)h=(h*31+e.charCodeAt(i))%360;return h;}
 function gGridHtml(){const g=GD(),hoje=todayStr(),mon=view.sem||gMonday(hoje),use6=g.turmas.some(t=>t.horario.some(x=>x.dia===6)),dias=use6?[1,2,3,4,5,6]:[1,2,3,4,5];
-  const slots=new Map();g.turmas.forEach(t=>t.horario.forEach(x=>{const k=x.ini+'|'+(x.fim||'');if(!slots.has(k))slots.set(k,{ini:x.ini,fim:x.fim||''});}));
-  const ord=Array.from(slots.entries()).sort((a,b)=>a[1].ini.localeCompare(b[1].ini)||a[1].fim.localeCompare(b[1].fim));
+  const slots=new Map();g.turmas.forEach(t=>t.horario.forEach(x=>{if(!slots.has(x.ini))slots.set(x.ini,new Set());slots.get(x.ini).add(x.fim||'');}));
+  const ord=Array.from(slots.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
   let h='<div class="gCalH"><button class="sm" data-act="gSemNav" data-n="-7" aria-label="Semana anterior">'+ico('chevL',18)+'</button><b>Semana de '+gDm(mon)+' a '+gDm(gAddDias(mon,dias.length-1))+'</b><button class="sm" data-act="gSemNav" data-n="7" aria-label="Próxima semana">'+ico('chevR',18)+'</button></div>';
   if(mon!==gMonday(hoje))h+='<button class="btn2" data-act="gSemNav" data-n="0">Voltar para esta semana</button>';
   if(!g.turmas.length)return h+'<p class="muted">Crie uma turma para montar a grade.</p>';
   if(ord.length){h+='<table class="gGrid"><thead><tr><th></th>'+dias.map(d=>{const dt=gAddDias(mon,d-1);return '<th class="'+(dt===hoje?'hj':'')+'">'+G_DIAS[d].slice(0,3)+'<small>'+gDm(dt)+'</small></th>';}).join('')+'</tr></thead><tbody>';
-    ord.forEach(([k,sl])=>{h+='<tr><th class="hr">'+esc(sl.ini)+(sl.fim?'<small>'+esc(sl.fim)+'</small>':'')+'</th>';
+    ord.forEach(([ini,fims])=>{const multi=fims.size>1,um=Array.from(fims)[0]||'';h+='<tr><th class="hr">'+esc(ini)+(!multi&&um?'<small>'+esc(um)+'</small>':'')+'</th>';
       dias.forEach(d=>{const dt=gAddDias(mon,d-1);let c='';
-        g.turmas.forEach(t=>{if(!t.horario.some(x=>x.dia===d&&x.ini===sl.ini&&(x.fim||'')===sl.fim))return;const lt=gLetivo(t,dt),r=t.cham[dt];
+        g.turmas.forEach(t=>{t.horario.filter(x=>x.dia===d&&x.ini===ini).forEach(x=>{const lt=gLetivo(t,dt),r=t.cham[dt];
           const st=!lt?'':(r&&r.sis)?'✅':(gDue(t,dt)?'⚠':'');
-          c+='<button class="gCell'+(lt?'':' off')+(dt===hoje?' hj':'')+'" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b>'+esc(t.nome)+'</b>'+(t.escola?'<small>'+esc(t.escola)+'</small>':'')+(lt?'':'<small>não letivo</small>')+(st?'<i>'+st+'</i>':'')+'</button>';});
-        if(!c)c='<button class="gCell vazio" data-act="gAddAula" data-dow="'+d+'" data-ini="'+esc(sl.ini)+'" data-fim="'+esc(sl.fim)+'" aria-label="Adicionar aula">+</button>';
+          c+='<button class="gCell'+(lt?'':' off')+(dt===hoje?' hj':'')+'" style="--gh:'+gHue(t.escola)+'" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b>'+esc(gCurto(t))+'</b>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+(multi&&x.fim?'<small>até '+esc(x.fim)+'</small>':'')+(lt?'':'<small>não letivo</small>')+(st?'<i>'+st+'</i>':'')+'</button>';});});
+        if(!c)c='<button class="gCell vazio" data-act="gAddAula" data-dow="'+d+'" data-ini="'+esc(ini)+'" data-fim="'+esc(multi?'':um)+'" aria-label="Adicionar aula">+</button>';
         h+='<td>'+c+'</td>';});h+='</tr>';});
-    h+='</tbody></table><p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. ✅ chamada lançada no sistema · ⚠ pendente · “+” adiciona uma aula naquele horário.</p>';}
+    h+='</tbody></table>';
+    const es=Array.from(new Set(g.turmas.filter(t=>t.horario.length&&t.escola).map(t=>t.escola)));
+    if(es.length)h+='<div class="gLeg">'+es.map(e=>'<span><i style="--gh:'+gHue(e)+'"></i>'+esc(e)+'</span>').join('')+'</div>';
+    h+='<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. ✅ lançada no sistema · ⚠ pendente · “+” adiciona aula naquele horário.</p>';}
   else h+='<p class="muted">Ainda não há aulas na grade.</p>';
   return h+'<button class="btn2" data-act="gAddAula" data-dow="1" data-ini="07:30" data-fim="08:20">'+ico('plus')+'Adicionar aula à grade</button>';}
 function vGS(){return gTop('Horário da semana','g')+gGridHtml();}
@@ -2287,7 +2297,7 @@ Object.assign(acts,{
   gSaveC(){const nome=$('#gcNome').value.trim();if(!nome){toast('Digite o nome da turma');return;}
     const V=gNum($('#gcV').value),M=gNum($('#gcM').value);if(V==null||V<=0||M==null||M<0||M>V){toast('Confira o valor e a média do bimestre');return;}
     let t=view.id?gTurma(view.id):null;const novo=!t;if(novo){t=gNewTurma(nome,'');GD().turmas.push(t);}
-    t.nome=nome;t.disc=$('#gcDisc').value.trim();t.escola=$('#gcEsc').value.trim();t.V=V;t.M=M;t.cm=$('#gcCm').value;const ini=$('#gcIni')&&$('#gcIni').value;if(ini)t.criada=ini;
+    t.nome=nome;t.disc=$('#gcDisc').value.trim();t.escola=$('#gcEsc').value.trim();t.curto=$('#gcCurto').value.trim();t.V=V;t.M=M;t.cm=$('#gcCm').value;const ini=$('#gcIni')&&$('#gcIni').value;if(ini)t.criada=ini;
     if(novo){gAddNomes(t,($('#gcNomes').value||'').split('\n'));const imp=$('#gcImp')&&$('#gcImp').value;if(imp){const o=DB.turmas.find(x=>x.id===imp);if(o)gAddNomes(t,o.alunos.map(a=>a.nome));}}
     save();toast('Turma salva ✓');if(novo)nav('gT',{id:t.id});else{if(!voltarRestaurando('gT',t.id))nav('gT',{id:t.id});}},
   gDelT(){const t=gTurma(view.id);if(!t)return;confirmBox('Excluir a turma "'+t.nome+'" da Gestão, com chamadas, notas, horário e planejamento? Isso não pode ser desfeito (a não ser por um backup).','Excluir',()=>{snapExcl();
