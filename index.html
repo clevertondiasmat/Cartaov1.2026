@@ -356,6 +356,14 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 .gDay{position:relative;height:2.7rem;border:1px solid var(--ln);border-radius:.6rem;background:var(--card);color:var(--fg);font-weight:700;font-size:.95rem}.gDay.on{background:var(--grad);color:#fff;border-color:transparent}.gDay.hoje{outline:2px solid var(--mark,#2f6fb8)}.gDay i{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--wn)}.gDay.on i{background:#fff}
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
+
+.gCk{display:flex;align-items:center;gap:.7rem;margin:.2rem 0 1rem;font-size:1rem;font-weight:700}.gCk input{width:1.6rem;height:1.6rem;min-height:0;margin:0;flex:none}
+.btn:disabled,.btn.dim{opacity:.45}.btn.gSis.dim{background:#6b7a8c}
+.gSave{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5.5rem + env(safe-area-inset-bottom));width:min(620px,calc(100% - 1.7rem));z-index:31}.gSave .btn{margin:0;box-shadow:0 8px 22px rgba(0,0,0,.3)}.gSpacer{height:4.6rem}
+.gAlt{background:rgba(124,58,237,.16);outline:1.5px solid rgba(124,58,237,.65);border-radius:.45rem;padding:.05rem .4rem}.gAltN{color:#7c3aed;font-weight:700}
+.gTab{font-size:.82rem;width:100%;border-collapse:collapse}.gTab td[data-act]{cursor:pointer}.gBol th,.gBol td{white-space:nowrap}.gBol th{max-width:5.5rem;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.gBol th small{display:block;font-weight:400;color:var(--mut)}.gBH{border-left:2px solid var(--ln);background:var(--acTint,rgba(0,0,0,.04))}
+.gTab td.nm,.gTab th.nm{position:sticky;left:0;background:var(--bg);z-index:1}
+@media (prefers-color-scheme:dark){.gAltN{color:#c4a8ff}}
 </style></head><body><div id="app"></div><div id="printArea"></div>
 <script>
 function makeLayout(model,nopt){
@@ -674,7 +682,10 @@ const fmtNota=x=>x==null?'–':x.toFixed(1).replace('.',',');
 function counts(av,t){let c=0,f=0,p=0;for(const a of listAv(av,t)){const r=av.res[a.id];if(!r)p++;else if(r.st==='faltou')f++;else c++;}return{c,f,p};}
 // ---------- dialogs ----------
 function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box">'+html+'</div>';document.body.appendChild(m);return m;}
-function confirmBox(msg,label,cb){const m=modal('<p>'+esc(msg)+'</p><div class="btns"><button class="btn" data-x="no">Cancelar</button><button class="btn danger" data-x="ok">'+esc(label)+'</button></div>');m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;m.remove();if(x==='ok')cb();});}
+function confirmBox(msg,label,cb){const dz=/^(excluir|apagar|remover|retirar|eliminar|limpar)/i.test(label);
+  const m=modal('<p>'+esc(msg)+'</p>'+(dz?'<label class="gCk"><input type="checkbox" id="cfck"><span>Sim, tenho certeza que quero '+esc(label.toLowerCase())+'.</span></label>':'')+'<div class="btns"><button class="btn" data-x="no">Cancelar</button><button class="btn danger" data-x="ok"'+(dz?' disabled':'')+'>'+esc(label)+'</button></div>');
+  if(dz){const ck=m.querySelector('#cfck'),okb=m.querySelector('[data-x="ok"]');ck.addEventListener('change',()=>{okb.disabled=!ck.checked;});}
+  m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;if(x==='ok'&&dz&&!m.querySelector('#cfck').checked)return;m.remove();if(x==='ok')cb();});}
 function infoBox(html){const m=modal(html+'<div class="btns"><button class="btn" data-x="ok">OK</button></div>');m.addEventListener('click',e=>{if(e.target.dataset.x)m.remove();});}
 function textBox(title,text){const m=modal('<h2>'+esc(title)+'</h2><p class="muted">Selecione tudo e copie, se o botão não funcionar.</p><textarea readonly rows="8" id="tb">'+esc(text)+'</textarea><div class="btns"><button class="btn" data-x="copy">Copiar</button><button class="btn2" data-x="ok">Fechar</button></div>');
   m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(x==='ok')m.remove();if(x==='copy'){const ta=m.querySelector('#tb');ta.select();try{await navigator.clipboard.writeText(text);e.target.textContent='Copiado';}catch(er){document.execCommand&&document.execCommand('copy');}}});}
@@ -694,7 +705,7 @@ function bannerBackup(){
     if(days===null)h+='<div class="alert">'+ico('alert')+'<span>Você ainda não fez backup.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';
     else if(days>=(DB.bkDias||7))h+='<div class="alert">'+ico('alert')+'<span>Último backup há '+days+' dias. Faça outro.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';}
   return h;}
-function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'turmas',turma:'turmas',gen:'mais',mais:'mais',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gA:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao'}[name]||'inicio';}
+function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'turmas',turma:'turmas',gen:'mais',mais:'mais',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gA:'gestao',gB:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao'}[name]||'inicio';}
 function tabbarHtml(){
   const cur=tabOf(view.name);
   return '<nav class="tabbar" aria-label="Abas principais">'
@@ -765,7 +776,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: aba Gestão: horário, chamada, notas e planejamento · 20/12 (v11)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: boletim, recuperação, dia letivo, botão salvar e exclusão confirmada · 20/12 (v12)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1846,7 +1857,7 @@ const acts={
   naoFez(el){const av=avalById(view.id);av.nao=av.nao||{};av.nao[el.dataset.id]=1;save();render();},
   incluirNao(el){const av=avalById(view.id);if(av.nao)delete av.nao[el.dataset.id];save();render();},
   faltou(el){const av=avalById(view.id);av.res[el.dataset.id]={st:'faltou'};save();render();},
-  limpar(el){const av=avalById(view.id);delete av.res[el.dataset.id];save();render();},
+  limpar(el){const av=avalById(view.id),id=el.dataset.id;confirmBox('Apagar a marcação de falta deste aluno? Ele volta a ficar pendente.','Apagar',()=>{delete av.res[id];save();render();});},
   sum(){nav('sum',{id:view.id});},
   async csv(){const av=avalById(view.id),t=turmaById(av.turmaId),text=csvAval(av,t),name=(av.nome+' '+t.nome).replace(/[^\w\-]+/g,'_')+'.csv';
     const m=modal('<h2>Planilha</h2><p class="muted">Abra no Google Planilhas ou no Excel.</p><div class="btns col"><button class="btn" data-x="share">'+ico('share')+'Compartilhar / salvar arquivo</button><button class="btn2" data-x="copy">'+ico('copy')+'Copiar como texto</button><button class="btn2" data-x="ok">Fechar</button></div>');
@@ -1915,7 +1926,9 @@ window.__readImage=function(img){applyRead(img);};
 // ================= GESTÃO (v11) =================
 const G_DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const G_MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-function GD(){if(!DB.gestao||typeof DB.gestao!=='object')DB.gestao={};const g=DB.gestao;if(!Array.isArray(g.turmas))g.turmas=[];if(!Array.isArray(g.eventos))g.eventos=[];return g;}
+const gPad=n=>String(n).padStart(2,'0');
+function gFix(t){if(!t.dias)t.dias={};if(!t.ovr)t.ovr={};if(!t.criada)t.criada=todayStr();if(!t.comp)t.comp={};if(!t.cham)t.cham={};if(!t.plan)t.plan={};if(!t.horario)t.horario=[];if(!t.ativ)t.ativ=[];if(!t.notas)t.notas={};}
+function GD(){if(!DB.gestao||typeof DB.gestao!=='object')DB.gestao={};const g=DB.gestao;if(!Array.isArray(g.turmas))g.turmas=[];if(!Array.isArray(g.eventos))g.eventos=[];g.turmas.forEach(gFix);return g;}
 const gTurma=id=>GD().turmas.find(t=>t.id===id);
 const gAlunos=t=>t.alunos.filter(a=>!a.saiu).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
 const gNum=s=>{const n=parseFloat(String(s).trim().replace(',','.'));return isFinite(n)?n:null;};
@@ -1929,20 +1942,30 @@ function gFlush(){if(gTimer){clearTimeout(gTimer);gTimer=null;save();}}
 window.addEventListener('pagehide',gFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)gFlush();});
 const gMissing=()=>'<h1>Gestão</h1><p class="muted">Turma não encontrada.</p><button class="btn" data-act="gHome">Voltar à Gestão</button>';
 const gTop=(title,to,id)=>'<div class="pageHead"><button class="back" data-act="gBack" data-to="'+to+'"'+(id?' data-id="'+id+'"':'')+'>'+ico('chevL',20)+'Voltar</button><h1>'+esc(title)+'</h1></div>';
-function gNewTurma(nome,disc){return{id:uid(),nome,disc:disc||'',V:10,M:6,cm:'sub',alunos:[],horario:[],ativ:[],notas:{},comp:{},cham:{},plan:{}};}
+function gNewTurma(nome,disc){return{id:uid(),nome,disc:disc||'',V:10,M:6,cm:'media',criada:todayStr(),alunos:[],horario:[],ativ:[],notas:{},comp:{},ovr:{},dias:{},cham:{},plan:{}};}
 // ---- notas ----
 function gAtivMax(a){return a.partes&&a.partes.length?a.partes.reduce((s,p)=>s+(+p.max||0),0):(+a.max||0);}
 function gAtivNota(t,aid,a){const v=t.notas[aid]&&t.notas[aid][a.id];
   if(a.partes&&a.partes.length){if(!Array.isArray(v))return null;let s=0,n=0;v.forEach(x=>{if(x!=null){s+=x;n++;}});return n?s:null;}
   return v==null?null:+v;}
-function gBim(t,aid,b){let s=0,n=0;t.ativ.forEach(a=>{if(a.bim!==b)return;const x=gAtivNota(t,aid,a);if(x!=null){s+=x;n++;}});
-  const base=n?s:null,c0=t.comp[aid]&&t.comp[aid][b],c=c0==null?null:+c0;let fin=base;
-  if(c!=null)fin=base==null?Math.min(t.V,c):(t.cm==='soma'?Math.min(t.V,base+c):Math.max(base,c));
-  return{base,c,fin};}
-function gTot(t,aid){let s=0,n=0;for(let b=1;b<=4;b++){const r=gBim(t,aid,b);if(r.fin!=null){s+=r.fin;n++;}}return{tot:n?s:null,n};}
+function gBim(t,aid,b,cx){let s=0,n=0;t.ativ.forEach(a=>{if(a.bim!==b)return;const x=gAtivNota(t,aid,a);if(x!=null){s+=x;n++;}});
+  const base=n?s:null,c0=cx!==undefined?cx:(t.comp[aid]&&t.comp[aid][b]),c=c0==null?null:+c0;let fin=base;
+  if(c!=null){if(base==null)fin=Math.min(t.V,c);else if(t.cm==='soma')fin=Math.min(t.V,base+c);else if(t.cm==='sub')fin=Math.max(base,c);else fin=Math.max(base,(base+c)/2);}
+  const o=t.ovr[aid]&&t.ovr[aid][b],alt=!!(o&&o.v!=null);const calc=fin;if(alt)fin=+o.v;
+  return{base,c,fin,calc,alt,o:alt?o:null};}
+function gTot(t,aid){let s=0,n=0;for(let b=1;b<=4;b++){const r=gBim(t,aid,b);if(r.fin!=null){s+=r.fin;n++;}}
+  const o=t.ovr[aid]&&t.ovr[aid].f;if(o&&o.v!=null)return{tot:+o.v,n:Math.max(n,4),alt:true,calc:n?s:null,o};return{tot:n?s:null,n,alt:false,calc:n?s:null,o:null};}
 const gCls=(x,m)=>x==null?'':(x+1e-9>=m?'gOk':'gBad');
+const gAltTag=r=>r.alt?' gAlt':'';
+function gLetivo(t,d){const o=t.dias[d];if(o==='L')return true;if(o==='N')return false;return t.horario.some(h=>h.dia===gDow(d));}
+const gSched=(t,d)=>t.horario.some(h=>h.dia===gDow(d));
+function gPrimeira(t,d){const l=t.horario.filter(h=>h.dia===gDow(d)).map(h=>h.ini).sort();return l[0]||'00:00';}
+function gAddDias(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+gPad(x.getMonth()+1)+'-'+gPad(x.getDate());}
 // ---- pendências ----
-function gPend(){const out=[];GD().turmas.forEach(t=>{for(const d in t.cham){const r=t.cham[d];if(!r.sis)out.push({t,d,r});}});out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.nome.localeCompare(b.t.nome,'pt-BR'));return out;}
+function gPend(){const out=[],now=new Date(),hoje=todayStr(),hm=gPad(now.getHours())+':'+gPad(now.getMinutes()),lim=gAddDias(hoje,-120);
+  GD().turmas.forEach(t=>{let ini=t.criada||hoje;Object.keys(t.cham).forEach(k=>{if(k<ini)ini=k;});if(ini<lim)ini=lim;
+    for(let d=ini;d<=hoje;d=gAddDias(d,1)){if(!gLetivo(t,d))continue;if(d===hoje&&gPrimeira(t,d)>hm)continue;const r=t.cham[d]||null;if(r&&r.sis)continue;out.push({t,d,r});}});
+  out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.nome.localeCompare(b.t.nome,'pt-BR'));return out;}
 function gAlertRender(){let el=document.getElementById('gAlert');const p=gPend();
   if(!el){el=document.createElement('div');el.id='gAlert';el.setAttribute('role','alert');document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-x="open"]'))gOpenPend();});}
   if(!p.length){el.style.display='none';document.body.style.paddingTop='';return;}
@@ -1961,12 +1984,12 @@ function vG(){const g=GD(),hoje=todayStr(),dow=gDow(hoje);
   let h='<h1>Gestão</h1><p class="sub">Horário, chamada, notas e planejamento · dados separados das outras abas</p>';
   const p=gPend();
   if(p.length){h+='<p class="secH">Pendentes no sistema ('+p.length+')</p><section>';
-    p.forEach(x=>{h+='<div class="item" data-act="gGoCh" data-id="'+x.t.id+'" data-d="'+x.d+'"><span class="leadIco">'+ico('alert')+'</span><div style="flex:1;min-width:0"><b>'+esc(x.t.nome)+'</b><div class="muted">chamada de '+gDt(x.d)+' · '+x.r.n+' aula(s)</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
+    p.forEach(x=>{h+='<div class="item" data-act="gGoCh" data-id="'+x.t.id+'" data-d="'+x.d+'"><span class="leadIco">'+ico('alert')+'</span><div style="flex:1;min-width:0"><b>'+esc(x.t.nome)+'</b><div class="muted">'+gDt(x.d)+' · '+(x.r?'chamada feita aqui, falta lançar no sistema':'chamada ainda não lançada no sistema')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
     h+='</section>';}
-  const aulas=[];g.turmas.forEach(t=>t.horario.filter(x=>x.dia===dow).forEach(x=>aulas.push({t,x})));aulas.sort((a,b)=>a.x.ini.localeCompare(b.x.ini));
+  const aulas=[];g.turmas.forEach(t=>{if(t.dias[hoje]==='N')return;t.horario.filter(x=>x.dia===dow).forEach(x=>aulas.push({t,x}));if(t.dias[hoje]==='L'&&!gSched(t,hoje))aulas.push({t,x:{ini:'--:--',fim:'',obs:'aula extra'}});});aulas.sort((a,b)=>a.x.ini.localeCompare(b.x.ini));
   h+='<p class="secH">Hoje · '+G_DIAS[dow]+' '+gDm(hoje)+'</p><section>';
   if(!aulas.length)h+='<p class="muted">Nenhuma aula no horário de hoje.</p>';
-  aulas.forEach(a=>{const fez=!!a.t.cham[hoje];h+='<div class="item" data-act="gGoCh" data-id="'+a.t.id+'" data-d="'+hoje+'"><div style="flex:1;min-width:0"><b>'+esc(a.x.ini)+(a.x.fim?'–'+esc(a.x.fim):'')+' · '+esc(a.t.nome)+'</b><div class="muted">'+esc(a.t.disc||'')+(a.x.obs?' · '+esc(a.x.obs):'')+'</div></div><span class="muted">'+(fez?'chamada feita':'fazer chamada')+'</span><span class="chev">'+ico('chevR',20)+'</span></div>';});
+  aulas.forEach(a=>{const rr=a.t.cham[hoje],fez=!!rr;h+='<div class="item" data-act="gGoCh" data-id="'+a.t.id+'" data-d="'+hoje+'"><div style="flex:1;min-width:0"><b>'+esc(a.x.ini)+(a.x.fim?'–'+esc(a.x.fim):'')+' · '+esc(a.t.nome)+'</b><div class="muted">'+esc(a.t.disc||'')+(a.x.obs?' · '+esc(a.x.obs):'')+'</div></div><span class="muted">'+(rr&&rr.sis?'✅ lançada':fez?'falta lançar':'fazer chamada')+'</span><span class="chev">'+ico('chevR',20)+'</span></div>';});
   h+='</section><button class="btn" data-act="gNewTurma">'+ico('plus')+'Nova turma</button><div class="two"><button class="btn2" data-act="gCal">'+ico('calendar')+'Calendário</button><button class="btn2" data-act="gSem">'+ico('clock')+'Horário da semana</button></div>';
   h+='<p class="secH">Turmas da gestão</p><section>';
   if(!g.turmas.length)h+='<div class="empty">'+ico('book',40)+'<p>Nenhuma turma na Gestão ainda.</p></div>';
@@ -1979,7 +2002,8 @@ function vGT(){const t=gTurma(view.id);if(!t)return gMissing();const n=t.alunos.
   const it=(act,ic,tt,sub)=>'<div class="item" data-act="'+act+'" data-id="'+t.id+'"><span class="leadIco">'+ico(ic)+'</span><div style="flex:1;min-width:0"><b>'+tt+'</b><div class="muted">'+sub+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';
   return gTop(t.nome,'g')+'<p class="sub">'+esc(t.disc||'')+(t.disc?' · ':'')+n+' alunos · média '+gF(t.M)+' de '+gF(t.V)+' por bimestre</p><section>'
    +it('gGoCh2','check','Chamada',pp?'<span class="gWarn">'+pp+' não lançada(s) no sistema</span>':'fazer e conferir lançamento no sistema')
-   +it('gGoN','chart','Notas','4 bimestres · atividades · complementar · nota final')
+   +it('gGoN','chart','Notas','4 bimestres · avaliações · recuperação · nota final')
+   +it('gGoB','file','Boletim','todas as notas juntas ou de um aluno')
    +it('gGoP','file','Planejamento e diário','o que planejou e o que aconteceu, com anexos')
    +it('gGoF','alert','Faltas','resumo por aluno e alerta de 25%')
    +it('gGoH','clock','Horário desta turma',t.horario.length+' aula(s) por semana')
@@ -1990,7 +2014,8 @@ function vGC(){const t=view.id?gTurma(view.id):null;if(view.id&&!t)return gMissi
    +'<label>Nome da turma<input id="gcNome" value="'+esc(t?t.nome:'')+'" placeholder="ex.: 7º A"></label><label>Disciplina<input id="gcDisc" value="'+esc(t?t.disc:'')+'" placeholder="ex.: Matemática"></label>'
    +'<div class="two"><label>Valor de cada bimestre<input id="gcV" inputmode="decimal" value="'+gF(t?t.V:10)+'"></label><label>Média do bimestre<input id="gcM" inputmode="decimal" value="'+gF(t?t.M:6)+'"></label></div>'
    +'<p class="muted tight">A nota final é a soma dos 4 bimestres (máximo '+'4× o valor). Nota abaixo da média fica vermelha; igual ou acima, verde.</p>'
-   +'<label>Atividade complementar (recuperação do bimestre)<select id="gcCm"><option value="sub"'+((!t||t.cm==='sub')?' selected':'')+'>Substitui a nota do bimestre se for maior</option><option value="soma"'+(t&&t.cm==='soma'?' selected':'')+'>Soma à nota do bimestre (até o valor do bimestre)</option></select></label>';
+   +'<label>Recuperação do bimestre<select id="gcCm"><option value="media"'+((!t||t.cm==='media')?' selected':'')+'>Média entre a nota do bimestre e a recuperação (nunca abaixa a nota)</option><option value="sub"'+(t&&t.cm==='sub'?' selected':'')+'>Substitui a nota se a recuperação for maior</option><option value="soma"'+(t&&t.cm==='soma'?' selected':'')+'>Soma à nota (até o valor do bimestre)</option></select></label>'
+   +'<label>Cobrar lançamento da chamada a partir de<input type="date" id="gcIni" value="'+(t?t.criada:todayStr())+'"></label><p class="muted tight">Dias letivos anteriores a esta data não geram aviso no app.</p>';
   if(novo){h+='<label>Nomes dos alunos (um por linha, opcional)<textarea id="gcNomes" rows="4"></textarea></label>';
     if(DB.turmas.length)h+='<label>Copiar alunos de uma turma do app (opcional)<select id="gcImp"><option value="">Não copiar</option>'+DB.turmas.map(x=>'<option value="'+x.id+'">'+esc(x.nome)+' ('+x.alunos.length+' alunos)</option>').join('')+'</select></label>';}
   h+='<button class="btn" data-act="gSaveC">'+ico('check')+'Salvar</button>';
@@ -2017,73 +2042,120 @@ function vGS(){const g=GD();let h=gTop('Horário da semana','g')+'<p class="sub"
     h+='<p class="secH">'+G_DIAS[d]+'</p><section>';if(!l.length)h+='<p class="muted">Sem aulas.</p>';
     l.forEach(a=>{h+='<div class="item" data-act="gOpenT" data-id="'+a.t.id+'"><div style="flex:1;min-width:0"><b>'+esc(a.x.ini)+(a.x.fim?'–'+esc(a.x.fim):'')+' · '+esc(a.t.nome)+'</b><div class="muted">'+esc(a.t.disc||'')+(a.x.obs?' · '+esc(a.x.obs):'')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});h+='</section>';}
   return h;}
+// ---- rascunhos (botão Salvar) ----
+let gDr=null;
+const gDirty=()=>!!(gDr&&gDr.dirty);
+function gMark(){if(!gDr)return;gDr.dirty=true;const b=document.getElementById('gSaveBtn');if(b){b.textContent=gDr.label||'Salvar alterações';b.classList.remove('dim');}}
+function gSaveBar(){const d=gDirty();return '<div class="gSpacer"></div><div class="gSave"><button id="gSaveBtn" class="btn gSis'+(d?'':' dim')+'" data-act="gSaveDr">'+(d?esc(gDr.label||'Salvar alterações'):'Tudo salvo ✓')+'</button></div>';}
+function gClean(discard){if(gDr&&discard&&gDr.kind==='plan')(gDr.novos||[]).forEach(id=>idbDel(id));gDr=null;}
+function gGuard(fn,cancel){if(!gDirty()){gClean(false);fn();return;}
+  const m=modal('<p><b>Há alterações não salvas.</b> Sair e descartar?</p><div class="btns"><button class="btn" data-x="no">Continuar editando</button><button class="btn2" data-x="ok">Descartar</button></div>');
+  m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;m.remove();if(x==='ok'){gClean(true);fn();}else if(cancel)cancel();});}
+const _nav=nav,_vr=voltarRestaurando;
+nav=function(name,p){gGuard(()=>_nav(name,p));};
+voltarRestaurando=function(to,id){if(gDirty()){gGuard(()=>{if(!_vr(to,id))_nav(to,id?{id}:undefined);});return true;}gClean(false);return _vr(to,id);};
 // ---- chamada ----
-let gDraft=null;
-function gChState(t,d){const r=t.cham[d];if(r)return{rec:r,n:r.n,f:r.f};
-  if(!gDraft||gDraft.id!==t.id||gDraft.d!==d){const dn=t.horario.filter(h=>h.dia===gDow(d)).length;gDraft={id:t.id,d,n:Math.max(1,Math.min(5,dn||1)),f:{}};}
-  return{rec:null,n:gDraft.n,f:gDraft.f};}
-function gPlanRec(t,d,mk){let r=t.plan[d];if(!r&&mk){r={p:'',pa:[],d:'',da:[]};t.plan[d]=r;}return r||null;}
-function vGCh(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date||todayStr();view.date=d;const s=gChState(t,d),al=gAlunos(t),n=s.n,f=s.f;
-  const nf=al.filter(a=>f[a.id]>0).length;const pr=gPlanRec(t,d);
-  let h=gTop('Chamada','gT',t.id)+'<p class="sub">'+esc(t.nome)+(t.disc?' · '+esc(t.disc):'')+'</p>'
-   +'<div class="two"><label>Data<input type="date" id="gcDate" value="'+d+'" data-g="chDate"></label><label>Aulas no dia<select data-g="chN">'+[1,2,3,4,5].map(k=>'<option value="'+k+'"'+(k===n?' selected':'')+'>'+k+'</option>').join('')+'</select></label></div>';
-  if(s.rec){h+=s.rec.sis?'<div class="gBox ok"><b>✅ Lançada no sistema</b><div class="muted">em '+new Date(s.rec.sis).toLocaleString('pt-BR')+'</div><button class="sm" data-act="gSisUndo" data-d="'+d+'">Desfazer confirmação</button></div>'
-     :'<div class="gBox warn"><b>Falta lançar no sistema'+(s.rec.alt?' (chamada alterada)':'')+'</b><div class="muted">Enquanto não confirmar, o aviso fica no topo de todas as telas.</div><button class="btn gSis" data-act="gSis" data-d="'+d+'">✅ Já lancei no sistema</button></div>';}
-  else h+='<div class="gBox"><b>Chamada ainda não salva</b><div class="muted">Todos começam presentes. Toque no aluno que faltou.</div></div>';
-  h+='<p class="secH">Alunos · '+(al.length-nf)+' presente(s), '+nf+' faltoso(s)</p><section>';
-  if(!al.length)h+='<p class="muted">Cadastre alunos em Alunos.</p>';
-  al.forEach(a=>{const k=f[a.id]||0;h+='<div class="item" data-act="gFalta" data-a="'+a.id+'"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><span class="gChip '+(k?'f':'p')+'">'+(k?(n>1?'Falta ×'+k:'Falta'):'Presente')+'</span></div>';});
-  h+='</section>';if(n>1)h+='<p class="muted tight">Com mais de uma aula, cada toque soma uma falta; depois volta a presente.</p>';
-  if(!s.rec)h+='<button class="btn" data-act="gSalvarCh">'+ico('check')+'Salvar chamada</button>';
-  h+='<label style="margin-top:.8rem">Conteúdo dado na aula (diário)<textarea rows="3" data-g="chDiario" placeholder="O que foi trabalhado">'+esc(pr?pr.d:'')+'</textarea></label>';
+function gChDr(t,d){if(gDr&&gDr.kind==='ch'&&gDr.tid===t.id&&gDr.d===d)return gDr;
+  const r=t.cham[d],real=r&&!r.sem,dn=t.horario.filter(h=>h.dia===gDow(d)).length,pr=t.plan[d];
+  gDr={kind:'ch',tid:t.id,d,label:'Salvar chamada',dirty:false,n:real?r.n:Math.max(1,Math.min(5,dn||1)),f:real?Object.assign({},r.f):{},diario:pr?(pr.d||''):''};return gDr;}
+function gDue(t,d){const hoje=todayStr(),now=new Date(),hm=gPad(now.getHours())+':'+gPad(now.getMinutes());return d<hoje||(d===hoje&&gPrimeira(t,d)<=hm);}
+function vGCh(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date||todayStr();view.date=d;
+  let h=gTop('Chamada','gT',t.id)+'<p class="sub">'+esc(t.nome)+(t.disc?' · '+esc(t.disc):'')+'</p>';
+  if(!t.horario.length)return h+'<div class="gBox warn"><b>Cadastre o horário desta turma</b><div class="muted">A chamada só pode ser feita em turmas com horário cadastrado.</div><button class="btn" data-act="gGoH" data-id="'+t.id+'">Cadastrar horário</button></div>';
+  const lt=gLetivo(t,d),r=t.cham[d],sched=gSched(t,d);
+  const dr=lt?gChDr(t,d):null;
+  h+='<div class="two"><label>Data<input type="date" value="'+d+'" data-g="chDate"></label>'+(lt?'<label>Aulas no dia<select data-g="chN">'+[1,2,3,4,5].map(k=>'<option value="'+k+'"'+(k===dr.n?' selected':'')+'>'+k+'</option>').join('')+'</select></label>':'<div></div>')+'</div>';
+  if(!lt){h+='<div class="gBox"><b>Dia não letivo</b><div class="muted">'+(sched?'Este dia tem aula no horário, mas foi marcado como não letivo.':'Esta turma não tem aula neste dia da semana ('+G_DIAS[gDow(d)].toLowerCase()+').')+'</div><button class="btn2" data-act="gLetivo" data-d="'+d+'">Tornar dia letivo e fazer chamada</button></div>';}
+  else{
+    if(r&&r.sis)h+='<div class="gBox ok"><b>✅ Lançada no sistema'+(r.sem?' (sem faltas registradas aqui)':'')+'</b><div class="muted">em '+new Date(r.sis).toLocaleString('pt-BR')+'</div><button class="sm" data-act="gSisUndo" data-d="'+d+'">Desfazer confirmação</button></div>';
+    else if(r)h+='<div class="gBox warn"><b>Falta lançar no sistema'+(r.alt?' (chamada alterada)':'')+'</b><div class="muted">Enquanto não confirmar, o aviso fica no topo de todas as telas.</div><button class="btn gSis" data-act="gSis" data-d="'+d+'">✅ Já lancei no sistema</button></div>';
+    else if(gDue(t,d))h+='<div class="gBox warn"><b>Chamada ainda não lançada no sistema</b><div class="muted">Marque abaixo e salve a chamada, ou, se já lançou no sistema sem registrar aqui, confirme só isto.</div><button class="btn gSis" data-act="gSis" data-d="'+d+'">✅ Já lancei no sistema (sem registrar aqui)</button></div>';
+    else h+='<div class="gBox"><b>Chamada ainda não salva</b><div class="muted">O aviso começa às '+esc(gPrimeira(t,d))+'.</div></div>';
+    const al=gAlunos(t),nf=al.filter(a=>dr.f[a.id]>0).length;
+    h+='<p class="secH">Alunos · '+(al.length-nf)+' presente(s), '+nf+' faltoso(s)</p><section>';
+    if(!al.length)h+='<p class="muted">Cadastre alunos em Alunos.</p>';
+    al.forEach(a=>{const k=dr.f[a.id]||0;h+='<div class="item" data-act="gFalta" data-a="'+a.id+'"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><span class="gChip '+(k?'f':'p')+'">'+(k?(dr.n>1?'Falta ×'+k:'Falta'):'Presente')+'</span></div>';});
+    h+='</section>'+(dr.n>1?'<p class="muted tight">Com mais de uma aula, cada toque soma uma falta; depois volta a presente.</p>':'')
+     +'<label style="margin-top:.8rem">Conteúdo dado na aula (diário)<textarea rows="3" data-g="chDiario" placeholder="O que foi trabalhado">'+esc(dr.diario)+'</textarea></label>';
+    h+='<button class="btn2" data-act="gLetivo" data-d="'+d+'">Marcar este dia como não letivo</button>';}
+  const mine=gPend().filter(x=>x.t.id===t.id&&x.d!==d);
+  if(mine.length){h+='<p class="secH">Outros dias pendentes no sistema</p><section>';mine.forEach(x=>{h+='<div class="item" data-act="gGoCh" data-id="'+t.id+'" data-d="'+x.d+'"><div style="flex:1"><b>'+gDt(x.d)+'</b><div class="muted">'+(x.r?'chamada feita aqui, falta lançar':'chamada ainda não lançada')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});h+='</section>';}
   const hist=Object.keys(t.cham).sort().reverse();
-  if(hist.length){h+='<p class="secH">Chamadas feitas</p><section>';hist.forEach(x=>{const r=t.cham[x],nf2=Object.values(r.f).filter(v=>v>0).length;h+='<div class="item" data-act="gGoCh" data-id="'+t.id+'" data-d="'+x+'"><div style="flex:1;min-width:0"><b>'+gDt(x)+'</b><div class="muted">'+r.n+' aula(s) · '+nf2+' faltoso(s)</div></div>'+(r.sis?'<span class="gOk">✅ lançada</span>':'<button class="sm gSis" data-act="gSis" data-d="'+x+'">✅ Lancei</button>')+'</div>';});h+='</section>';
-    h+='<button class="btn2 danger" data-act="gDelCh" style="margin-top:.8rem">'+ico('trash')+'Excluir a chamada de '+gDm(d)+'</button>';}
-  return h;}
-function gFaltasTot(t){const aulas=Object.values(t.cham).reduce((s,r)=>s+r.n,0),m={};gAlunos(t).forEach(a=>{let f=0;Object.values(t.cham).forEach(r=>{f+=Math.min(r.n,+r.f[a.id]||0);});m[a.id]=f;});return{aulas,m};}
+  if(hist.length){h+='<p class="secH">Chamadas registradas</p><section>';hist.forEach(x=>{const q=t.cham[x],nf2=Object.values(q.f).filter(v=>v>0).length;h+='<div class="item" data-act="gGoCh" data-id="'+t.id+'" data-d="'+x+'"><div style="flex:1;min-width:0"><b>'+gDt(x)+'</b><div class="muted">'+(q.sem?'só confirmada no sistema':q.n+' aula(s) · '+nf2+' faltoso(s)')+'</div></div>'+(q.sis?'<span class="gOk">✅ lançada</span>':'<button class="sm gSis" data-act="gSis" data-d="'+x+'">✅ Lancei</button>')+'</div>';});h+='</section>';
+    if(t.cham[d])h+='<button class="btn2 danger" data-act="gDelCh" style="margin-top:.8rem">'+ico('trash')+'Excluir o registro de '+gDm(d)+'</button>';}
+  return h+(lt?gSaveBar():'');}
+function gFaltasTot(t){const rs=Object.values(t.cham).filter(r=>!r.sem),aulas=rs.reduce((s,r)=>s+r.n,0),m={};gAlunos(t).forEach(a=>{let f=0;rs.forEach(r=>{f+=Math.min(r.n,+r.f[a.id]||0);});m[a.id]=f;});return{aulas,m};}
 function vGF(){const t=gTurma(view.id);if(!t)return gMissing();const T=gFaltasTot(t);
   let h=gTop('Faltas','gT',t.id)+'<p class="sub">'+esc(t.nome)+' · '+T.aulas+' aula(s) com chamada · limite legal de faltas: 25%</p><section>';
   if(!T.aulas)h+='<p class="muted">Nenhuma chamada salva ainda.</p>';
   else gAlunos(t).map(a=>({a,f:T.m[a.id],p:T.m[a.id]/T.aulas*100})).sort((x,y)=>y.p-x.p||x.a.nome.localeCompare(y.a.nome,'pt-BR')).forEach(x=>{const c=x.p>=25?'gBad':x.p>=20?'gWarn':'';h+='<div class="item"><div style="flex:1;min-width:0"><b>'+esc(x.a.nome)+'</b><div class="muted">'+x.f+' falta(s) em '+T.aulas+' aulas</div></div><span class="'+c+'">'+Math.round(x.p)+'%'+(x.p>=25?' ⚠':'')+'</span></div>';});
   return h+'</section>';}
 // ---- notas ----
+function gRecDr(t,b){if(gDr&&gDr.kind==='rec'&&gDr.tid===t.id&&gDr.b===b)return gDr;const v={};gAlunos(t).forEach(a=>{const c=t.comp[a.id]&&t.comp[a.id][b];v[a.id]=c==null?null:+c;});gDr={kind:'rec',tid:t.id,b,v,label:'Salvar recuperações',dirty:false};return gDr;}
 function vGN(){const t=gTurma(view.id);if(!t)return gMissing();const b=view.bim||1;
   let h=gTop('Notas','gT',t.id)+'<p class="sub">'+esc(t.nome)+' · média '+gF(t.M)+' de '+gF(t.V)+' por bimestre</p>'
    +'<label>Ver<select data-g="gBim">'+[1,2,3,4].map(k=>'<option value="'+k+'"'+(b===k?' selected':'')+'>'+k+'º bimestre</option>').join('')+'<option value="f"'+(b==='f'?' selected':'')+'>Nota final (soma dos 4)</option></select></label>';
   const al=gAlunos(t);
-  if(b==='f'){h+='<div class="scroll"><table class="sm gTab"><thead><tr><th>Aluno</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>Total</th></tr></thead><tbody>';
-    al.forEach(a=>{const bs=[1,2,3,4].map(k=>gBim(t,a.id,k).fin),T=gTot(t,a.id);h+='<tr><td class="nm">'+esc(a.nome)+'</td>'+bs.map(x=>'<td class="'+gCls(x,t.M)+'">'+gF(x)+'</td>').join('')+'<td class="'+gCls(T.tot,t.M*T.n)+'"><b>'+gF(T.tot)+'</b></td></tr>';});
-    return h+'</tbody></table></div><p class="muted tight">Total máximo: '+gF(t.V*4)+'. A cor do total compara com a média dos bimestres já lançados ('+gF(t.M)+' cada). Notas de recuperação já entram nos bimestres.</p>';}
-  const ats=t.ativ.filter(a=>a.bim===b),dist=ats.reduce((s,a)=>s+gAtivMax(a),0);
-  h+='<p class="secH">Atividades do '+b+'º bimestre</p><section>';
-  if(!ats.length)h+='<p class="muted">Nenhuma atividade ainda.</p>';
+  if(b==='f'){h+='<div class="scroll"><table class="gTab"><thead><tr><th>Aluno</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>Total</th></tr></thead><tbody>';
+    al.forEach(a=>{const T=gTot(t,a.id);h+='<tr><td class="nm">'+esc(a.nome)+'</td>'+[1,2,3,4].map(k=>{const r=gBim(t,a.id,k);return '<td class="'+gCls(r.fin,t.M)+gAltTag(r)+'" data-act="gOvr" data-a="'+a.id+'" data-b="'+k+'">'+gF(r.fin)+'</td>';}).join('')+'<td class="'+gCls(T.tot,t.M*T.n)+gAltTag(T)+'" data-act="gOvr" data-a="'+a.id+'" data-b="f"><b>'+gF(T.tot)+'</b></td></tr>';});
+    return h+'</tbody></table></div><p class="muted tight">Total máximo: '+gF(t.V*4)+'. Toque numa nota para alterá-la (ex.: conselho de classe). <span class="gAlt">✎ roxo</span> = nota alterada; a nota calculada fica guardada. Quando falta bimestre, o total é comparado com a média dos já lançados.</p>';}
+  const dr=gRecDr(t,b),ats=t.ativ.filter(a=>a.bim===b),dist=ats.reduce((s,a)=>s+gAtivMax(a),0);
+  h+='<p class="secH">Avaliações do '+b+'º bimestre</p><section>';
+  if(!ats.length)h+='<p class="muted">Nenhuma avaliação ainda.</p>';
   ats.forEach(a=>{const nn=al.filter(x=>gAtivNota(t,x.id,a)!=null).length;h+='<div class="item" data-act="gOpenAtiv" data-id="'+a.id+'"><div style="flex:1;min-width:0"><b>'+esc(a.nome)+'</b><div class="muted">vale '+gF(gAtivMax(a))+(a.partes&&a.partes.length?' · '+a.partes.length+' partes':'')+' · '+nn+'/'+al.length+' notas</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
-  h+='</section><p class="muted tight '+(Math.abs(dist-t.V)>1e-9?'gWarn':'')+'">Distribuído: '+gF(dist)+' de '+gF(t.V)+' pontos'+(dist>t.V+1e-9?' (passa do valor do bimestre)':dist<t.V-1e-9?' (faltam '+gF(t.V-dist)+')':' ✓')+'</p><button class="btn" data-act="gNewAtiv">'+ico('plus')+'Nova atividade</button>';
+  h+='</section><p class="muted tight '+(Math.abs(dist-t.V)>1e-9?'gWarn':'')+'">Distribuído: '+gF(dist)+' de '+gF(t.V)+' pontos'+(dist>t.V+1e-9?' (passa do valor do bimestre)':dist<t.V-1e-9?' (faltam '+gF(t.V-dist)+')':' ✓')+'</p><button class="btn" data-act="gNewAtiv">'+ico('plus')+'Nova avaliação</button>';
   h+='<p class="secH">Nota do bimestre</p><section>';
-  al.forEach(a=>{const r=gBim(t,a.id,b),need=r.base!=null&&r.base+1e-9<t.M;
-    h+='<div class="gBlk"><div class="gTop"><b>'+esc(a.nome)+'</b><span class="gBig '+gCls(r.fin,t.M)+'">'+gF(r.fin)+'</span></div>';
-    if(r.c!=null||need)h+='<div class="gSub"><span class="muted">atividades: '+gF(r.base)+(need&&r.c==null?' · abaixo da média':'')+'</span><label class="gCmp">Complementar<input inputmode="decimal" data-g="comp" data-a="'+a.id+'" data-b="'+b+'" value="'+(r.c==null?'':gF(r.c))+'" placeholder="nota"></label></div>';
+  al.forEach(a=>{const cv=dr.v[a.id],r=gBim(t,a.id,b,cv),need=r.base!=null&&r.base+1e-9<t.M;
+    h+='<div class="gBlk"><div class="gTop"><b>'+esc(a.nome)+'</b><span class="gBig '+gCls(r.fin,t.M)+gAltTag(r)+'">'+gF(r.fin)+(r.alt?' ✎':'')+'</span></div>'
+     +'<div class="gSub"><span class="muted">avaliações: '+gF(r.base)+(r.c!=null?' · rec.: '+gF(r.c)+' → '+gF(r.calc):need?' · abaixo da média':'')+'</span><button class="sm" data-act="gOvr" data-a="'+a.id+'" data-b="'+b+'">✎ Alterar nota</button></div>';
+    if(need||r.c!=null)h+='<div class="gSub"><span></span><label class="gCmp">Recuperação<input inputmode="decimal" data-g="comp" data-a="'+a.id+'" value="'+(cv==null?'':gF(cv))+'" placeholder="nota"></label></div>';
+    if(r.alt)h+='<div class="muted gAltN">✎ nota alterada (calculada: '+gF(r.calc)+')'+(r.o.m?' · '+esc(r.o.m):'')+'</div>';
     h+='</div>';});
-  return h+'</section><p class="muted tight">A complementar aparece para quem ficou abaixo da média. Regra: '+(t.cm==='soma'?'soma à nota (máx. '+gF(t.V)+')':'vale a maior entre a nota do bimestre e a complementar')+'. Dá para mudar em Configurações.</p>';}
-function vGA(){const t=gTurma(view.id);const a=t&&t.ativ.find(x=>x.id===view.ativ);if(!a)return gMissing();const al=gAlunos(t),pt=a.partes&&a.partes.length;
-  let h=gTop(a.nome,'gN',t.id)+'<p class="sub">'+a.bim+'º bimestre · vale '+gF(gAtivMax(a))+'</p><button class="btn2" data-act="gEditAtiv">'+ico('pencil')+'Editar atividade (nome, valor, partes)</button><section>';
-  al.forEach(s=>{const v=t.notas[s.id]&&t.notas[s.id][a.id],tot=gAtivNota(t,s.id,a);
-    h+='<div class="gBlk"><div class="gTop"><b>'+esc(s.nome)+'</b>'+(pt?'<span class="gBig" id="gt_'+s.id+'">'+gF(tot)+'</span>':'')+'</div><div class="gIns">';
+  const rule=t.cm==='soma'?'a recuperação é somada à nota (máx. '+gF(t.V)+')':t.cm==='sub'?'vale a maior entre a nota do bimestre e a recuperação':'a nota do bimestre vira a média entre ela e a recuperação (nunca abaixa)';
+  return h+'</section><p class="muted tight">A recuperação aparece para quem ficou abaixo da média: '+rule+'. Dá para mudar em Configurações.</p>'+gSaveBar();}
+function gNotaDr(t,a){if(gDr&&gDr.kind==='nota'&&gDr.tid===t.id&&gDr.ativ===a.id)return gDr;const v={};gAlunos(t).forEach(s=>{const x=t.notas[s.id]&&t.notas[s.id][a.id];v[s.id]=Array.isArray(x)?x.slice():(x==null?null:x);});gDr={kind:'nota',tid:t.id,ativ:a.id,v,label:'Salvar notas',dirty:false};return gDr;}
+function gDrTot(a,x){if(a.partes&&a.partes.length){if(!Array.isArray(x))return null;let s=0,n=0;x.forEach(y=>{if(y!=null){s+=y;n++;}});return n?s:null;}return x==null?null:+x;}
+function vGA(){const t=gTurma(view.id);const a=t&&t.ativ.find(x=>x.id===view.ativ);if(!a)return gMissing();const al=gAlunos(t),pt=a.partes&&a.partes.length,dr=gNotaDr(t,a);
+  let h=gTop(a.nome,'gN',t.id)+'<p class="sub">'+a.bim+'º bimestre · vale '+gF(gAtivMax(a))+'</p><button class="btn2" data-act="gEditAtiv">'+ico('pencil')+'Editar avaliação (nome, valor, partes)</button><section>';
+  al.forEach(s=>{const v=dr.v[s.id];
+    h+='<div class="gBlk"><div class="gTop"><b>'+esc(s.nome)+'</b>'+(pt?'<span class="gBig" id="gt_'+s.id+'">'+gF(gDrTot(a,v))+'</span>':'')+'</div><div class="gIns">';
     if(pt)a.partes.forEach((p,i)=>{h+='<label class="gPt"><span>'+esc(p.nome||('Parte '+(i+1)))+' /'+gF(p.max)+'</span><input inputmode="decimal" data-g="nota" data-a="'+s.id+'" data-i="'+i+'" value="'+(Array.isArray(v)&&v[i]!=null?gF(v[i]):'')+'"></label>';});
     else h+='<label class="gPt"><span>Nota /'+gF(a.max)+'</span><input inputmode="decimal" data-g="nota" data-a="'+s.id+'" data-i="" value="'+(v!=null?gF(v):'')+'"></label>';
     h+='</div></div>';});
-  return h+'</section>';}
+  return h+'</section>'+gSaveBar();}
+// ---- boletim ----
+function vGB(){const t=gTurma(view.id);if(!t)return gMissing();const al=gAlunos(t),fa=view.fa||'',fb=view.fb||'t',bims=fb==='t'?[1,2,3,4]:[+fb];
+  let h=gTop('Boletim','gT',t.id)+'<p class="sub">'+esc(t.nome)+' · média '+gF(t.M)+' por bimestre</p><div class="two"><label>Aluno<select data-g="bolA"><option value="">Todos</option>'+al.map(a=>'<option value="'+a.id+'"'+(fa===a.id?' selected':'')+'>'+esc(a.nome)+'</option>').join('')+'</select></label><label>Bimestre<select data-g="bolB"><option value="t"'+(fb==='t'?' selected':'')+'>Todos</option>'+[1,2,3,4].map(k=>'<option value="'+k+'"'+(fb===String(k)?' selected':'')+'>'+k+'º</option>').join('')+'</select></label></div>';
+  if(!fa){let r1='<tr><th rowspan="2" class="nm">Aluno</th>',r2='<tr>';
+    bims.forEach(b=>{const ats=t.ativ.filter(a=>a.bim===b),hasRec=al.some(x=>t.comp[x.id]&&t.comp[x.id][b]!=null),cols=ats.length+(hasRec?1:0)+1;r1+='<th colspan="'+cols+'" class="gBH">'+b+'º bimestre</th>';ats.forEach(a=>{r2+='<th title="'+esc(a.nome)+'">'+esc(a.nome)+'<small>/'+gF(gAtivMax(a))+'</small></th>';});if(hasRec)r2+='<th>Rec.</th>';r2+='<th>Nota</th>';});
+    if(fb==='t')r1+='<th rowspan="2">Total</th>';
+    h+='<div class="scroll"><table class="gTab gBol"><thead>'+r1+'</tr>'+r2+'</tr></thead><tbody>';
+    al.forEach(a=>{h+='<tr><td class="nm">'+esc(a.nome)+'</td>';
+      bims.forEach(b=>{const ats=t.ativ.filter(x=>x.bim===b),hasRec=al.some(x=>t.comp[x.id]&&t.comp[x.id][b]!=null),r=gBim(t,a.id,b);ats.forEach(x=>{h+='<td>'+gF(gAtivNota(t,a.id,x))+'</td>';});if(hasRec)h+='<td>'+gF(r.c)+'</td>';h+='<td class="'+gCls(r.fin,t.M)+gAltTag(r)+'"><b>'+gF(r.fin)+'</b></td>';});
+      if(fb==='t'){const T=gTot(t,a.id);h+='<td class="'+gCls(T.tot,t.M*T.n)+gAltTag(T)+'"><b>'+gF(T.tot)+'</b></td>';}
+      h+='</tr>';});
+    return h+'</tbody></table></div><p class="muted tight">Deslize para o lado para ver tudo. Verde = igual ou acima da média, vermelho = abaixo, <span class="gAlt">✎ roxo</span> = nota alterada.</p>';}
+  const a=al.find(x=>x.id===fa);if(!a)return h;
+  bims.forEach(b=>{const ats=t.ativ.filter(x=>x.bim===b),r=gBim(t,a.id,b);h+='<p class="secH">'+b+'º bimestre</p><section>';
+    if(!ats.length)h+='<p class="muted">Sem avaliações.</p>';
+    ats.forEach(x=>{const v=t.notas[a.id]&&t.notas[a.id][x.id],det=x.partes&&x.partes.length&&Array.isArray(v)?v.map(y=>gF(y)).join(' + '):'';h+='<div class="item"><div style="flex:1;min-width:0"><b>'+esc(x.nome)+'</b>'+(det?'<div class="muted">'+det+'</div>':'')+'</div><span>'+gF(gAtivNota(t,a.id,x))+' <span class="muted">/'+gF(gAtivMax(x))+'</span></span></div>';});
+    if(r.c!=null)h+='<div class="item"><b style="flex:1">Recuperação</b><span>'+gF(r.c)+' → '+gF(r.calc)+'</span></div>';
+    h+='<div class="item"><b style="flex:1">Nota do bimestre</b><span class="gBig '+gCls(r.fin,t.M)+gAltTag(r)+'">'+gF(r.fin)+(r.alt?' ✎':'')+'</span></div>'+(r.alt?'<p class="muted tight gAltN">✎ alterada (calculada: '+gF(r.calc)+')'+(r.o.m?' · '+esc(r.o.m):'')+'</p>':'')+'</section>';});
+  if(fb==='t'){const T=gTot(t,a.id);h+='<p class="secH">Nota final</p><section><div class="item"><b style="flex:1">Total (máx. '+gF(t.V*4)+')</b><span class="gBig '+gCls(T.tot,t.M*T.n)+gAltTag(T)+'">'+gF(T.tot)+(T.alt?' ✎':'')+'</span></div>'+(T.alt?'<p class="muted tight gAltN">✎ alterada (calculada: '+gF(T.calc)+')'+(T.o.m?' · '+esc(T.o.m):'')+'</p>':'')+'</section>';}
+  return h;}
+// ---- planejamento ----
 function vGP(){const t=gTurma(view.id);if(!t)return gMissing();
   let h=gTop('Planejamento e diário','gT',t.id)+'<p class="sub">'+esc(t.nome)+'</p><div class="two"><label>Data<input type="date" id="gpDate" value="'+todayStr()+'"></label><button class="btn" data-act="gOpenP" style="margin-top:1.5rem">Abrir</button></div><section>';
   const ks=Object.keys(t.plan).filter(k=>{const r=t.plan[k];return r.p||r.d||r.pa.length||r.da.length;}).sort().reverse();
   if(!ks.length)h+='<p class="muted">Nenhum registro ainda. Escolha uma data e toque em Abrir.</p>';
   ks.forEach(k=>{const r=t.plan[k],tx=(r.d||r.p||'').slice(0,70);h+='<div class="item" data-act="gGoPd" data-id="'+t.id+'" data-d="'+k+'"><div style="flex:1;min-width:0"><b>'+gDt(k)+'</b><div class="muted">'+(r.p||r.pa.length?'planejado ✓ ':'')+(r.d||r.da.length?'aconteceu ✓ ':'')+'· '+esc(tx)+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});
   return h+'</section>';}
-function gAnxHtml(r,k){return (r[k+'a']||[]).map(x=>'<div class="item" data-act="gAnxOpen" data-i="'+x.id+'"><span class="leadIco">'+ico(x.tipo.indexOf('image')===0?'eye':'file')+'</span><div style="flex:1;min-width:0"><b>'+esc(x.nome)+'</b><div class="muted">'+Math.max(1,Math.round(x.tam/1024))+' KB</div></div><button class="sm" data-act="gAnxDel" data-k="'+k+'" data-i="'+x.id+'" aria-label="Remover anexo">'+ico('trash')+'</button></div>').join('');}
-function vGPd(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,r=gPlanRec(t,d)||{p:'',pa:[],d:'',da:[]};
-  const blk=(k,tt,ph)=>'<p class="secH">'+tt+'</p><textarea rows="5" class="gTa" data-g="plT" data-k="'+k+'" placeholder="'+ph+'">'+esc(r[k])+'</textarea><section>'+gAnxHtml(r,k)+'</section><label class="btn2">'+ico('upload')+'Anexar imagem ou PDF<input class="hid" type="file" id="gfile_'+k+'" data-g="file" data-k="'+k+'" accept="image/*,application/pdf" multiple></label>';
-  return gTop(gDt(d),'gP',t.id)+'<p class="sub">'+esc(t.nome)+'</p>'+blk('p','Planejado','O que você planejou para esta aula')+blk('d','O que aconteceu (diário)','O que realmente foi feito')
-   +'<button class="btn2" data-act="gCopyP">'+ico('copy')+'Copiar o planejado para o diário</button><p class="muted tight">Anexos ficam só neste aparelho e não entram no arquivo de backup.</p>';}
+function gAnxHtml(list,k){return list.map(x=>'<div class="item" data-act="gAnxOpen" data-i="'+x.id+'"><span class="leadIco">'+ico(x.tipo.indexOf('image')===0?'eye':'file')+'</span><div style="flex:1;min-width:0"><b>'+esc(x.nome)+'</b><div class="muted">'+Math.max(1,Math.round(x.tam/1024))+' KB</div></div><button class="sm" data-act="gAnxDel" data-k="'+k+'" data-i="'+x.id+'" aria-label="Remover anexo">'+ico('trash')+'</button></div>').join('');}
+function gPlDr(t,d){if(gDr&&gDr.kind==='plan'&&gDr.tid===t.id&&gDr.d===d)return gDr;const r=gPlanRec(t,d)||{p:'',pa:[],d:'',da:[]};gDr={kind:'plan',tid:t.id,d,label:'Salvar planejamento e diário',dirty:false,p:r.p,dd:r.d,pa:r.pa.slice(),da:r.da.slice(),novos:[],rem:[]};return gDr;}
+function vGPd(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,dr=gPlDr(t,d);
+  const blk=(k,tt,ph,txt,list)=>'<p class="secH">'+tt+'</p><textarea rows="5" class="gTa" data-g="plT" data-k="'+k+'" placeholder="'+ph+'">'+esc(txt)+'</textarea><section>'+gAnxHtml(list,k)+'</section><label class="btn2">'+ico('upload')+'Anexar imagem ou PDF<input class="hid" type="file" data-g="file" data-k="'+k+'" accept="image/*,application/pdf" multiple></label>';
+  return gTop(gDt(d),'gP',t.id)+'<p class="sub">'+esc(t.nome)+'</p>'+blk('p','Planejado','O que você planejou para esta aula',dr.p,dr.pa)+blk('d','O que aconteceu (diário)','O que realmente foi feito',dr.dd,dr.da)
+   +'<button class="btn2" data-act="gCopyP">'+ico('copy')+'Copiar o planejado para o diário</button><p class="muted tight">Anexos ficam só neste aparelho e não entram no arquivo de backup.</p>'+gSaveBar();}
 function vGCal(){const g=GD(),hoje=todayStr(),ym=view.ym||hoje.slice(0,7),sel=view.sel||hoje,[Y,M]=ym.split('-').map(Number),first=new Date(Y,M-1,1).getDay(),dim=new Date(Y,M,0).getDate();
   let h=gTop('Calendário','g')+'<div class="gCalH"><button class="sm" data-act="gCalNav" data-n="-1" aria-label="Mês anterior">'+ico('chevL',18)+'</button><b>'+G_MESES[M-1]+' '+Y+'</b><button class="sm" data-act="gCalNav" data-n="1" aria-label="Próximo mês">'+ico('chevR',18)+'</button></div><div class="gCal">'
    +['D','S','T','Q','Q','S','S'].map(x=>'<span class="gDh">'+x+'</span>').join('');
@@ -2096,28 +2168,27 @@ function vGCal(){const g=GD(),hoje=todayStr(),ym=view.ym||hoje.slice(0,7),sel=vi
   const prox=g.eventos.filter(e=>e.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10);
   if(prox.length){h+='<p class="secH">Próximos</p><section>';prox.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item" data-act="gCalDay" data-d="'+e.data+'"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+gDt(e.data)+(t?' · '+esc(t.nome):'')+'</div></div></div>';});h+='</section>';}
   return h;}
-const GV={g:vG,gT:vGT,gC:vGC,gAl:vGAl,gH:vGH,gS:vGS,gCh:vGCh,gF:vGF,gN:vGN,gA:vGA,gP:vGP,gPd:vGPd,gCal:vGCal};
 // ---- modal de atividade ----
 function gAtivModal(t,bim,a){let partes=a&&a.partes&&a.partes.length?a.partes.map((p,i)=>({nome:p.nome,max:gF(p.max),o:i})):[];let usa=partes.length>0;
   const m=modal('<div id="gam"></div>');const box=m.querySelector('#gam');
   const read=()=>{const nm=box.querySelector('#gaNome'),mx=box.querySelector('#gaMax');const o={nome:nm?nm.value:'',max:mx?mx.value:''};partes.forEach((p,i)=>{const pn=box.querySelector('[data-pn="'+i+'"]'),pm=box.querySelector('[data-pm="'+i+'"]');if(pn)p.nome=pn.value;if(pm)p.max=pm.value;});return o;};
   const draw=(o)=>{o=o||{nome:a?a.nome:'',max:a&&a.max?gF(a.max):''};
-    box.innerHTML='<h2>'+(a?'Editar atividade':'Nova atividade')+' · '+bim+'º bim.</h2><label>Nome<input id="gaNome" value="'+esc(o.nome)+'" placeholder="ex.: Prova, Trabalho"></label>'
+    box.innerHTML='<h2>'+(a?'Editar avaliação':'Nova avaliação')+' · '+bim+'º bim.</h2><label>Nome<input id="gaNome" value="'+esc(o.nome)+'" placeholder="ex.: Prova, Trabalho"></label>'
      +'<label class="chk" style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" id="gaUsa"'+(usa?' checked':'')+' style="width:auto;min-height:0;margin:0"> Dividir a nota em partes</label>'
      +(usa?'<div>'+partes.map((p,i)=>'<div class="gPr"><input data-pn="'+i+'" value="'+esc(p.nome)+'" placeholder="Parte '+(i+1)+'"><input inputmode="decimal" data-pm="'+i+'" value="'+esc(p.max)+'" placeholder="valor"><button class="sm" data-x="rp" data-i="'+i+'" aria-label="Remover parte">'+ico('x',16)+'</button></div>').join('')+'<button class="btn2" data-x="ap">'+ico('plus')+'Adicionar parte</button><p class="muted tight">Valor total: '+gF(partes.reduce((s,p)=>s+(gNum(p.max)||0),0))+'</p></div>'
-        :'<label>Valor da atividade<input id="gaMax" inputmode="decimal" value="'+esc(o.max)+'" placeholder="ex.: 3"></label>')
-     +'<div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>'+(a?'<button class="btn2 danger" data-x="del">'+ico('trash')+'Excluir atividade</button>':'');};
+        :'<label>Valor da avaliação<input id="gaMax" inputmode="decimal" value="'+esc(o.max)+'" placeholder="ex.: 3"></label>')
+     +'<div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>'+(a?'<button class="btn2 danger" data-x="del">'+ico('trash')+'Excluir avaliação</button>':'');};
   draw();
   m.addEventListener('change',e=>{if(e.target.id==='gaUsa'){const o=read();usa=e.target.checked;if(usa&&!partes.length)partes=[{nome:'',max:'',o:-1},{nome:'',max:'',o:-1}];draw(o);}});
   m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;
     if(k==='no'){m.remove();return;}
     if(k==='ap'){const o=read();partes.push({nome:'',max:'',o:-1});draw(o);return;}
     if(k==='rp'){const o=read();partes.splice(+x.dataset.i,1);draw(o);return;}
-    if(k==='del'){confirmBox('Excluir a atividade "'+a.nome+'" e as notas dela?','Excluir',()=>{snapExcl();t.ativ=t.ativ.filter(z=>z.id!==a.id);for(const id in t.notas)delete t.notas[id][a.id];save();m.remove();nav('gN',{id:t.id,bim:a.bim});toast('Atividade excluída');});return;}
-    if(k==='ok'){const o=read();const nome=o.nome.trim();if(!nome){toast('Digite o nome da atividade');return;}
+    if(k==='del'){confirmBox('Excluir a avaliação "'+a.nome+'" e as notas dela?','Excluir',()=>{snapExcl();t.ativ=t.ativ.filter(z=>z.id!==a.id);for(const id in t.notas)delete t.notas[id][a.id];save();m.remove();nav('gN',{id:t.id,bim:a.bim});toast('Avaliação excluída');});return;}
+    if(k==='ok'){const o=read();const nome=o.nome.trim();if(!nome){toast('Digite o nome da avaliação');return;}
       let max=null,ps=null;
       if(usa){ps=partes.map(p=>({nome:p.nome.trim(),max:gNum(p.max),o:p.o}));if(!ps.length||ps.some(p=>p.max==null||p.max<=0)){toast('Informe o valor de cada parte');return;}}
-      else{max=gNum(o.max);if(max==null||max<=0){toast('Informe o valor da atividade');return;}}
+      else{max=gNum(o.max);if(max==null||max<=0){toast('Informe o valor da avaliação');return;}}
       const had=a&&a.partes&&a.partes.length;
       const apply=()=>{
         if(!a){a={id:uid(),bim,nome,max:0,partes:[]};t.ativ.push(a);}
@@ -2127,26 +2198,50 @@ function gAtivModal(t,bim,a){let partes=a&&a.partes&&a.partes.length?a.partes.ma
         if(usa){const novoIdx=ps.map(p=>p.o);a.partes=ps.map(p=>({nome:p.nome,max:p.max}));a.max=0;
           for(const id in oldN){if(Array.isArray(oldN[id]))t.notas[id][a.id]=novoIdx.map(i=>i>=0?(oldN[id][i]==null?null:oldN[id][i]):null);else delete t.notas[id][a.id];}}
         else{a.partes=[];a.max=max;for(const id in oldN){if(Array.isArray(oldN[id]))delete t.notas[id][a.id];}}
-        save();m.remove();gR();toast('Atividade salva');};
+        save();m.remove();gR();toast('Avaliação salva');};
       const mudou=(!!had)!==usa&&a&&Object.keys(t.notas).some(id=>t.notas[id][a.id]!=null);
       if(mudou)confirmBox('Mudar entre nota única e partes apaga as notas já lançadas desta atividade. Continuar?','Continuar',apply);else apply();}});}
+
+function gOvrModal(t,aid,b){const f=b==='f',calc=f?gTot(t,aid).calc:gBim(t,aid,b).calc,o=t.ovr[aid]&&t.ovr[aid][b],mx=f?t.V*4:t.V;
+  const nome=(t.alunos.find(x=>x.id===aid)||{}).nome||'';
+  const m=modal('<h2>Alterar nota</h2><p class="muted">'+esc(nome)+' · '+(f?'nota final':b+'º bimestre')+'<br>Nota calculada: <b>'+gF(calc)+'</b>. As notas das avaliações continuam guardadas; o app passa a mostrar a nota alterada.</p><label>Nota alterada (máx. '+gF(mx)+')<input id="govV" inputmode="decimal" value="'+(o?gF(o.v):'')+'"></label><label>Motivo (opcional)<input id="govM" value="'+esc(o?o.m||'':'')+'" placeholder="ex.: conselho de classe"></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>'+(o?'<button class="btn2 danger" data-x="del">Remover alteração</button>':''));
+  m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;
+    if(k==='no'){m.remove();return;}
+    if(k==='del'){confirmBox('Remover a alteração e voltar à nota calculada ('+gF(calc)+')?','Remover',()=>{delete t.ovr[aid][b];save();m.remove();gR();toast('Alteração removida');});return;}
+    if(k==='ok'){const v=gNum(m.querySelector('#govV').value);if(v==null||v<0||v>mx+1e-9){toast('Digite uma nota de 0 a '+gF(mx));return;}
+      t.ovr[aid]=t.ovr[aid]||{};t.ovr[aid][b]={v,m:m.querySelector('#govM').value.trim(),t:Date.now()};save();m.remove();gR();toast('Nota alterada ✎');}});}
 // ---- ações ----
 Object.assign(acts,{
   gHome(){nav('g');},
   gBack(el){const to=el.dataset.to,id=el.dataset.id;if(voltarRestaurando(to,id))return;nav(to,id?{id}:undefined);},
   gOpenT(el){nav('gT',{id:el.dataset.id});},
   gNewTurma(){nav('gC',{id:null});},
-  gGoC(el){nav('gC',{id:el.dataset.id});},gGoN(el){nav('gN',{id:el.dataset.id,bim:1});},gGoP(el){nav('gP',{id:el.dataset.id});},
+  gGoC(el){nav('gC',{id:el.dataset.id});},gGoN(el){nav('gN',{id:el.dataset.id,bim:1});},gGoB(el){nav('gB',{id:el.dataset.id,fa:'',fb:'t'});},gGoP(el){nav('gP',{id:el.dataset.id});},
   gGoF(el){nav('gF',{id:el.dataset.id});},gGoH(el){nav('gH',{id:el.dataset.id});},gGoAl(el){nav('gAl',{id:el.dataset.id});},
   gGoCh(el){nav('gCh',{id:el.dataset.id,date:el.dataset.d});},gGoCh2(el){nav('gCh',{id:el.dataset.id,date:todayStr()});},
   gGoPd(el){nav('gPd',{id:el.dataset.id,date:el.dataset.d});},
   gCal(){nav('gCal',{});},gSem(){nav('gS',{});},
+  gSaveDr(){if(!gDr||!gDr.dirty){toast('Nada para salvar');return;}
+    const t=gTurma(gDr.tid);if(!t)return;const k=gDr.kind;
+    if(k==='nota'){const a=t.ativ.find(x=>x.id===gDr.ativ);for(const aid in gDr.v){const x=gDr.v[aid],pt=a.partes&&a.partes.length;t.notas[aid]=t.notas[aid]||{};
+        if(pt){if(Array.isArray(x)&&x.some(y=>y!=null))t.notas[aid][a.id]=x.slice();else delete t.notas[aid][a.id];}
+        else{if(x!=null)t.notas[aid][a.id]=x;else delete t.notas[aid][a.id];}}
+      toast('Notas salvas ✓');}
+    else if(k==='rec'){for(const aid in gDr.v){const x=gDr.v[aid];t.comp[aid]=t.comp[aid]||{};if(x!=null)t.comp[aid][gDr.b]=x;else delete t.comp[aid][gDr.b];}toast('Recuperações salvas ✓');}
+    else if(k==='plan'){const r=gPlanRec(t,gDr.d,true);r.p=gDr.p;r.d=gDr.dd;r.pa=gDr.pa.slice();r.da=gDr.da.slice();gDr.rem.forEach(id=>idbDel(id));toast('Salvo ✓');}
+    else if(k==='ch'){const d=gDr.d,f={};for(const id in gDr.f)if(gDr.f[id]>0)f[id]=Math.min(gDr.f[id],gDr.n);
+      let r=t.cham[d];
+      if(r){const mudou=!r.sem&&(r.n!==gDr.n||JSON.stringify(Object.keys(r.f).sort().map(x=>[x,r.f[x]]))!==JSON.stringify(Object.keys(f).sort().map(x=>[x,f[x]])));
+        r.n=gDr.n;r.f=f;if(r.sem)delete r.sem;else if(mudou&&r.sis){r.sis=false;r.alt=Date.now();toast('Chamada alterada: lance de novo no sistema');}else toast('Chamada salva ✓');}
+      else{t.cham[d]={n:gDr.n,f,sis:false,t:Date.now()};toast('Chamada salva. Falta lançar no sistema.');}
+      if(gDr.diario.trim()||t.plan[d])gPlanRec(t,d,true).d=gDr.diario;}
+    gDr=null;save();gR();},
   gSaveC(){const nome=$('#gcNome').value.trim();if(!nome){toast('Digite o nome da turma');return;}
     const V=gNum($('#gcV').value),M=gNum($('#gcM').value);if(V==null||V<=0||M==null||M<0||M>V){toast('Confira o valor e a média do bimestre');return;}
     let t=view.id?gTurma(view.id):null;const novo=!t;if(novo){t=gNewTurma(nome,'');GD().turmas.push(t);}
-    t.nome=nome;t.disc=$('#gcDisc').value.trim();t.V=V;t.M=M;t.cm=$('#gcCm').value==='soma'?'soma':'sub';
+    t.nome=nome;t.disc=$('#gcDisc').value.trim();t.V=V;t.M=M;t.cm=$('#gcCm').value;const ini=$('#gcIni')&&$('#gcIni').value;if(ini)t.criada=ini;
     if(novo){gAddNomes(t,($('#gcNomes').value||'').split('\n'));const imp=$('#gcImp')&&$('#gcImp').value;if(imp){const o=DB.turmas.find(x=>x.id===imp);if(o)gAddNomes(t,o.alunos.map(a=>a.nome));}}
-    save();toast('Turma salva');if(novo)nav('gT',{id:t.id});else{if(!voltarRestaurando('gT',t.id))nav('gT',{id:t.id});}},
+    save();toast('Turma salva ✓');if(novo)nav('gT',{id:t.id});else{if(!voltarRestaurando('gT',t.id))nav('gT',{id:t.id});}},
   gDelT(){const t=gTurma(view.id);if(!t)return;confirmBox('Excluir a turma "'+t.nome+'" da Gestão, com chamadas, notas, horário e planejamento? Isso não pode ser desfeito (a não ser por um backup).','Excluir',()=>{snapExcl();
     Object.values(t.plan).forEach(r=>(r.pa||[]).concat(r.da||[]).forEach(x=>idbDel(x.id)));GD().turmas=GD().turmas.filter(x=>x.id!==t.id);save();navStack=[];nav('g');toast('Turma excluída');});},
   gAddAl(){const t=gTurma(view.id);const n=gAddNomes(t,($('#gaNomes').value||'').split('\n'));save();toast(n+' aluno(s) adicionado(s)');gR();},
@@ -2154,70 +2249,76 @@ Object.assign(acts,{
   gRenAl(el){const t=gTurma(view.id),a=t.alunos.find(x=>x.id===el.dataset.a);if(!a)return;
     const m=modal('<h2>Aluno</h2><label>Nome<input id="graNome" value="'+esc(a.nome)+'"></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div><button class="btn2 danger" data-x="out">Retirar da turma (mantém o histórico)</button>');
     m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;if(k==='no')m.remove();
-      if(k==='ok'){const v=m.querySelector('#graNome').value.trim();if(!v){toast('Digite o nome');return;}a.nome=v;save();m.remove();gR();}
-      if(k==='out'){a.saiu=true;save();m.remove();gR();toast('Aluno retirado da turma');}});},
+      if(k==='ok'){const v=m.querySelector('#graNome').value.trim();if(!v){toast('Digite o nome');return;}a.nome=v;save();m.remove();gR();toast('Salvo ✓');}
+      if(k==='out')confirmBox('Retirar '+a.nome+' da turma? O histórico de notas e faltas dele é mantido.','Retirar',()=>{a.saiu=true;save();m.remove();gR();toast('Aluno retirado da turma');});});},
   gBackAl(el){const t=gTurma(view.id),a=t.alunos.find(x=>x.id===el.dataset.a);if(a){delete a.saiu;save();gR();}},
   gAddH(){const t=gTurma(view.id),ini=$('#ghIni').value,fim=$('#ghFim').value;if(!ini){toast('Informe o horário de início');return;}
-    t.horario.push({id:uid(),dia:+$('#ghDia').value,ini,fim,obs:$('#ghObs').value.trim()});save();toast('Aula adicionada');gR();},
-  gDelH(el){const t=gTurma(view.id);t.horario=t.horario.filter(x=>x.id!==el.dataset.h);save();gR();},
-  // chamada
-  gFalta(el){const t=gTurma(view.id),d=view.date,s=gChState(t,d),id=el.dataset.a;s.f[id]=((s.f[id]||0)+1)%(s.n+1);if(!s.f[id])delete s.f[id];
-    if(s.rec){gTouch(t,d);save();}gR();},
-  gSalvarCh(){const t=gTurma(view.id),d=view.date,s=gChState(t,d);t.cham[d]={n:s.n,f:Object.assign({},s.f),sis:false,t:Date.now()};gDraft=null;save();toast('Chamada salva. Falta lançar no sistema.');gR();},
-  gSis(el){const t=gTurma(view.id),r=t.cham[el.dataset.d];if(!r)return;r.sis=Date.now();delete r.alt;save();toast('Marcada como lançada no sistema ✅');gR();},
-  gSisUndo(el){const t=gTurma(view.id),r=t.cham[el.dataset.d];if(!r)return;r.sis=false;save();gR();},
-  gDelCh(){const t=gTurma(view.id),d=view.date;if(!t.cham[d])return;confirmBox('Excluir a chamada de '+fmtDate(d)+'?','Excluir',()=>{snapExcl();delete t.cham[d];save();gR();toast('Chamada excluída');});},
-  // notas
-  gNewAtiv(){gAtivModal(gTurma(view.id),view.bim||1,null);},
+    t.horario.push({id:uid(),dia:+$('#ghDia').value,ini,fim,obs:$('#ghObs').value.trim()});save();toast('Aula adicionada ✓');gR();},
+  gDelH(el){const t=gTurma(view.id);confirmBox('Remover esta aula do horário?','Remover',()=>{t.horario=t.horario.filter(x=>x.id!==el.dataset.h);save();gR();});},
+  gFalta(el){const t=gTurma(view.id),dr=gChDr(t,view.date),id=el.dataset.a;dr.f[id]=((dr.f[id]||0)+1)%(dr.n+1);if(!dr.f[id])delete dr.f[id];gMark();gR();},
+  gLetivo(el){const t=gTurma(view.id),d=el.dataset.d,lt=gLetivo(t,d),sched=gSched(t,d);
+    if(lt&&t.cham[d]){toast('Exclua o registro de chamada deste dia antes');return;}
+    if(gDirty()){toast('Salve ou descarte as alterações primeiro');return;}
+    if(lt){if(sched)t.dias[d]='N';else delete t.dias[d];}else{if(sched)delete t.dias[d];else t.dias[d]='L';}
+    gDr=null;save();gR();toast(lt?'Dia marcado como não letivo':'Dia letivo ✓');},
+  gSis(el){if(gDirty()){toast('Salve a chamada antes de confirmar o lançamento');return;}const t=gTurma(view.id),d=el.dataset.d;let r=t.cham[d];
+    if(!r)r=t.cham[d]={n:0,f:{},sem:true,t:Date.now(),sis:false};r.sis=Date.now();delete r.alt;gDr=null;save();toast('Marcada como lançada no sistema ✅');gR();},
+  gSisUndo(el){const t=gTurma(view.id),d=el.dataset.d,r=t.cham[d];if(!r)return;if(r.sem)delete t.cham[d];else r.sis=false;gDr=null;save();gR();},
+  gDelCh(){const t=gTurma(view.id),d=view.date;if(!t.cham[d])return;confirmBox('Excluir o registro de chamada de '+fmtDate(d)+'?','Excluir',()=>{snapExcl();delete t.cham[d];gDr=null;save();gR();toast('Registro excluído');});},
+  gNewAtiv(){if(gDirty()){toast('Salve as recuperações antes');return;}gAtivModal(gTurma(view.id),view.bim||1,null);},
   gOpenAtiv(el){nav('gA',{id:view.id,bim:view.bim,ativ:el.dataset.id});},
-  gEditAtiv(){const t=gTurma(view.id);gAtivModal(t,view.bim,t.ativ.find(x=>x.id===view.ativ));},
-  // planejamento
+  gEditAtiv(){if(gDirty()){toast('Salve as notas antes de editar a avaliação');return;}const t=gTurma(view.id);gAtivModal(t,view.bim,t.ativ.find(x=>x.id===view.ativ));},
+  gOvr(el){if(gDirty()){toast('Salve as recuperações antes de alterar a nota');return;}const t=gTurma(view.id);gOvrModal(t,el.dataset.a,el.dataset.b==='f'?'f':+el.dataset.b);},
   gOpenP(){const d=$('#gpDate').value;if(!d){toast('Escolha a data');return;}nav('gPd',{id:view.id,date:d});},
-  gCopyP(){const t=gTurma(view.id),r=gPlanRec(t,view.date,true);const run=()=>{r.d=r.p;save();gR();toast('Copiado');};if(r.d&&r.d.trim())confirmBox('O diário desta data já tem texto. Substituir pelo planejado?','Substituir',run);else run();},
-  gAnxDel(el){const t=gTurma(view.id),r=gPlanRec(t,view.date),k=el.dataset.k;if(!r)return;confirmBox('Remover este anexo?','Remover',()=>{r[k+'a']=r[k+'a'].filter(x=>x.id!==el.dataset.i);idbDel(el.dataset.i);save();gR();});},
+  gCopyP(){const t=gTurma(view.id),dr=gPlDr(t,view.date);const run=()=>{dr.dd=dr.p;gMark();gR();};if(dr.dd&&dr.dd.trim())confirmBox('O diário desta data já tem texto. Substituir pelo planejado?','Substituir',run);else run();},
+  gAnxDel(el){const t=gTurma(view.id),dr=gPlDr(t,view.date),k=el.dataset.k,id=el.dataset.i;confirmBox('Remover este anexo?','Remover',()=>{dr[k+'a']=dr[k+'a'].filter(x=>x.id!==id);if(dr.novos.includes(id)){idbDel(id);dr.novos=dr.novos.filter(x=>x!==id);}else dr.rem.push(id);gMark();gR();});},
   async gAnxOpen(el){let rec=null;try{rec=await idbGet(el.dataset.i);}catch(e){}if(!rec){toast('Arquivo não encontrado neste aparelho');return;}
     const url=URL.createObjectURL(rec.blob),img=(rec.tipo||'').indexOf('image')===0;
     const m=modal('<h2>'+esc(rec.nome)+'</h2>'+(img?'<img src="'+url+'" style="width:100%;border-radius:.6rem;margin-bottom:.8rem" alt="">':'')+'<div class="btns"><a class="btn" href="'+url+'" target="_blank" rel="noopener">Abrir</a><button class="btn2" data-x="sh">Compartilhar</button></div><button class="btn2" data-x="ok">Fechar</button>');
     m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(x==='ok'){m.remove();setTimeout(()=>URL.revokeObjectURL(url),500);}
       if(x==='sh'){try{const f=new File([rec.blob],rec.nome,{type:rec.tipo});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast('Use Abrir');}catch(er){}}});},
-  // calendário
   gCalNav(el){const hoje=todayStr(),ym=view.ym||hoje.slice(0,7);let [Y,M]=ym.split('-').map(Number);M+=+el.dataset.n;if(M<1){M=12;Y--;}if(M>12){M=1;Y++;}view.ym=Y+'-'+String(M).padStart(2,'0');gR();},
   gCalDay(el){const d=el.dataset.d;if(view.name!=='gCal'){nav('gCal',{ym:d.slice(0,7),sel:d});return;}view.sel=d;view.ym=d.slice(0,7);gR();},
-  gAddEv(){const tit=$('#geTit').value.trim();if(!tit){toast('Digite o título do evento');return;}GD().eventos.push({id:uid(),data:view.sel||todayStr(),titulo:tit,turmaId:$('#geTur').value||''});save();toast('Evento adicionado');gR();},
-  gDelEv(el){const g=GD();g.eventos=g.eventos.filter(e=>e.id!==el.dataset.e);save();gR();}
+  gAddEv(){const tit=$('#geTit').value.trim();if(!tit){toast('Digite o título do evento');return;}GD().eventos.push({id:uid(),data:view.sel||todayStr(),titulo:tit,turmaId:$('#geTur').value||''});save();toast('Evento salvo ✓');gR();},
+  gDelEv(el){const id=el.dataset.e;confirmBox('Remover este evento do calendário?','Remover',()=>{const g=GD();g.eventos=g.eventos.filter(e=>e.id!==id);save();gR();});}
 });
 function gAddNomes(t,lista){let n=0;const have=new Set(t.alunos.map(a=>a.nome.trim().toLowerCase()));
   lista.forEach(s=>{s=String(s||'').trim();if(!s)return;const k=s.toLowerCase();if(have.has(k))return;have.add(k);t.alunos.push({id:uid(),nome:s});n++;});return n;}
-function gTouch(t,d){const r=t.cham[d];if(r&&r.sis){r.sis=false;r.alt=Date.now();toast('Chamada alterada: lance de novo no sistema');}}
-// ---- campos (change / input) ----
+const GV={g:vG,gT:vGT,gC:vGC,gAl:vGAl,gH:vGH,gS:vGS,gCh:vGCh,gF:vGF,gN:vGN,gA:vGA,gB:vGB,gP:vGP,gPd:vGPd,gCal:vGCal};
+// ---- campos ----
+function gRecPrev(el,t){const blk=el.closest('.gBlk'),big=blk&&blk.querySelector('.gBig');if(!big)return;const r=gBim(t,el.dataset.a,gDr.b,gDr.v[el.dataset.a]);big.textContent=gF(r.fin)+(r.alt?' ✎':'');big.className='gBig '+gCls(r.fin,t.M)+gAltTag(r);}
+function gNotaCtx(el){const t=view.id?gTurma(view.id):null;if(!t)return null;const a=t.ativ.find(x=>x.id===view.ativ);if(!a)return null;const pt=a.partes&&a.partes.length;return{t,a,pt,mx:pt?+a.partes[+el.dataset.i].max:+a.max};}
+function gSetNota(dr,a,aid,i,n){if(a.partes&&a.partes.length){if(!Array.isArray(dr.v[aid]))dr.v[aid]=a.partes.map(()=>null);dr.v[aid][+i]=n;}else dr.v[aid]=n;}
 document.addEventListener('DOMContentLoaded',()=>{
   const app=$('#app');
+  app.addEventListener('input',e=>{const el=e.target,g=el.dataset&&el.dataset.g;if(!g)return;const t=view.id?gTurma(view.id):null;if(!t)return;
+    if(g==='plT'&&gDr&&gDr.kind==='plan'){gDr[el.dataset.k==='p'?'p':'dd']=el.value;gMark();}
+    else if(g==='chDiario'&&gDr&&gDr.kind==='ch'){gDr.diario=el.value;gMark();}
+    else if(g==='nota'&&gDr&&gDr.kind==='nota'){const c=gNotaCtx(el);if(!c)return;const v=el.value.trim(),n=v===''?null:gNum(v);if(v!==''&&(n==null||n<0||n>c.mx+1e-9))return;
+      gSetNota(gDr,c.a,el.dataset.a,el.dataset.i,n);gMark();const tt=document.getElementById('gt_'+el.dataset.a);if(tt)tt.textContent=gF(gDrTot(c.a,gDr.v[el.dataset.a]));}
+    else if(g==='comp'&&gDr&&gDr.kind==='rec'){const v=el.value.trim(),n=v===''?null:gNum(v);if(v!==''&&(n==null||n<0||n>t.V+1e-9))return;gDr.v[el.dataset.a]=n;gMark();gRecPrev(el,t);}});
   app.addEventListener('change',async e=>{const el=e.target,g=el.dataset&&el.dataset.g;if(!g)return;const t=view.id?gTurma(view.id):null;
-    if(g==='chDate'){if(el.value){view.date=el.value;gDraft=null;gR();}return;}
-    if(g==='chN'&&t){const s=gChState(t,view.date),n=+el.value;if(s.rec){s.rec.n=n;for(const id in s.rec.f)if(s.rec.f[id]>n)s.rec.f[id]=n;gTouch(t,view.date);save();}else gDraft.n=Math.min(n,5),Object.keys(gDraft.f).forEach(id=>{if(gDraft.f[id]>n)gDraft.f[id]=n;});gR();return;}
-    if(g==='gBim'){view.bim=el.value==='f'?'f':+el.value;gR();return;}
-    if(g==='comp'&&t){const aid=el.dataset.a,b=+el.dataset.b,v=el.value.trim(),n=v===''?null:gNum(v);
-      if(v!==''&&(n==null||n<0||n>t.V+1e-9)){toast(n==null?'Digite um número':'Máximo: '+gF(t.V));gR();return;}
-      t.comp[aid]=t.comp[aid]||{};if(n==null)delete t.comp[aid][b];else t.comp[aid][b]=n;save();gR();return;}
-    if(g==='nota'&&t){const a=t.ativ.find(x=>x.id===view.ativ);if(!a)return;const aid=el.dataset.a,i=el.dataset.i,pt=a.partes&&a.partes.length,v=el.value.trim(),n=v===''?null:gNum(v);
-      const mx=pt?+a.partes[+i].max:+a.max;
-      if(v!==''&&(n==null||n<0||n>mx+1e-9)){toast(n==null?'Digite um número':'Máximo: '+gF(mx));const cur=t.notas[aid]&&t.notas[aid][a.id],c=pt?(Array.isArray(cur)?cur[+i]:null):cur;el.value=c==null?'':gF(c);return;}
-      t.notas[aid]=t.notas[aid]||{};
-      if(pt){const arr=Array.isArray(t.notas[aid][a.id])?t.notas[aid][a.id]:a.partes.map(()=>null);arr[+i]=n;t.notas[aid][a.id]=arr;}else t.notas[aid][a.id]=n;
-      save();el.value=n==null?'':gF(n);const tt=document.getElementById('gt_'+aid);if(tt)tt.textContent=gF(gAtivNota(t,aid,a));return;}
-    if(g==='plT'&&t){const r=gPlanRec(t,view.date,true);r[el.dataset.k]=el.value;gFlush();save();return;}
-    if(g==='chDiario'&&t){const r=gPlanRec(t,view.date,true);r.d=el.value;save();return;}
-    if(g==='file'&&t){const k=el.dataset.k,files=Array.from(el.files||[]);el.value='';if(!files.length)return;const r=gPlanRec(t,view.date,true);let ok=0;
+    if(g==='chDate'){const v=el.value;gGuard(()=>{if(v){view.date=v;gR();}},()=>gR());return;}
+    if(g==='chN'&&t&&gDr&&gDr.kind==='ch'){const n=+el.value;gDr.n=n;for(const id in gDr.f)if(gDr.f[id]>n)gDr.f[id]=n;gMark();gR();return;}
+    if(g==='gBim'){const v=el.value==='f'?'f':+el.value;gGuard(()=>{view.bim=v;gR();},()=>gR());return;}
+    if(g==='bolA'){view.fa=el.value;gR();return;}
+    if(g==='bolB'){view.fb=el.value;gR();return;}
+    if(g==='nota'&&gDr&&gDr.kind==='nota'){const c=gNotaCtx(el);if(!c)return;const v=el.value.trim(),n=v===''?null:gNum(v);
+      if(v!==''&&(n==null||n<0||n>c.mx+1e-9)){toast(n==null?'Digite um número':'Máximo: '+gF(c.mx));const cur=gDr.v[el.dataset.a],x=c.pt?(Array.isArray(cur)?cur[+el.dataset.i]:null):cur;el.value=x==null?'':gF(x);return;}
+      gSetNota(gDr,c.a,el.dataset.a,el.dataset.i,n);gMark();el.value=n==null?'':gF(n);return;}
+    if(g==='comp'&&t&&gDr&&gDr.kind==='rec'){const v=el.value.trim(),n=v===''?null:gNum(v);
+      if(v!==''&&(n==null||n<0||n>t.V+1e-9)){toast(n==null?'Digite um número':'Máximo: '+gF(t.V));const x=gDr.v[el.dataset.a];el.value=x==null?'':gF(x);return;}
+      gDr.v[el.dataset.a]=n;gMark();gRecPrev(el,t);return;}
+    if(g==='file'&&t&&gDr&&gDr.kind==='plan'){const k=el.dataset.k,files=Array.from(el.files||[]);el.value='';if(!files.length)return;let ok=0;
       for(const f of files){try{let blob=f,tipo=f.type||'';
         if(tipo.indexOf('image/')===0){blob=await gImgBlob(f);tipo='image/jpeg';}
         else if(tipo!=='application/pdf'&&!/\.pdf$/i.test(f.name)){toast('Só imagem ou PDF');continue;}else tipo='application/pdf';
-        const id=uid();await idbPut(id,{blob,nome:f.name||'anexo',tipo});r[k+'a'].push({id,nome:f.name||'anexo',tipo,tam:blob.size});ok++;}
+        const id=uid();await idbPut(id,{blob,nome:f.name||'anexo',tipo});gDr[k+'a'].push({id,nome:f.name||'anexo',tipo,tam:blob.size});gDr.novos.push(id);ok++;}
         catch(er){toast('Não consegui guardar o arquivo');}}
-      if(ok){save();toast(ok+' anexo(s) guardado(s)');}gR();return;}
+      if(ok){gMark();toast(ok+' anexo(s) adicionado(s). Toque em Salvar.');}gR();return;}
   });
-  app.addEventListener('input',e=>{const el=e.target,g=el.dataset&&el.dataset.g,t=view.id?gTurma(view.id):null;
-    if(g==='plT'&&t){const r=gPlanRec(t,view.date,true);r[el.dataset.k]=el.value;gSaveSoon();}
-    if(g==='chDiario'&&t){const r=gPlanRec(t,view.date,true);r.d=el.value;gSaveSoon();}});
+  setInterval(()=>{try{gAlertRender();}catch(e){}},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{gAlertRender();}catch(e){}}});
   setTimeout(()=>{const p=gPend();if(p.length&&!document.querySelector('.modal')){const m=modal('<h2>Chamada não lançada</h2><p>'+(p.length===1?'Você tem 1 chamada ainda não lançada no sistema: '+esc(p[0].t.nome)+' · '+gDm(p[0].d)+'.':'Você tem '+p.length+' chamadas ainda não lançadas no sistema.')+'</p><div class="btns"><button class="btn2" data-x="no">Depois</button><button class="btn" data-x="ok">Abrir</button></div>');
     m.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;m.remove();if(x==='ok')gOpenPend();});}},600);
 });
