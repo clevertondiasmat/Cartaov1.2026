@@ -357,6 +357,8 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 
+button.gBx.ok{border:2.5px solid #16A34A}button.gBx.pd{border:2.5px solid #DC2626}
+
 .lbl{font-size:.85rem;font-weight:600;margin:.8rem 0 .2rem}
 .gCores{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:.3rem 0 .8rem;justify-items:center}
 button.gCor{width:2.5rem;height:2.5rem;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid transparent;position:relative}
@@ -826,7 +828,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade em tabela por ordem de horário, cor da turma · 21/12 (v19)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: grade com borda verde/vermelha da chamada · 21/12 (v20)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2122,12 +2124,12 @@ function gGridHtml(){const g=GD(),hoje=todayStr(),mon=view.sem||gMonday(hoje),us
   dias.forEach((d,ci)=>{const dt=gAddDias(mon,d-1),hj=dt===hoje;if(hj)body+='<div class="gHj" style="grid-column:'+(ci+1)+';grid-row:1 / -1"></div>';
     for(let i=0;i<P;i++){const L=dd.aulas.filter(o=>o.d===d&&o.k===i),r=rows[i];
       if(!L.length){body+='<button class="gLv'+(hj?' lvh':'')+'" style="grid-column:'+(ci+1)+';grid-row:'+(i+2)+'" data-act="gAddAula" data-dow="'+d+'" data-lin="'+r.id+'" aria-label="Adicionar aula">livre<small>'+esc(gRotulo(g,i))+'</small></button>';continue;}
-      body+='<div class="gSl" style="grid-column:'+(ci+1)+';grid-row:'+(i+2)+'">'+L.map(o=>{const t=o.t,lt=gLetivo(t,dt),rc=t.cham[dt],s=!lt?'':(rc&&rc.sis)?'✅':(gDue(t,dt)?'⚠':'');
-        return '<button class="gBx'+(lt?'':' off')+'" style="--cr:'+gCorT(t)+'" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b><i class="dtc"></i>'+esc(gNomeG(t))+'</b><small>'+(lt?gHM(o.a)+'–'+gHM(o.b):'não letivo')+'</small>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+(s?'<em>'+s+'</em>':'')+'</button>';}).join('')+'</div>';}
+      body+='<div class="gSl" style="grid-column:'+(ci+1)+';grid-row:'+(i+2)+'">'+L.map(o=>{const t=o.t,lt=gLetivo(t,dt),rc=t.cham[dt],s=!lt?'':(rc&&rc.sis)?' ok':(gDue(t,dt)?' pd':'');
+        return '<button class="gBx'+(lt?'':' off')+s+'" style="--cr:'+gCorT(t)+'" data-act="gGoAu" data-id="'+t.id+'" data-d="'+dt+'"><b><i class="dtc"></i>'+esc(gNomeG(t))+'</b><small>'+(lt?gHM(o.a)+'–'+gHM(o.b):'não letivo')+'</small>'+(t.disc?'<span class="dc">'+esc(t.disc)+'</span>':'')+'</button>';}).join('')+'</div>';}
     head+='<div class="gDh'+(hj?' hj':'')+'" style="grid-column:'+(ci+1)+';grid-row:1">'+G_DIAS[d].slice(0,3)+'<small>'+gDm(dt)+'</small>'+(hj?'<u>HOJE</u>':'')+'</div>';});
   h+='<div class="gMx" style="grid-template-columns:repeat('+nc+',minmax(0,1fr));grid-template-rows:auto repeat('+P+',4.1rem)">'+body+head+'</div>';
   h+='<button class="btn2" data-act="gLinEd">Editar grade</button>';
-  return h+'<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. Toque em “livre” para adicionar uma aula e escolher o início e o fim. ✅ lançada no sistema · ⚠ pendente. Aula sem horário de fim conta 50 min.</p>';}
+  return h+'<p class="muted tight">Toque numa aula para abrir chamada, planejamento e o resto daquele dia. Toque em “livre” para adicionar uma aula e escolher o início e o fim. Borda verde: chamada lançada no sistema · borda vermelha: ainda não lançada. Aula sem horário de fim conta 50 min.</p>';}
 function gCoresHtml(sel){return '<div class="gCores" id="gcCores">'+G_PAL.map(c=>'<button type="button" class="gCor'+(c===sel?' on':'')+'" style="--c:'+c+'" data-act="gPickCor" data-cor="'+c+'" aria-label="Cor '+c+'"></button>').join('')+'</div><input type="hidden" id="gcCor" value="'+sel+'">';}
 function vGS(){return gTop('Horário da semana','g')+gGridHtml();}
 function vGAu(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,lt=gLetivo(t,d),r=t.cham[d],pr=t.plan[d],hs=t.horario.filter(x=>x.dia===gDow(d)).sort((a,b)=>a.ini.localeCompare(b.ini));
