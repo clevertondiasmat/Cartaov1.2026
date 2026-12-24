@@ -357,6 +357,13 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 
+.pie.cheia{display:block;width:100%;max-width:24rem;margin:.4rem auto}.pieSombra{fill:#cbd0d8}
+.pleg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .8rem;margin:.4rem 0 .9rem}.pleg2>*{display:flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:0 .2rem;border:0;background:none;color:var(--fg);font:inherit;text-align:left;border-radius:.5rem}.pleg2>.on{background:var(--ln)}.pleg2 i{width:1rem;height:1rem;border-radius:.3rem;flex:none}.pleg2 b{font-size:.92rem;white-space:nowrap}.pleg2 span{margin-left:auto;font-size:.78rem;color:var(--mut);white-space:nowrap}
+.fxb>button{min-width:0;padding:.2rem 0;border:0;background:none;box-shadow:none;color:var(--fg);font:inherit;text-align:center;border-radius:.6rem}.fxb>button.on{background:var(--ln)}
+.fxl{border:1.5px solid;border-radius:1rem;padding:.3rem .85rem .5rem;margin:.6rem 0}.fxl>p{margin:.5rem 0}.fxl>div{display:flex;justify-content:space-between;gap:.6rem;padding:.45rem 0;border-top:1px solid var(--ln);font-size:.88rem}
+.alRow{cursor:pointer}.alq{border:1px solid var(--ln);border-radius:.9rem;padding:0 .7rem .6rem;margin:.2rem 0 .7rem}.alq>p{margin:.6rem 0 .4rem}.alq>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.qp{display:block;border:1.5px solid;border-radius:.6rem;padding:.3rem .5rem}.qp b{display:block}.qp small{display:block;font-size:.72rem;color:var(--mut)}.qok{border-color:#2e9e57}.qno{border-color:#d64545}
+.kpis.mv button.kpi{font:inherit;color:var(--fg);cursor:pointer;box-shadow:none}.kpis.mv button.kpi.on{outline:2.5px solid var(--navy2)}
+.mvl>div{padding:.55rem .9rem;border-bottom:1px solid var(--ln)}.mvl p{margin:.3rem 0 0;font-size:.82rem}.fxt{display:inline-block;border:1.5px solid;border-radius:.5rem;padding:0 .35rem;white-space:nowrap}
 .pie.donut{display:block;width:min(100%,15rem);margin:.4rem auto .8rem}
 .pleg{margin:0 0 .8rem}.pleg>div{display:flex;align-items:center;gap:.6rem;padding:.55rem .1rem;border-bottom:1px solid var(--ln)}.pleg i{width:.9rem;height:.9rem;border-radius:.25rem;flex:none}.pleg span{flex:1;font-weight:700}.pleg small{color:var(--mut)}.pleg b{min-width:3rem;text-align:right;font-variant-numeric:tabular-nums}
 .fxb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.6rem 0 .4rem}.fxb>div{text-align:center}.fxc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:13rem;border-bottom:1.5px solid var(--ln)}.fxc b{font-size:1.05rem}.fxc i{display:block;width:78%;border-radius:.45rem .45rem 0 0}.fxb small{display:block;font-size:.72rem;color:var(--mut);margin-top:.3rem}
@@ -900,7 +907,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: novos gráficos, média acumulada e PDF da comparação · 24/12 (v29)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: pizza nova, alunos por faixa e gráfico por descritor · 24/12 (v30)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1048,7 +1055,7 @@ function vSum(){
   const rows=la.map(a=>{const r=av.res[a.id];if(!r)return{a,k:'pend'};if(r.st==='faltou')return{a,k:'faltou'};const s=score(av,r);return{a,k:'ok',ok:s.ok,tot:s.tot,b:s.tot?bandOf(s.ok,s.tot):null};});
   const done=rows.filter(x=>x.k==='ok'&&x.b);
   const parts=['r','o','y','g'].map(k=>({k,c:done.filter(x=>x.b===k).length,color:BANDS[k][0],label:BANDS[k][1]}));
-  if(full)h+='<p class="secH">Alunos por faixa de acerto</p><section>'+pieSvg(parts)+pieLegend(parts)+faixaBars(parts)+'</section>';
+  if(full)h+='<p class="secH">Alunos por faixa de acerto</p><section>'+pieSvg(parts)+pieLegend(parts,true)+faixaBars(parts,done)+'</section>';
   if(full)h+='<p class="secH">Distribuição de notas</p><section>'+histBloco([{label:av.nome,list:notasLista(av,t),E:escalaOf(av)}])+'</section>'+mapaAval(av,t);
   // barras por questão
   const qf=view.qf||'',qo=view.qo||'num',qdesc=i=>normDesc(av.desc[i]);
@@ -1072,13 +1079,14 @@ function vSum(){
     if(view.qopen===i)h+=qDetail(av,st,o,i,L);});
   h+='</section>'+(full?'<p class="secH">Linha de acertos por questão</p><section>'+lineSvg(av,st)+'</section>':'');
   // lista por aluno
-  const ord=view.ord==='nome'?'nome':'nota';
+  const ord=view.ord==='nota'?'nota':'nome';
   const af=view.af||'',okF=x=>!af||af===x.b;
   const ok=rows.filter(x=>x.k==='ok'&&okF(x)).sort((a,b)=>ord==='nome'?a.a.nome.localeCompare(b.a.nome,'pt-BR'):(b.ok/(b.tot||1))-(a.ok/(a.tot||1))||a.a.nome.localeCompare(b.a.nome,'pt-BR'));
   const rest=rows.filter(x=>x.k!=='ok'&&(!af||af===x.k)).sort((a,b)=>a.a.nome.localeCompare(b.a.nome,'pt-BR'));
   h+='<section><div class="hd"><h2>Acertos por aluno</h2><button class="sm" data-act="ord">Ordem: '+(ord==='nota'?'maior nota':'nome')+'</button></div>'+fsel('af','Mostrar',[['','Todos'],['r','Faixa vermelha'],['o','Faixa laranja'],['y','Faixa amarela'],['g','Faixa verde'],['faltou','Só quem faltou'],['pend','Só pendentes']],af)+buscaHtml();
+  h+='<p class="muted tight">Toque num aluno para ver o que acertou e errou.</p>';
   ok.forEach(x=>{const p=x.tot?pct(x.ok,x.tot):0,c=x.b?BANDG[x.b]:'#999';
-    h+='<div class="al2" data-nm="'+esc(x.a.nome.toLowerCase())+'"><span class="an">'+esc(x.a.nome)+(x.a.saiu?' <small class="muted">(saiu da turma)</small>':'')+'</span><span class="ab"><span style="width:'+p+'%;background:'+c+'"></span></span><span class="av"><b>'+x.ok+'</b> de '+x.tot+' · <b>'+p+'%</b></span></div>';});
+    h+='<div class="al2 click alRow" data-act="alq" data-id="'+x.a.id+'" aria-expanded="'+(view.alq===x.a.id)+'" data-nm="'+esc(x.a.nome.toLowerCase())+'"><span class="an">'+esc(x.a.nome)+(x.a.saiu?' <small class="muted">(saiu da turma)</small>':'')+'</span><span class="ab"><span style="width:'+p+'%;background:'+c+'"></span></span><span class="av"><b>'+x.ok+'</b> de '+x.tot+' · <b>'+p+'%</b></span></div>';if(view.alq===x.a.id)h+=alunoQs(av,x.a.id);});
   rest.forEach(x=>{h+='<div class="al2 muted" data-nm="'+esc(x.a.nome.toLowerCase())+'"><span class="an">'+esc(x.a.nome)+(x.a.saiu?' (saiu da turma)':'')+'</span><span class="ab"></span><span class="av">'+(x.k==='faltou'?'faltou':'pendente')+'</span></div>';});
   h+='</section>';
   // alternativas marcadas em cada questão (barras 100% empilhadas)
@@ -1590,11 +1598,12 @@ function vAnT(){
   if(P==='turma'){
   h+='<p class="secH">Resumo da turma</p><section>'+'<div class="kpis c4"><div class="kpi"><b>'+t.alunos.length+'</b><span>alunos</span></div><div class="kpi"><b>'+A.evs.length+((periodo.de||periodo.ate)?' de '+A.todas.length:'')+'</b><span>avaliações</span></div><div class="kpi"><b>'+pct(sok,stot)+'%</b><span>acerto geral</span></div><div class="kpi"><b>'+pct(falt,falt+part)+'%</b><span>faltas</span></div></div><p class="muted">Acertos: <b>'+sok+'/'+stot+'</b> no período.</p>'+(full?'<button class="btn2" data-act="csvAn" style="margin:0">'+ico('download')+'Exportar análise da turma (CSV)</button>':'')+'</section>';
   h+=compHtml(t);
-  if(full)h+=notasHtml(t,A);
+  
   }
   if(P==='mapa')h+=mapaHtml(t,A);
   if(P==='notas')h+=notasHtml(t,A);
   if(P==='desc'){
+  h+=descSecao(A);
   // descritores
   const ds=view.dsort||'menor',sem=(a,b)=>(a.nome===SEMD)-(b.nome===SEMD);
   const eixRows=EIXOS.map(e=>{const L=A.D.filter(d=>(eixoOf(d.nome)||{}).k===e.k);return{k:e.k,nome:e.nome,r:'D'+e.a+'–D'+e.b,ok:L.reduce((a,d)=>a+d.ok,0),tot:L.reduce((a,d)=>a+d.tot,0),n:L.length};}).filter(x=>x.n);
@@ -1636,8 +1645,7 @@ function vAnT(){
 function descDetail(A,d,full){
   const lab=A.evs.map((e,i)=>String(i+1)),v=A.evs.map((e,i)=>d.ev[i]?d.ev[i].ok/d.ev[i].tot*100:null);
   let h='<div class="ddetail"><h3>Detalhe do '+esc(d.nome)+'</h3>'+(descInfo(d.nome)?'<p class="dfull">'+esc(descInfo(d.nome).f)+'</p>':'')+'<div class="chips"><span>Média: <b>'+fmtN(d.ok)+' de '+d.tot+'</b> questões ('+pct(d.ok,d.tot)+'%)</span><span>Alunos: '+d.ns+'</span><span>Respostas: '+d.pok+'/'+d.ptot+'</span></div>'+(full?'<p class="muted tight">Média de acertos dos alunos que fizeram cada prova, somada nas provas em que o descritor apareceu.</p>':'');
-  const mDesc=d.tot?d.ok/d.tot*100:null,nLab=lab.length;
-  h+='<p class="ctlLabel">Evolução do descritor (por avaliação)</p>'+lineMulti(lab,[{v:lab.map(()=>mDesc),color:'#6a1b9a',dash:1,w:2.4,dots:'color',val:1,r:3.8,only:nLab-1},{v,color:'#0a2a6b',dots:'band',val:1,w:3}])+'<div class="note"><span style="color:#0a2a6b">━</span> acerto do descritor em cada prova · <span style="color:#6a1b9a">- -</span> média do descritor ('+Math.round(mDesc)+'%, todas as provas em que apareceu)</div>';
+  h+='<p class="ctlLabel">Evolução do descritor (por avaliação)</p>'+descChart(A,d);
   if(full){
     h+='<p class="ctlLabel">Questões que cobrem este descritor</p>'+d.qa.slice().sort((a,b)=>a.ei-b.ei||a.q-b.q).map(q=>bandRow(esc(A.evs[q.ei].nome)+' · Q'+(q.q+1),q.ok,q.n,'')).join('');
     const rk=Object.keys(d.st).map(id=>({id,nome:alunoNome(id),ok:d.st[id].ok,tot:d.st[id].tot})).sort((a,b)=>b.ok/b.tot-a.ok/a.tot||a.nome.localeCompare(b.nome,'pt-BR'));
@@ -2636,11 +2644,14 @@ function vCmp(){
       h+='<div class="cmpAl"><span>'+esc(a.nome)+' <small class="muted">'+a.p+'%</small></span>'+m+'</div>';});
     h+='</div>';}
   const same=L.filter(d=>d.t.id===L[0].t.id);
-  if(same.length>1&&same.length===L.length){const a=L[0],z=L[L.length-1];let up=0,dn=0,eq=0;z.al.forEach(x=>{const p=a.al.find(y=>y.id===x.id);if(!p)return;const dif=CMPK.indexOf(x.k)-CMPK.indexOf(p.k);dif>0?up++:dif<0?dn++:eq++;});
-    h+='<p class="secH">Mudança de faixa</p><p class="muted tight">De “'+esc(a.av.nome)+'” para “'+esc(z.av.nome)+'” (só quem fez as duas)</p><div class="kpis"><div class="kpi"><b class="cmpUp">'+up+'</b><span>subiram</span></div><div class="kpi"><b>'+eq+'</b><span>ficaram</span></div><div class="kpi"><b class="cmpDn">'+dn+'</b><span>desceram</span></div></div>';}
+  if(same.length>1&&same.length===L.length){const a=L[0],z=L[L.length-1],G={up:[],eq:[],dn:[]};z.al.forEach(x=>{const p=a.al.find(y=>y.id===x.id);if(!p)return;const dif=CMPK.indexOf(x.k)-CMPK.indexOf(p.k);G[dif>0?'up':dif<0?'dn':'eq'].push({p,x});});
+    h+='<p class="secH">Mudança de faixa</p><p class="muted tight">De “'+esc(a.av.nome)+'” para “'+esc(z.av.nome)+'” (só quem fez as duas). Toque para ver os alunos.</p><div class="kpis mv">'+[['up','subiram','cmpUp'],['eq','ficaram',''],['dn','desceram','cmpDn']].map(m=>'<button class="kpi'+(CMP.mv===m[0]?' on':'')+'" data-act="cmpMv" data-m="'+m[0]+'" aria-pressed="'+(CMP.mv===m[0])+'"><b class="'+m[2]+'">'+G[m[0]].length+'</b><span>'+m[1]+'</span></button>').join('')+'</div>';
+    if(CMP.mv){const l=G[CMP.mv].sort((u,v)=>u.x.nome.localeCompare(v.x.nome,'pt-BR')),tg=o=>'<span class="fxt" style="border-color:'+BANDG[o.k]+'">'+BANDS[o.k][1]+' <small>('+o.p+'%)</small></span>';
+      h+='<div class="mvl">'+(l.length?l.map(o=>'<div><b>'+esc(o.x.nome)+'</b><p>estava '+tg(o.p)+' → está '+tg(o.x)+'</p></div>').join(''):'<p class="muted">Nenhum aluno.</p>')+'</div>';}}
   return h;}
 function cmpRender(){const y=window.scrollY,e=document.getElementById('cmpSc'),x=e?e.scrollLeft:0;render();const n=document.getElementById('cmpSc');if(n)n.scrollLeft=x;window.scrollTo(0,y);}
 Object.assign(acts,{
+  cmpMv(el){CMP.mv=CMP.mv===el.dataset.m?null:el.dataset.m;cmpRender();},
   temaModo(el){try{localStorage.setItem(KEY_MODO,el.dataset.id);}catch(e){}applyModo();cmpRender();},
   cmpGo(el){if(view.name!==el.dataset.id)nav(el.dataset.id);},
   cmpAv(el){const id=el.dataset.id;if(CMP.ids.has(id)){if(CMP.ids.size<2){toast('Deixe pelo menos uma avaliação');return;}CMP.ids.delete(id);}else CMP.ids.add(id);cmpRender();},
@@ -2859,6 +2870,51 @@ async function cmpPdfRun(land){const L=CMP.L;if(!L||!L.length||bolBusy)return;bo
   finally{bolBusy=false;}}
 acts.cmpPdf=function(){const m=modal('<h2>Exportar em PDF</h2><p class="muted">Escolha a posição da folha.</p><div class="btns col"><button class="btn" data-x="v">Vertical (em pé)</button><button class="btn" data-x="p">Paisagem (deitada)</button><button class="btn2" data-x="ok">Cancelar</button></div>');
   m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;m.remove();if(x.dataset.x!=='ok')cmpPdfRun(x.dataset.x==='p');});};
+
+/* ===== v30: pizza, faixas clicáveis, questões por aluno, gráfico por descritor ===== */
+const PIEC={r:'#c5504b',o:'#d8833a',y:'#e9b244',g:'#529a5e'};
+pieSvg=function(parts){const tot=parts.reduce((a,p)=>a+p.c,0);if(!tot)return '';
+  const cx=180,cy=140,r=104,live=['r','o','y','g'].map(k=>parts.find(p=>p.k===k)).filter(p=>p&&p.c>0),P=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)],F=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
+  let s='<svg viewBox="0 0 360 290" class="pie cheia" role="img" aria-label="Alunos por faixa de acerto: '+live.map(p=>p.label+', '+p.c).join('; ')+'"><circle class="pieSombra" cx="'+cx+'" cy="'+(cy+8)+'" r="'+(r+1)+'"/>',a0=-Math.PI/2;
+  const L=[];
+  live.forEach(p=>{const a1=a0+p.c/tot*2*Math.PI,m=(a0+a1)/2;
+    if(live.length===1)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+PIEC[p.k]+'" stroke="#fff" stroke-width="3"/>';
+    else s+='<path d="M'+cx+' '+cy+' L'+F(P(r,a0))+' A'+r+' '+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+F(P(r,a1))+' Z" fill="'+PIEC[p.k]+'" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>';
+    const c=Math.cos(m),q=P(r+28,m);L.push({p,m,x:q[0],y:q[1],an:c>.3?'start':c<-.3?'end':'middle'});a0=a1;});
+  [L.filter(l=>Math.cos(l.m)>=0),L.filter(l=>Math.cos(l.m)<0)].forEach(side=>{side.sort((a,b)=>a.y-b.y);for(let i=1;i<side.length;i++)if(side[i].y-side[i-1].y<22)side[i].y=side[i-1].y+22;});
+  L.forEach(l=>{const a=P(r+3,l.m),b=P(r+15,l.m),ty=Math.max(18,Math.min(284,l.y+(Math.sin(l.m)>.8?10:Math.sin(l.m)<-.8?0:6)));
+    s+='<path d="M'+F(a)+' L'+F(b)+'" stroke="'+PIEC[l.p.k]+'" stroke-width="2.4" fill="none"/><text x="'+Math.max(26,Math.min(334,l.x)).toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="19" font-weight="800" text-anchor="'+l.an+'" fill="var(--fg)">'+pct(l.p.c,tot)+'%</text>';});
+  return s+'</svg>';};
+pieLegend=function(parts,clic){return '<div class="pleg2">'+['r','o','y','g'].map(k=>parts.find(p=>p.k===k)).filter(Boolean).map(p=>'<'+(clic?'button data-act="fxk" data-k="'+p.k+'" aria-pressed="'+(view.fxk===p.k)+'"'+(view.fxk===p.k?' class="on"':''):'div')+'><i style="background:'+PIEC[p.k]+'"></i><b>'+p.label+'</b><span>'+p.c+(p.c===1?' aluno':' alunos')+'</span></'+(clic?'button':'div')+'>').join('')+'</div>';};
+faixaBars=function(parts,done){const tot=parts.reduce((a,p)=>a+p.c,0);if(!tot)return '';const mx=Math.max(1,...parts.map(p=>p.c));
+  let h='<p class="ctlLabel">Quantidade de alunos em cada faixa</p><p class="muted tight">Toque numa faixa para ver os alunos.</p><div class="fxb">'+['r','o','y','g'].map(k=>parts.find(p=>p.k===k)).filter(Boolean).map(p=>'<button data-act="fxk" data-k="'+p.k+'" aria-label="Faixa '+p.label+': '+p.c+' alunos" aria-pressed="'+(view.fxk===p.k)+'"'+(view.fxk===p.k?' class="on"':'')+'><span class="fxc"><b>'+p.c+'</b><i style="height:'+(p.c?Math.max(2,p.c/mx*100):0).toFixed(1)+'%;background:'+PIEC[p.k]+'"></i></span><small>'+p.label+'</small></button>').join('')+'</div>';
+  if(view.fxk&&done){const l=done.filter(x=>x.b===view.fxk).sort((a,b)=>a.a.nome.localeCompare(b.a.nome,'pt-BR'));
+    h+='<div class="fxl" style="border-color:'+PIEC[view.fxk]+'"><p><b>'+l.length+(l.length===1?' aluno':' alunos')+'</b> · '+BANDS[view.fxk][1]+'</p>'+(l.length?l.map(x=>'<div><span>'+esc(x.a.nome)+'</span><span>'+x.ok+' de '+x.tot+' · <b>'+pct(x.ok,x.tot)+'%</b></span></div>').join(''):'<p class="muted">Nenhum aluno nesta faixa.</p>')+'</div>';}
+  return h;};
+histBloco=function(series){let h='';series.forEach(se=>{const E=se.E,v=se.list.map(x=>x.v).sort((a,b)=>a-b),n=v.length;if(series.length>1)h+='<p class="ctlLabel">'+esc(se.label)+'</p>';if(!n){h+='<p class="muted">Sem notas.</p>';return;}
+    const f=x=>E?fmtNota(x/100*E):Math.round(x)+'%',md=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2;
+    h+='<div class="dst">'+[['média',v.reduce((a,b)=>a+b,0)/n],['mediana',md],['menor',v[0]],['maior',v[n-1]]].map(x=>'<div><b>'+f(x[1])+'</b><span>'+x[0]+'</span></div>').join('')+'</div>';});
+  return h;};
+function alunoQs(av,id){const r=av.res[id];if(!r)return '';const C=[],E=[];
+  for(let q=0;q<av.nq;q++){if(!qOn(av,q))continue;const m=(r.resp||[])[q]||'';(qHit(av,q,m)?C:E).push({q,m,d:normDesc(av.desc[q])});}
+  const li=(l,ok)=>l.length?l.map(x=>'<span class="qp '+(ok?'qok':'qno')+'"><b>Q'+(x.q+1)+'</b><small>'+(ok?(x.m||'–'):(x.m?(x.m.length>1?'dupla':'marcou '+x.m):'branco')+' · certa '+(av.key[x.q]||'–'))+(x.d?' · '+esc(x.d):'')+'</small></span>').join(''):'<p class="muted">Nenhuma.</p>';
+  return '<div class="alq"><p class="ok"><b>✓ Acertou ('+C.length+')</b></p><div>'+li(C,true)+'</div><p class="bad"><b>✗ Errou ('+E.length+')</b></p><div>'+li(E,false)+'</div></div>';}
+function descChart(A,d){const P=[];let so=0,sq=0;
+  A.evs.forEach((av,i)=>{const e=d.ev[i];if(!e||!e.tot)return;const p=e.ok/e.tot*100,q=d.qa.filter(x=>x.ei===i).length,n=A.E[i].n;P.push({i,av,p,antes:sq?so/sq*100:null});so+=n?e.ok/n:0;sq+=q;});
+  if(!P.length)return '<p class="muted">Sem resultados neste descritor.</p>';
+  const atual=d.tot?d.ok/d.tot*100:so/sq*100;
+  let h=lineMulti(P.map(x=>String(x.i+1)),[{v:P.map(()=>atual),color:'#6a1b9a',dash:1,w:2.4,dots:'color',val:1,r:3.8,only:P.length-1},{v:P.map(x=>x.antes),color:'#d35400',w:2.4,dots:'color',r:4},{v:P.map(x=>x.p),color:'#0a2a6b',dots:'band',val:1,w:3}])
+    +'<div class="note"><span style="color:#0a2a6b">━</span> desempenho em cada prova<br><span style="color:#d35400">━</span> média móvel (antes daquela prova)<br><span style="color:#6a1b9a">- -</span> média do descritor (atual, '+Math.round(atual)+'%)</div>';
+  P.forEach(x=>{const df=x.antes==null?null:Math.round(x.p)-Math.round(x.antes);h+='<div class="al2 wrap"><span class="an">'+(x.i+1)+' · '+esc(x.av.nome)+'</span><span></span><span class="av">prova <b>'+Math.round(x.p)+'%</b> · '+(df==null?'<span class="muted">primeira vez</span>':'média antes '+Math.round(x.antes)+'% · '+(df>0?'<b class="ok">▲ +'+df+'</b>':df<0?'<b class="bad">▼ '+df+'</b>':'<span class="muted">= igual</span>'))+'</span></div>';});
+  return h;}
+function descSecao(A){const L=A.D.filter(d=>d.nome!==SEMD).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));if(!L.length)return '';
+  const d=L.find(x=>x.nome===view.gd)||L[0],i=descInfo(d.nome);
+  return '<p class="secH">Evolução × média por descritor</p><section><div class="frow">'+fsel('gd','Descritor',L.map(x=>[x.nome,x.nome+(descInfo(x.nome)?' · '+descInfo(x.nome).s:'')]),d.nome)+'</div>'+(i?'<p class="muted tight">'+esc(i.f)+'</p>':'')+descChart(A,d)+'</section>';}
+Object.assign(acts,{
+  fxk(el){view.fxk=view.fxk===el.dataset.k?null:el.dataset.k;cmpRender();},
+  alq(el){view.alq=view.alq===el.dataset.id?null:el.dataset.id;cmpRender();},
+  ord(){view.ord=view.ord==='nota'?'nome':'nota';cmpRender();}
+});
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
