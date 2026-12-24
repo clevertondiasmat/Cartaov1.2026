@@ -357,6 +357,13 @@ html,body{touch-action:pan-x pan-y}button,a,select,summary,[data-act]{touch-acti
 @media print{#gAlert{display:none!important}}
 html[data-theme="4"][data-area="gestao"]{--mark:#be185d;--acTint:rgba(190,24,93,.13);--dot:linear-gradient(140deg,#be185d,#f9a8d4);--tabOnBg:rgba(190,24,93,.24);--tabOnFg:#f472b6}
 
+.pie.donut{display:block;width:min(100%,15rem);margin:.4rem auto .8rem}
+.pleg{margin:0 0 .8rem}.pleg>div{display:flex;align-items:center;gap:.6rem;padding:.55rem .1rem;border-bottom:1px solid var(--ln)}.pleg i{width:.9rem;height:.9rem;border-radius:.25rem;flex:none}.pleg span{flex:1;font-weight:700}.pleg small{color:var(--mut)}.pleg b{min-width:3rem;text-align:right;font-variant-numeric:tabular-nums}
+.fxb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.6rem 0 .4rem}.fxb>div{text-align:center}.fxc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:13rem;border-bottom:1.5px solid var(--ln)}.fxc b{font-size:1.05rem}.fxc i{display:block;width:78%;border-radius:.45rem .45rem 0 0}.fxb small{display:block;font-size:.72rem;color:var(--mut);margin-top:.3rem}
+.dist{padding:0 .9rem}.dist details{margin:0;border-bottom:1px solid var(--ln)}.dist summary::after{margin-left:.2rem;flex:none}.dist summary{display:flex;align-items:center;gap:.6rem;padding:.6rem 0;list-style:none;cursor:pointer}.dist summary::-webkit-details-marker{display:none}.dl{width:6.2rem;flex:none;font-size:.85rem;font-weight:700}.db{flex:1;min-width:0}.db>span{display:flex;align-items:center;gap:.5rem;margin:.1rem 0}.db em{flex:1;height:1.15rem;background:var(--ln);border-radius:.35rem;overflow:hidden}.db em i{display:block;height:100%;border-radius:.35rem}.db b{width:1.6rem;text-align:right}.dn p{margin:0 0 .6rem;font-size:.85rem}
+.dst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:.3rem 0 .6rem}.dst>div{border:1px solid var(--ln);border-radius:.7rem;text-align:center;padding:.45rem .1rem}.dst b{display:block}.dst span{font-size:.72rem;color:var(--mut)}
+.acum{display:flex;align-items:center;gap:.9rem;margin:.4rem 0 .6rem}.acum>b{font-size:2.4rem;line-height:1}.acum>span{font-size:.85rem}
+.cmpSc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.8rem 0 .4rem;padding-bottom:.4rem}.cmpRow{display:flex;gap:1.1rem}.cmpRow .cmpG{flex:1 0 10rem}.cmpRow .cmpBars{height:21rem;padding-top:1.6rem;gap:3px}.cmpRow button.cmpB{max-width:2.6rem}.cmpRow button.cmpB i{display:block;width:100%;border-radius:.4rem .4rem 0 0;flex:none}.cmpN{display:block;font-size:.9rem;font-weight:800;text-align:center;line-height:1.5;flex:none;color:var(--fg)}
 .gBigT,.gPxBtn{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;font:inherit;cursor:pointer;border-radius:1.1rem;margin:0 0 .6rem}
 .gBigT{background:#1f5f99;color:#fff;border:0;padding:1.2rem 1.1rem}.gPxBtn{background:var(--card);color:var(--fg);border:1.5px solid var(--ln);padding:.8rem 1.1rem}
 .gBigT>span,.gPxBtn>span{flex:1;min-width:0;display:block}.gBigT b{display:block;font-size:1.5rem;line-height:1.2}.gPxBtn b{display:block;font-size:1rem}
@@ -893,7 +900,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: botão Turmas, novo menu da turma e próximos 10 eventos · 23/12 (v28)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Gestão: novos gráficos, média acumulada e PDF da comparação · 24/12 (v29)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1041,7 +1048,7 @@ function vSum(){
   const rows=la.map(a=>{const r=av.res[a.id];if(!r)return{a,k:'pend'};if(r.st==='faltou')return{a,k:'faltou'};const s=score(av,r);return{a,k:'ok',ok:s.ok,tot:s.tot,b:s.tot?bandOf(s.ok,s.tot):null};});
   const done=rows.filter(x=>x.k==='ok'&&x.b);
   const parts=['r','o','y','g'].map(k=>({k,c:done.filter(x=>x.b===k).length,color:BANDS[k][0],label:BANDS[k][1]}));
-  if(full)h+='<p class="secH">Alunos por faixa de acerto</p><section>'+pieSvg(parts)+pieLegend(parts)+'</section>';
+  if(full)h+='<p class="secH">Alunos por faixa de acerto</p><section>'+pieSvg(parts)+pieLegend(parts)+faixaBars(parts)+'</section>';
   if(full)h+='<p class="secH">Distribuição de notas</p><section>'+histBloco([{label:av.nome,list:notasLista(av,t),E:escalaOf(av)}])+'</section>'+mapaAval(av,t);
   // barras por questão
   const qf=view.qf||'',qo=view.qo||'num',qdesc=i=>normDesc(av.desc[i]);
@@ -1300,8 +1307,8 @@ function pdfFromJpegs(pages){
   const N=pages.length;push('%PDF-1.4\n');
   obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
   obj(2,'<< /Type /Pages /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
-  pages.forEach((p,i)=>{const pid=3+3*i,cid=4+3*i,iid=5+3*i,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
-    obj(pid,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+iid+' 0 R >> >> /Contents '+cid+' 0 R >>');
+  pages.forEach((p,i)=>{const pid=3+3*i,cid=4+3*i,iid=5+3*i,cs=p.w>p.h?'q 841.89 0 0 595.28 0 0 cm /Im0 Do Q':'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(pid,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+(p.w>p.h?'841.89 595.28':'595.28 841.89')+'] /Resources << /XObject << /Im0 '+iid+' 0 R >> >> /Contents '+cid+' 0 R >>');
     obj(cid,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
     offs[iid]=len;push(iid+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.data.length+' >>\nstream\n');push(p.data);push('\nendstream\nendobj\n');});
   const xr=len;let x='xref\n0 '+(3*N+3)+'\n0000000000 65535 f \n';for(let id=1;id<=3*N+2;id++)x+=String(offs[id]).padStart(10,'0')+' 00000 n \n';
@@ -1480,7 +1487,7 @@ function syncComp(i){fitCar(i);
   const d=document.getElementById('compDots');
   if(d&&d.children)Array.from(d.children).forEach((el,j)=>el.classList.toggle('on',j===i));}
 function vAn(){
-  const cards=[['turma','Por turma','Resumo, comparação entre avaliações e questões mais difíceis','users'],['aluno','Por aluno','Desempenho de cada aluno, em atenção e em queda','eye'],['aval','Por avaliação','Números, faixas, questões e alternativas de uma prova','file'],['desc','Por descritor','Acerto em cada habilidade, do mais fraco ao mais forte','chart']];
+  const cards=[['turma','Por turma','Resumo, comparação entre avaliações e questões mais difíceis','users'],['aluno','Por aluno','Desempenho de cada aluno, em atenção e em queda','eye'],['aval','Por avaliação','Números, faixas, questões e alternativas de uma prova','file'],['desc','Por descritor','Acerto em cada habilidade e mapa de calor','chart']];
   let h='<h1>Análises</h1>'+cmpSeg('an')+'<p class="sub">Escolha o tipo de análise</p><div class="hub">'+cards.map(c=>'<button class="hubc" data-act="anPick" data-kind="'+c[0]+'"><span class="hubi">'+ico(c[3],26)+'</span><b>'+c[1]+'</b><span>'+c[2]+'</span></button>').join('')+'</div>';
   if(!DB.turmas.length)h+='<div class="empty">'+ico('users',40)+'<p>Cadastre uma turma para começar.</p></div>';
   return h;}
@@ -1583,7 +1590,7 @@ function vAnT(){
   if(P==='turma'){
   h+='<p class="secH">Resumo da turma</p><section>'+'<div class="kpis c4"><div class="kpi"><b>'+t.alunos.length+'</b><span>alunos</span></div><div class="kpi"><b>'+A.evs.length+((periodo.de||periodo.ate)?' de '+A.todas.length:'')+'</b><span>avaliações</span></div><div class="kpi"><b>'+pct(sok,stot)+'%</b><span>acerto geral</span></div><div class="kpi"><b>'+pct(falt,falt+part)+'%</b><span>faltas</span></div></div><p class="muted">Acertos: <b>'+sok+'/'+stot+'</b> no período.</p>'+(full?'<button class="btn2" data-act="csvAn" style="margin:0">'+ico('download')+'Exportar análise da turma (CSV)</button>':'')+'</section>';
   h+=compHtml(t);
-  if(full)h+=mapaHtml(t,A)+notasHtml(t,A);
+  if(full)h+=notasHtml(t,A);
   }
   if(P==='mapa')h+=mapaHtml(t,A);
   if(P==='notas')h+=notasHtml(t,A);
@@ -1606,6 +1613,7 @@ function vAnT(){
     if(op)h+=descDetail(A,d,full);
     h+='</div>';});
   if(Dl.length>5&&ds==='menor')h+='<button class="btn2 slim" data-act="dall">'+(view.dall?'Mostrar só os 5 mais fracos':'Ver todos os '+Dl.length+' descritores')+'</button>';
+  if(full)h+=mapaHtml(t,A);
   }
   if(P==='alunos'){
   // alunos
@@ -1672,6 +1680,7 @@ function vAnAluno(){
     h+='<div class="al2 wrap"><span class="an">'+(i+1)+' · '+esc(av.nome)+' <small class="muted">'+fmtDate(av.data)+'</small></span><span></span><span class="av">'+right+'</span></div>';});
   if(!A.evs.length)h+='<p class="muted">Nenhuma avaliação no período.</p>';
   h+='</section>';
+  h+=mediaAcum(A,s);
   // descritores do aluno
   const dord=view.dord||'fraco',tpOf=n=>{const T=A.D.find(x=>x.nome===n);return T?pct(T.ok,T.tot):null;};
   const difOf=d=>{const tp=tpOf(d.nome);return tp==null?0:pct(d.ok,d.tot)-tp;};
@@ -2613,11 +2622,12 @@ function vCmp(){
   h+='<div class="cmpChips" role="group" aria-label="Avaliações comparadas">'+pool.map(d=>'<button data-act="cmpAv" data-id="'+d.av.id+'"'+(CMP.ids.has(d.av.id)?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+(CMP.ids.has(d.av.id)?ico('check',14):'')+esc(d.av.nome)+(CMP.turma?'':' · '+esc(d.t.nome))+'</button>').join('')+'</div>';
   const n=L.length,per=n<=4?n:(n%4===0?4:3),cnt=(d,k)=>d.al.filter(x=>x.k===k).length,max=Math.max(1,...L.map(d=>Math.max(...CMPK.map(k=>cnt(d,k)))));
   if(CMP.sel&&!CMP.ids.has(CMP.sel.id))CMP.sel=null;
-  h+='<p class="secH">Alunos por faixa</p>'+legendHtml()+'<div class="cmpGrid" style="grid-template-columns:repeat('+per+',minmax(0,1fr))">';
+  h+='<p class="secH">Alunos por faixa</p>'+legendHtml()+'<div class="cmpSc" id="cmpSc"><div class="cmpRow">';
   L.forEach(d=>{h+='<div class="cmpG"><div class="cmpBars">'+CMPK.map(k=>{const c=cnt(d,k),on=CMP.sel&&CMP.sel.id===d.av.id&&CMP.sel.k===k;
-        return '<button class="cmpB'+(on?' on':'')+(CMP.sel&&!on?' off':'')+'" data-act="cmpBar" data-id="'+d.av.id+'" data-k="'+k+'" aria-label="'+esc(d.av.nome)+', faixa '+BANDS[k][1]+': '+c+' alunos">'+(on?'<em>'+c+'</em>':'')+'<i style="height:'+(c?Math.max(4,Math.round(c/max*100)):0)+'%;background:'+BANDG[k]+'"></i></button>';}).join('')
+        return '<button class="cmpB'+(on?' on':'')+(CMP.sel&&!on?' off':'')+'" data-act="cmpBar" data-id="'+d.av.id+'" data-k="'+k+'" aria-label="'+esc(d.av.nome)+', faixa '+BANDS[k][1]+': '+c+' alunos"><span class="cmpN">'+c+'</span><i style="height:'+(c?Math.max(2,c/max*100).toFixed(1):0)+'%;background:'+BANDG[k]+'"></i></button>';}).join('')
       +'</div><div class="cmpL"><b>'+esc(d.av.nome)+'</b><span>'+fmtDate(d.av.data).slice(0,5)+(CMP.turma?'':' · '+esc(d.t.nome))+'</span></div></div>';});
-  h+='</div>';
+  h+='</div></div>'+(n>2?'<p class="muted tight">Deslize o gráfico para o lado para ver todas.</p>':'')+'<button class="btn2" data-act="cmpPdf">'+ico('download')+'Exportar gráfico em PDF</button>';
+  CMP.L=L;
   const sd=CMP.sel&&L.find(d=>d.av.id===CMP.sel.id);
   if(!sd)h+='<p class="muted tight">Toque numa barra para ver quantos e quais alunos.</p>';
   else{const k=CMP.sel.k,al=sd.al.filter(x=>x.k===k).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')),i=L.indexOf(sd),prev=L.slice(0,i).reverse().find(d=>d.t.id===sd.t.id);
@@ -2629,7 +2639,7 @@ function vCmp(){
   if(same.length>1&&same.length===L.length){const a=L[0],z=L[L.length-1];let up=0,dn=0,eq=0;z.al.forEach(x=>{const p=a.al.find(y=>y.id===x.id);if(!p)return;const dif=CMPK.indexOf(x.k)-CMPK.indexOf(p.k);dif>0?up++:dif<0?dn++:eq++;});
     h+='<p class="secH">Mudança de faixa</p><p class="muted tight">De “'+esc(a.av.nome)+'” para “'+esc(z.av.nome)+'” (só quem fez as duas)</p><div class="kpis"><div class="kpi"><b class="cmpUp">'+up+'</b><span>subiram</span></div><div class="kpi"><b>'+eq+'</b><span>ficaram</span></div><div class="kpi"><b class="cmpDn">'+dn+'</b><span>desceram</span></div></div>';}
   return h;}
-function cmpRender(){const y=window.scrollY;render();window.scrollTo(0,y);}
+function cmpRender(){const y=window.scrollY,e=document.getElementById('cmpSc'),x=e?e.scrollLeft:0;render();const n=document.getElementById('cmpSc');if(n)n.scrollLeft=x;window.scrollTo(0,y);}
 Object.assign(acts,{
   temaModo(el){try{localStorage.setItem(KEY_MODO,el.dataset.id);}catch(e){}applyModo();cmpRender();},
   cmpGo(el){if(view.name!==el.dataset.id)nav(el.dataset.id);},
@@ -2794,6 +2804,61 @@ async function gPdfRun(t,modo){if(bolBusy)return;const todos=gAlunos(t),al=view.
     m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='ok')m.remove();else await sendFile(nome,bytes,'application/pdf');});
   }catch(e){console.error(e);m0.remove();toast('Não consegui gerar o PDF neste aparelho');}
   bolBusy=false;}
+
+/* ===== gráficos das análises (v29) ===== */
+pieSvg=function(parts){const tot=parts.reduce((a,p)=>a+p.c,0);if(!tot)return '';
+  const cx=120,cy=120,R=108,r=66,live=parts.filter(p=>p.c>0),P=(rad,a)=>(cx+rad*Math.cos(a)).toFixed(2)+' '+(cy+rad*Math.sin(a)).toFixed(2);
+  let s='<svg viewBox="0 0 240 240" class="pie donut" role="img" aria-label="Alunos por faixa de acerto: '+live.map(p=>p.label+', '+p.c).join('; ')+'">',a0=-Math.PI/2;
+  if(live.length===1)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+((R+r)/2)+'" fill="none" stroke="'+live[0].color+'" stroke-width="'+(R-r)+'"/>';
+  else live.forEach(p=>{const a1=a0+p.c/tot*2*Math.PI,g=a1-a0>.5?1:0,big=a1-a0>Math.PI?1:0;
+    s+='<path d="M'+P(R,a0)+' A'+R+' '+R+' 0 '+big+' 1 '+P(R,a1)+' L'+P(r,a1)+' A'+r+' '+r+' 0 '+big+' 0 '+P(r,a0)+' Z" fill="'+p.color+'" stroke="var(--bg)" stroke-width="3.5" stroke-linejoin="round"/>';a0=a1;});
+  return s+'<text x="120" y="122" font-size="44" font-weight="800" text-anchor="middle" fill="var(--fg)">'+tot+'</text><text x="120" y="146" font-size="15" text-anchor="middle" fill="var(--mut)">'+(tot===1?'aluno':'alunos')+'</text></svg>';};
+pieLegend=function(parts){const tot=parts.reduce((a,p)=>a+p.c,0);
+  return '<div class="pleg">'+['r','o','y','g'].map(k=>parts.find(p=>p.k===k)).filter(Boolean).map(p=>'<div><i style="background:'+p.color+'"></i><span>'+p.label+'</span><small>'+p.c+(p.c===1?' aluno':' alunos')+'</small><b>'+pct(p.c,tot)+'%</b></div>').join('')+'</div>';};
+function faixaBars(parts){const tot=parts.reduce((a,p)=>a+p.c,0);if(!tot)return '';const mx=Math.max(1,...parts.map(p=>p.c));
+  return '<p class="ctlLabel">Quantidade de alunos em cada faixa</p><div class="fxb">'+['r','o','y','g'].map(k=>parts.find(p=>p.k===k)).filter(Boolean).map(p=>'<div><span class="fxc"><b>'+p.c+'</b><i style="height:'+(p.c?Math.max(2,p.c/mx*100):0).toFixed(1)+'%;background:'+p.color+'"></i></span><small>'+p.label+'</small></div>').join('')+'</div>';}
+histBloco=function(series){const Es=series.map(x=>x.E).filter(x=>x!=null),E=Es.length===series.length&&Es.every(x=>x===Es[0])?Es[0]:null;
+  const cols=['#1f5f99','#8e44ad'],num=v=>String(+v.toFixed(1)).replace('.',','),lb=i=>E?num(i*E/5)+' a '+num((i+1)*E/5):(i*20)+' a '+((i+1)*20)+'%';
+  const G=series.map(se=>{const g=[[],[],[],[],[]];se.list.forEach(x=>g[Math.min(4,Math.max(0,Math.floor((x.v+1e-9)/20)))].push(x));return g;});
+  const mx=Math.max(1,...G.map(g=>Math.max(...g.map(l=>l.length))));
+  let h='<div class="dist">';
+  for(let i=4;i>=0;i--){h+='<details><summary><span class="dl">'+(E?'Nota ':'')+lb(i)+'</span><span class="db">'+series.map((se,k)=>{const c=G[k][i].length;return '<span><em><i style="width:'+(c/mx*100).toFixed(1)+'%;background:'+cols[k]+'"></i></em><b>'+c+'</b></span>';}).join('')+'</span></summary><div class="dn">'+series.map((se,k)=>'<p>'+(series.length>1?'<b style="color:'+cols[k]+'">'+esc(se.label)+':</b> ':'')+(G[k][i].length?G[k][i].slice().sort((a,b)=>b.v-a.v).map(x=>esc(x.nome)+' ('+(E?fmtNota(x.v/100*E):Math.round(x.v)+'%')+')').join(', '):'ninguém')+'</p>').join('')+'</div></details>';}
+  h+='</div><p class="muted tight">Toque numa faixa para ver os nomes. Nota exatamente no limite de duas faixas entra na de cima.</p>';
+  series.forEach((se,k)=>{const v=se.list.map(x=>x.v).sort((a,b)=>a-b),n=v.length;h+='<p class="ctlLabel" style="color:'+cols[k]+'">'+esc(se.label)+'</p>';if(!n){h+='<p class="muted">Sem notas.</p>';return;}
+    const f=x=>E?fmtNota(x/100*E):Math.round(x)+'%',md=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2;
+    h+='<div class="dst">'+[['média',v.reduce((a,b)=>a+b,0)/n],['mediana',md],['menor',v[0]],['maior',v[n-1]]].map(x=>'<div><b>'+f(x[1])+'</b><span>'+x[0]+'</span></div>').join('')+'</div>';});
+  return h;};
+function mediaAcum(A,s){let ok=0,tot=0,ant=null;const P=[];
+  A.evs.forEach((av,i)=>{const e=s.ev.find(x=>x.ei===i);if(!e||!e.tot)return;ok+=e.ok;tot+=e.tot;const m=ok/tot*100,d=ant==null?null:Math.round(m)-Math.round(ant);ant=m;P.push({i,av,p:e.ok/e.tot*100,m,d,ok,tot});});
+  if(!P.length)return '';
+  const tag=d=>d==null?'<span class="muted">início</span>':d>0?'<b class="ok">▲ subiu '+d+'</b>':d<0?'<b class="bad">▼ caiu '+(-d)+'</b>':'<span class="muted">= igual</span>';
+  let h='<p class="secH">Média acumulada</p><section><p class="muted tight">Depois de cada avaliação, a média de acertos de tudo que o aluno fez até ali (acertos somados ÷ questões somadas). Faltas não entram.</p>';
+  const u=P[P.length-1];h+='<div class="acum"><b>'+Math.round(u.m)+'%</b><span>média atual<br>'+(P.length>1?tag(u.d)+' <span class="muted">na última</span>':'<span class="muted">só uma avaliação</span>')+'</span></div>';
+  h+=lineMulti(P.map(x=>String(x.i+1)),[{v:P.map(x=>x.p),color:'#8a97a8',dash:1,w:1.4},{v:P.map(x=>x.m),color:'#0a2a6b',dots:'band',val:1,w:3.4}],260)+'<div class="note"><span style="color:#0a2a6b">━</span> média acumulada · <span style="color:#8a97a8">- -</span> resultado de cada prova</div>';
+  P.forEach(x=>{h+='<div class="al2 wrap"><span class="an">'+(x.i+1)+' · '+esc(x.av.nome)+'</span><span></span><span class="av">prova '+Math.round(x.p)+'% → média <b>'+Math.round(x.m)+'%</b> · '+tag(x.d)+'</span></div>';});
+  return h+'</section>';}
+function cmpPdfSvgs(L,land){const W=land?842:595,H=land?595:842,M=36,per=land?5:3,cnt=(d,k)=>d.al.filter(x=>x.k===k).length,max=Math.max(1,...L.map(d=>Math.max(...CMPK.map(k=>cnt(d,k)))));
+  const T=(x,y,tx,sz,w,fill,anc)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'"'+(w?' font-weight="'+w+'"':'')+' fill="'+(fill||'#0a1f38')+'"'+(anc?' text-anchor="'+anc+'"':'')+'>'+esc(tx)+'</text>';
+  const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t,turmas=[...new Set(L.map(d=>d.t.nome))].join(', '),out=[],np=Math.ceil(L.length/per);
+  for(let pg=0;pg<np;pg++){const G=L.slice(pg*per,pg*per+per);let o=T(M,46,'Alunos por faixa de acerto',18,700,'#0a2a52')+T(M,64,cut(turmas,80),11,0,'#5a6b7f')+T(W-M,46,fmtDate(todayStr()),10,0,'#5a6b7f','end')+(np>1?T(W-M,64,'Página '+(pg+1)+' de '+np,10,0,'#5a6b7f','end'):'');
+    CMPK.forEach((k,i)=>{const x=M+i*100;o+='<rect x="'+x+'" y="78" width="11" height="11" rx="2" fill="'+BANDG[k]+'"/>'+T(x+16,88,BANDS[k][1],10);});
+    const top=118,base=H-(land?170:210),gw=(W-2*M)/per,bw=Math.min(34,(gw-24)/4),x0=M+(per-G.length)*gw/2;
+    const passo=Math.max(1,Math.ceil(max/6));for(let v=0;v<=max;v+=passo){const y=base-(base-top)*v/max;o+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+y+'" y2="'+y+'" stroke="#dde4ec" stroke-width=".8"/>'+T(M-6,y+3,String(v),9,0,'#5a6b7f','end');}
+    G.forEach((d,i)=>{const cx=x0+i*gw+gw/2;CMPK.forEach((k,j)=>{const c=cnt(d,k),hh=(base-top)*c/max,x=cx-2*bw+j*bw+1;if(c)o+='<rect x="'+x+'" y="'+(base-hh)+'" width="'+(bw-2)+'" height="'+hh+'" rx="3" fill="'+BANDG[k]+'"/>';o+=T(x+(bw-2)/2,base-hh-5,String(c),11,700,'#0a1f38','middle');});
+      const ch=Math.floor(gw/6),nm=d.av.nome;o+=T(cx,base+17,cut(nm,ch),10.5,700,'#0a1f38','middle')+T(cx,base+31,fmtDate(d.av.data)+(turmas.includes(',')?' · '+d.t.nome:''),9,0,'#5a6b7f','middle')+T(cx,base+44,d.al.length+' aluno(s)',9,0,'#5a6b7f','middle');});
+    let y=base+66;const c0=M+90,cw=(W-2*M-90)/per;o+='<rect x="'+M+'" y="'+y+'" width="'+(W-2*M)+'" height="16" fill="#e8eef6"/>'+T(M+5,y+11,'Faixa',9,700);G.forEach((d,i)=>{o+=T(c0+i*cw+cw/2,y+11,cut(d.av.nome,Math.floor(cw/5.5)),9,700,'#0a1f38','middle');});y+=16;
+    CMPK.forEach(k=>{o+=T(M+5,y+12,BANDS[k][1],9);G.forEach((d,i)=>{const c=cnt(d,k);o+=T(c0+i*cw+cw/2,y+12,c+' ('+pct(c,d.al.length)+'%)',9,0,'#0a1f38','middle');});y+=16;o+='<line x1="'+M+'" x2="'+(W-M)+'" y1="'+y+'" y2="'+y+'" stroke="#dde4ec" stroke-width=".8"/>';});
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="Helvetica,Arial,sans-serif"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+o+'</svg>');}
+  return out;}
+async function cmpPdfRun(land){const L=CMP.L;if(!L||!L.length||bolBusy)return;bolBusy=true;const m0=modal('<h2>Gerando PDF…</h2>');
+  try{const pg=[];for(const s of cmpPdfSvgs(L,land))pg.push(await svgToJpeg(s,land?2105:1488,land?1488:2105));
+    const bytes=pdfFromJpegs(pg),nome='Comparacao por faixa '+(land?'paisagem':'vertical')+'.pdf';m0.remove();
+    const m=modal('<h2>PDF pronto</h2><p class="muted">'+pg.length+' página(s).</p><div class="btns col"><button class="btn" data-x="share">'+ico('share')+'Compartilhar / salvar em Arquivos</button><button class="btn2" data-x="ok">Fechar</button></div>');
+    m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='ok')m.remove();else await sendFile(nome,bytes,'application/pdf');});
+  }catch(e){console.error(e);m0.remove();toast('Não consegui gerar o PDF neste aparelho');}
+  finally{bolBusy=false;}}
+acts.cmpPdf=function(){const m=modal('<h2>Exportar em PDF</h2><p class="muted">Escolha a posição da folha.</p><div class="btns col"><button class="btn" data-x="v">Vertical (em pé)</button><button class="btn" data-x="p">Paisagem (deitada)</button><button class="btn2" data-x="ok">Cancelar</button></div>');
+  m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;m.remove();if(x.dataset.x!=='ok')cmpPdfRun(x.dataset.x==='p');});};
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
