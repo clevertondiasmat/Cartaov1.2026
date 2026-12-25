@@ -500,6 +500,45 @@ button.gCell.vazio{background:transparent;min-height:2.4rem}
 .seg.cmpSeg{display:grid!important;grid-template-columns:1fr 1fr!important}
 input.gCin{border:1.5px solid var(--btnln)!important;border-radius:.7rem!important;background:var(--field)!important;color:var(--fg)!important}
 @media (prefers-color-scheme:dark){button.gBx{background:var(--card)!important;border-color:var(--ln)!important}button.gBx,button.gBx b,button.gBx span,button.gBx small,button.gBx div{color:var(--fg)!important}}
+
+.rec{display:none!important}
+.recH{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.recH::after{content:"";flex:none;margin-left:auto;width:.55rem;height:.55rem;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(-45deg);transition:transform .15s}
+.recH[aria-expanded=true]::after{transform:rotate(45deg)}
+.recH[aria-expanded=false]{margin-top:.55rem!important;margin-bottom:.1rem!important;padding-top:1rem!important;padding-bottom:1rem!important}
+.compTab.nv{width:100%;font-size:.84rem}
+.compTab.nv th{font-size:.6rem!important;letter-spacing:0!important;white-space:nowrap}
+.compTab.nv td,.compTab.nv th{padding-left:.18rem!important;padding-right:.18rem!important}
+.compTab.nv th:nth-child(2),.compTab.nv td:nth-child(2){text-align:left;width:4.4rem}
+.compTab.nv td:first-child{overflow-wrap:normal;word-break:normal}.compTab.nv td:first-child span{white-space:nowrap;font-size:.76rem}
+.compTab.nv .mnum{display:block;font-size:1.2rem;font-weight:800;color:#1d4690}
+.compTab.nv .mbar{display:block;width:100%;min-width:3.4rem;height:.4rem;margin-top:.25rem;border-radius:9px;background:rgba(95,120,160,.16);overflow:hidden}
+.compTab.nv .mbar i{display:block;height:100%;border-radius:9px}
+.compTab.nv td:last-child{white-space:nowrap}
+.amk{border:1.5px solid var(--ln);border-left:5px solid #0d4a93;border-radius:1rem;padding:.75rem .7rem;margin:0 0 .8rem;background:var(--card)}
+.amh{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}.amh>b{font-size:1.05rem}
+.amd{background:#0c2a52;color:#fff;border-radius:999px;padding:.05rem .55rem;font-size:.74rem;font-weight:800}
+.amh em{margin-left:auto;font-style:normal;font-weight:800;color:#23804b}
+.amr{display:flex;align-items:center;gap:.65rem;margin:.35rem 0}
+.aml{flex:none;width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.8rem}
+.amb{flex:1;height:.7rem;border-radius:9px;background:rgba(95,120,160,.13);overflow:hidden}.amb i{display:block;height:100%;border-radius:9px}
+.amn{flex:none;width:5.4rem;text-align:right;font-size:.82rem;color:var(--mut);white-space:nowrap}.amn b{color:var(--fg)}
+.amr.z .aml{opacity:.4}.amr.z .amn,.amr.z .amn b{color:var(--mut);opacity:.7}
+.calEd{--ca:#0a62d6;--caL:#dcebff}
+.calBox{border:1.5px solid var(--ln);border-radius:1.5rem;background:var(--card);padding:.8rem .6rem .6rem;box-shadow:0 10px 26px rgba(20,50,100,.10);margin:0 0 1.2rem}
+.calEd .gCalH b{font-size:1.3rem;font-weight:800}
+.calEd .gCalH button{width:2.9rem;height:2.9rem;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:rgba(95,130,180,.08);color:var(--ca);display:flex;align-items:center;justify-content:center}
+.calEd .gCal{gap:5px;margin:0}
+.calEd .gDay{height:3.1rem;border:1.5px solid var(--ln);border-radius:.9rem;font-size:1.02rem;font-weight:800}
+.calEd .gDay.hoje{border:3px solid var(--ca);outline:0;color:var(--ca)}
+.calEd .gDay.on{background:var(--ca);border-color:var(--ca);color:#fff}
+.calEd .gBolo{color:var(--ca);right:3px;bottom:2px}.calEd .gDay.on .gBolo{color:#fff}
+.calDia{font-size:1.5rem;font-weight:800;margin:1.2rem 0 .7rem;letter-spacing:-.01em}.calDia.sub2{font-size:1.15rem;margin-top:1.8rem}
+.calEd section{background:none;border:0;box-shadow:none;padding:0;margin:0 0 .9rem}
+.calEd .leadIco{flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--caL);color:var(--ca);display:flex;align-items:center;justify-content:center}
+.calEd input,.calEd select{border:0!important;border-bottom:2px solid var(--ln)!important;border-radius:0!important;background:transparent!important}
+.calEd button[data-act=gAddEv]{background:none!important;border:0!important;box-shadow:none!important;color:var(--ca)!important;width:auto;padding:.6rem 0;font-size:1.1rem;font-weight:800;text-align:left}
+@media (prefers-color-scheme:dark){.calEd{--ca:#5aa2ff;--caL:rgba(90,162,255,.18)}.calEd .gDay.on{background:#1b6fe0;border-color:#1b6fe0}.compTab.nv .mnum{color:#8db8ff}.amh em{color:#6fd39a}.amk{border-left-color:#4b8fe0}}
 </style></head><body><div id="app"></div><div id="printArea"></div>
 <script>
 function makeLayout(model,nopt){
@@ -914,7 +953,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Análises: abas no topo e novos gráficos de linha · 24/12 (v31)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Análises recolhíveis, novo calendário e alternativas · 24/12 (v32)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1098,9 +1137,13 @@ function vSum(){
   h+='</section>';
   // alternativas marcadas em cada questão (barras 100% empilhadas)
   if(!full)return h;
-  h+='<p class="secH">Alternativas marcadas</p><section><div class="leg alL">'+L.map(l=>'<span><i style="background:'+ALTC[l]+'"></i>'+l+'</span>').join('')+'<span><i style="background:#2e9e57"></i>gabarito</span><span><i style="background:'+ALTBR+'"></i>branco</span><span><i style="background:'+ALTINV+'"></i>inválida</span></div><p class="muted tight">Cada barra soma 100% dos alunos · abaixo: alunos (%). Usa o mesmo filtro e ordem de "Acertos por questão".</p>';
-  qIdx.forEach(i=>{const o=st.q[i],segs=altSegs(o,L);
-    h+='<div class="alt"><div class="altq"><b>Q'+(i+1)+'</b>'+(normDesc(av.desc[i])?'<span class="dtag">'+esc(normDesc(av.desc[i]))+'</span>':'')+' <span class="muted">'+(o.key?'gabarito '+o.key:'sem gabarito')+'</span></div><div class="stk">'+segs.map(g=>{const p=g.n/st.n*100;return '<span class="sg" style="width:'+p+'%;background:'+g.c+'">'+(p>=7?g.lab:'')+(p>=16?' '+Math.round(p)+'%':'')+'</span>';}).join('')+'</div><div class="alts">'+segs.map(g=>{const t=g.lab+' '+g.n+' ('+pct(g.n,st.n)+'%)';return g.k?'<b class="ok">'+t+' ✓</b>':t;}).join(' · ')+'</div></div>';});
+  h+='<p class="secH">Alternativas marcadas</p><section><p class="muted tight">'+L.join(', ').replace(/, ([A-E])$/,' e $1')+' sempre nessa ordem. Branco e inválida entram depois, quando houver.</p>';
+  const CA={A:'#335fa3',B:'#cf6f9d',C:'#2a9db8',D:'#a76a34',E:'#5b5b9a'};
+  qIdx.forEach(i=>{const o=st.q[i],n=st.n,dsc=normDesc(av.desc[i]),anu=av.anul&&av.anul[i];
+    const rows=L.map(l=>({t:l,n:o.cnt[l]||0,c:l===o.key?'#2e9e57':CA[l],k:l===o.key}));
+    if(o.blank)rows.push({t:'Br',nm:'Em branco',n:o.blank,c:'#8793a5'});if(o.inv)rows.push({t:'In',nm:'Inválida',n:o.inv,c:'#3d4350'});
+    h+='<div class="amk"><div class="amh"><b>Q'+(i+1)+'</b>'+(dsc?'<span class="amd">'+esc(dsc)+'</span>':'')+'<span class="muted">'+(anu?'anulada':o.key?'gabarito '+o.key:'sem gabarito')+'</span>'+(o.key&&!anu?'<em>'+pct(o.cnt[o.key]||0,n)+'% de acerto</em>':'')+'</div>'
+      +rows.map(x=>{const p=pct(x.n,n);return '<div class="amr'+(x.n?'':' z')+'"><span class="aml" style="background:'+x.c+'"'+(x.nm?' title="'+x.nm+'"':'')+'>'+x.t+'</span><span class="amb"><i style="width:'+p+'%;background:'+x.c+'"></i></span><span class="amn"><b>'+x.n+'</b> · '+p+'%'+(x.k?' ✓':'')+'</span></div>';}).join('')+'</div>';});
   h+='</section>';
   return h+'<p class="secH">Exportar</p><section><button class="btn" data-act="csv">'+ico('download')+'Exportar planilha (CSV)</button></section>';}
 const ALTC={A:'#1B2A6B',B:'#EC6FA5',C:'#26C6DA',D:'#7A4B2A',E:'#263238'},ALTBR='#b9c2cf',ALTINV='#3d4350';
@@ -1482,16 +1525,16 @@ function compHtml(t){
    +'<div class="note"><span style="color:#2f6fb8">━</span> média da turma · <span style="color:#2e7d32">- -</span> maior · <span style="color:#c62828">- -</span> menor (em % de acertos)</div></div>';
   h+='</div><div class="dots" id="compDots"><i class="on"></i><i></i><i></i></div></section>';
   // tabela da comparação
-  h+='<p class="secH">Números da comparação</p><section><div class="scroll"><table class="compTab">'
+  h+='<p class="secH">Números da comparação</p><section><div class="scroll"><table class="compTab nv">'
    +'<tr><th>Avaliação</th><th>Média</th><th>Maior</th><th>Menor</th><th>Faltas</th><th>Variação</th></tr>'
    +C.rows.map((r,i)=>{const pv=i>0?C.rows[i-1].mean:null;
      let d='—';
      if(r.mean!=null&&pv!=null){const x=Math.round(r.mean-pv);
-       d=x>0?'<b class="ok">▲ +'+x+' pts</b>':x<0?'<b class="bad">▼ '+x+' pts</b>':'<span class="muted">= igual</span>';}
+       d=x>0?'<b class="ok">▲ +'+x+'</b>':x<0?'<b class="bad">▼ '+x+'</b>':'<span class="muted">= igual</span>';}
      const bk=r.mean==null?null:bandOf(Math.round(r.mean),100);
      const pill={r:'background:rgba(214,69,69,.16);color:#a93226',o:'background:rgba(230,126,34,.18);color:#9c4a00',y:'background:rgba(242,176,30,.22);color:#8a5a00',g:'background:rgba(46,158,87,.18);color:#1d7a4a'};
      return '<tr><td>'+esc(r.av.nome)+'<br><span class="muted" style="font-weight:400">'+fmtDate(r.av.data)+'</span></td>'
-      +'<td>'+(r.mean==null?'<span class="muted">sem notas</span>':'<span class="med" style="'+pill[bk]+'">'+Math.round(r.mean)+'%</span>')+'</td>'
+      +'<td>'+(r.mean==null?'<span class="muted">sem notas</span>':'<span class="mnum">'+Math.round(r.mean)+'%</span><span class="mbar"><i style="width:'+Math.round(r.mean)+'%;background:'+PIEC[bk]+'"></i></span>')+'</td>'
       +'<td class="hi">'+(r.max==null?'—':Math.round(r.max)+'%')+'</td><td class="lo">'+(r.min==null?'—':Math.round(r.min)+'%')+'</td>'
       +'<td class="falt">'+r.falt+'</td><td>'+d+'</td></tr>';}).join('')
    +'</table></div></section>';
@@ -1838,7 +1881,7 @@ function avalEditImpact(a,nq,nopt,key,desc,ex){ex=ex||{};
 function render(){
   gRedir();const v=view,fn=Object.assign({},GV,{home:vHome,avaliacoes:vAvaliacoes,turmas:vTurmas,mais:vMais,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT,anPick:vAnPick,anAluno:vAnAluno,gen:vGen})[v.name];
   try{if(document.documentElement)document.documentElement.dataset.area=tabOf(v.name);}catch(e){}
-  $('#app').innerHTML=anNav(v)+fn()+tabbarHtml();anNavPos();try{gAlertRender();}catch(e){}
+  $('#app').innerHTML=anNav(v)+fn()+tabbarHtml();anNavPos();recolher(v);try{gAlertRender();}catch(e){}
   if(v.name==='avalForm'&&$('#anq')){const a=v.id?avalById(v.id):null;form=a?{key:a.key.slice(),desc:a.desc.slice(),pesos:(a.pesos||[]).slice(),anul:Array.from({length:a.nq},(_,i)=>(a.anul&&a.anul[i])||'')}:form;buildQTab();}
   if(v.name==='cap'&&cap&&cap.res&&cap.res.ok)drawOverlay();
   const car=document.getElementById('compCar');
@@ -2394,17 +2437,18 @@ function vGEd(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.dat
    +'<section>'+gAnxHtml(list,k)+'</section><label class="btn2">'+ico('upload')+'Anexar arquivo (PDF, Word, imagem…)<input class="hid" type="file" id="gfile_'+k+'" data-g="file" data-k="'+k+'" multiple></label>'
    +'<p class="muted tight">Anexos ficam só neste aparelho e não entram no arquivo de backup.</p>'+gSaveBar();}
 function vGCal(){const g=GD(),hoje=todayStr(),ym=view.ym||hoje.slice(0,7),sel=view.sel||hoje,[Y,M]=ym.split('-').map(Number),first=new Date(Y,M-1,1).getDay(),dim=new Date(Y,M,0).getDate();
-  let h=gTop('Calendário','g')+'<div class="gCalH"><button class="sm" data-act="gCalNav" data-n="-1" aria-label="Mês anterior">'+ico('chevL',18)+'</button><b>'+G_MESES[M-1]+' '+Y+'</b><button class="sm" data-act="gCalNav" data-n="1" aria-label="Próximo mês">'+ico('chevR',18)+'</button></div><div class="gCal">'
+  let h=gTop('Calendário','g')+'<div class="calEd"><div class="calBox"><div class="gCalH"><button class="sm" data-act="gCalNav" data-n="-1" aria-label="Mês anterior">'+ico('chevL',18)+'</button><b>'+G_MESES[M-1]+' '+Y+'</b><button class="sm" data-act="gCalNav" data-n="1" aria-label="Próximo mês">'+ico('chevR',18)+'</button></div><div class="gCal">'
    +['D','S','T','Q','Q','S','S'].map(x=>'<span class="gDh">'+x+'</span>').join('');
   for(let i=0;i<first;i++)h+='<span></span>';
   for(let d=1;d<=dim;d++){const ds=ym+'-'+String(d).padStart(2,'0'),has=g.eventos.some(e=>e.data===ds),niv=gNivers(ds).length;h+='<button class="gDay'+(ds===sel?' on':'')+(ds===hoje?' hoje':'')+'" data-act="gCalDay" data-d="'+ds+'">'+d+(has?'<i></i>':'')+(niv?'<em class="gBolo" aria-label="aniversário">'+ico('cake',13)+'</em>':'')+'</button>';}
-  h+='</div><p class="secH">'+G_DIAS[gDow(sel)]+', '+fmtDate(sel)+'</p><section>';
+  const [sy,sm,sd]=sel.split('-').map(Number);
+  h+='</div></div><h2 class="calDia">'+G_DIAS[gDow(sel)]+', '+sd+' de '+G_MESES[sm-1].toLowerCase()+(sy!==+hoje.slice(0,4)?' de '+sy:'')+'</h2><section>';
   const ev=g.eventos.filter(e=>e.data===sel),nv=gNivers(sel);nv.forEach(n=>{h+='<div class="item"><span class="leadIco">'+ico('cake')+'</span><div style="flex:1;min-width:0"><b>'+esc(n.a.nome)+'</b><div class="muted">Aniversário · '+esc(n.t.nome)+(n.idade>0?' · '+n.idade+' anos':'')+'</div></div></div>';});if(!ev.length&&!nv.length)h+='<p class="muted">Nada marcado neste dia.</p>';
-  ev.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+(t?esc(t.nome):'geral')+'</div></div><button class="sm" data-act="gDelEv" data-e="'+e.id+'" aria-label="Excluir">'+ico('trash')+'</button></div>';});
-  h+='</section><label>Novo evento neste dia<input id="geTit" placeholder="ex.: Prova de Matemática"></label><label>Turma (opcional)<select id="geTur"><option value="">Geral</option>'+g.turmas.map(t=>'<option value="'+t.id+'">'+esc(t.nome)+'</option>').join('')+'</select></label><button class="btn" data-act="gAddEv">'+ico('plus')+'Adicionar ao calendário</button>';
+  ev.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item"><span class="leadIco">'+ico('calendar')+'</span><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+(t?esc(t.nome):'geral')+'</div></div><button class="sm" data-act="gDelEv" data-e="'+e.id+'" aria-label="Excluir">'+ico('trash')+'</button></div>';});
+  h+='</section><label>Novo evento neste dia<input id="geTit" placeholder="ex.: Prova de Matemática"></label><label>Turma (opcional)<select id="geTur"><option value="">Geral</option>'+g.turmas.map(t=>'<option value="'+t.id+'">'+esc(t.nome)+'</option>').join('')+'</select></label><button class="btn" data-act="gAddEv">'+'Adicionar ao calendário <span aria-hidden="true">→</span></button>';
   const prox=g.eventos.filter(e=>e.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10);
-  if(prox.length){h+='<p class="secH">Próximos</p><section>';prox.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item" data-act="gCalDay" data-d="'+e.data+'"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+gDt(e.data)+(t?' · '+esc(t.nome):'')+'</div></div></div>';});h+='</section>';}
-  return h;}
+  if(prox.length){h+='<h2 class="calDia sub2">Próximos</h2><section>';prox.forEach(e=>{const t=e.turmaId?gTurma(e.turmaId):null;h+='<div class="item" data-act="gCalDay" data-d="'+e.data+'"><div style="flex:1;min-width:0"><b>'+esc(e.titulo)+'</b><div class="muted">'+gDt(e.data)+(t?' · '+esc(t.nome):'')+'</div></div></div>';});h+='</section>';}
+  return h+'</div>';}
 // ---- modal de atividade ----
 function gAtivModal(t,bim,a){let partes=a&&a.partes&&a.partes.length?a.partes.map((p,i)=>({nome:p.nome,max:gF(p.max),o:i})):[];let usa=partes.length>0;
   const m=modal('<div id="gam"></div>');const box=m.querySelector('#gam');
@@ -2990,6 +3034,19 @@ document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.tar
   else if(k==='al'){view=Object.assign({},view,{aluno:val});}
   else{view=Object.assign({},view,{id:val});view.qopen=null;view.alq=null;view.fxk=null;}
   render();});
+
+// ---- seções recolhíveis nas análises ----
+const REC_AB=new Set();
+function recCorpo(h){const L=[];for(let e=h.nextElementSibling;e;e=e.nextElementSibling){if(e.matches('.secH,.tabbar,nav,.gSave,.anSel')||(e.tagName==='SECTION'&&e.querySelector(':scope>h2:first-child')))break;L.push(e);}return L;}
+function recPor(h,ab){h.setAttribute('aria-expanded',ab);recCorpo(h).forEach(e=>e.classList.toggle('rec',!ab));}
+function recolher(v){if(!document.getElementById('anNav'))return;const base=v.name+'|'+(v.part||v.kind||'');
+  document.querySelectorAll('#app .secH,#app section>h2:first-child').forEach(h=>{if(!recCorpo(h).length)return;
+    const k=base+'|'+h.textContent.replace(/[0-9()·%]+/g,'').trim();h.dataset.rec=k;h.classList.add('recH');h.setAttribute('role','button');h.tabIndex=0;
+    recPor(h,REC_AB.has(k)||!!window.SEC_ALL);});}
+function recToggle(h){const ab=h.getAttribute('aria-expanded')!=='true';ab?REC_AB.add(h.dataset.rec):REC_AB.delete(h.dataset.rec);recPor(h,ab);
+  const car=document.getElementById('compCar');if(ab&&car&&car.clientWidth)syncComp(Math.round(car.scrollLeft/car.clientWidth));}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.recH');if(h&&!e.target.closest('button,a,select,input'))recToggle(h);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('recH')){e.preventDefault();recToggle(e.target);}});
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
