@@ -1060,7 +1060,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Novo visual da Gestão e Chamada · 25/12 (v37)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Consistência recalibrada · 25/12 (v38)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -3263,13 +3263,16 @@ function consDe(av,id){
   if(!ac){o.motivo='Não há acertos para comparar o padrão de respostas.';return o;}
   // dificuldade sem a própria resposta do aluno
   const L=p.X.map(r=>{const z=cLog(p.th-r.it.b),h=Math.max(.5,r.it.h-z*(1-z));return{q:r.q,x:r.x,b:r.it.b-(z-r.x)/h};});
-  let lz=0,th=p.th;
+  let th=p.th;
   if(ac<n){let lo=-8,hi=8;for(let k=0;k<50;k++){th=(lo+hi)/2;L.reduce((a,r)=>a+cLog(th-r.b),0)<ac?lo=th:hi=th;}
-    let sw=0,sb=0;L.forEach(r=>{r.p=cLog(th-r.b);const w=r.p*(1-r.p);sw+=w;sb+=w*r.b;});const bm=sb/sw;
-    let num=0,vr=0;L.forEach(r=>{num-=(r.x-r.p)*(r.b-bm);vr+=r.p*(1-r.p)*((r.b-bm)*(r.b-bm)+.09);});
-    lz=num/Math.sqrt(vr);
+    L.forEach(r=>{r.p=cLog(th-r.b);});
     L.forEach(r=>{if(!r.x&&r.p>=.65)o.inE.push(r.q);if(r.x&&r.p<=.35)o.inA.push(r.q);});}
-  o.idx=ac===n?100:Math.round(100*cLog(1.6*(lz+1.5)));
+  // inversões: erro numa questão mais fácil que outra acertada; diferenças pequenas de dificuldade não contam
+  const er=L.filter(r=>!r.x).map(r=>r.b).sort((a,b)=>a-b),ce=L.filter(r=>r.x).map(r=>r.b).sort((a,b)=>b-a);
+  let inv=0;for(let i=0;i<Math.min(er.length,ce.length)&&ce[i]>er[i];i++)inv+=Math.max(0,ce[i]-er[i]-.3);
+  o.idx=Math.max(0,Math.round(100-170*inv/n));
+  // uma ou duas respostas isoladas não formam padrão
+  const iso=Math.min(ac,n-ac);if(iso<=1)o.idx=Math.max(o.idx,85);else if(iso===2)o.idx=Math.max(o.idx,65);
   o.cls=o.idx>=65?'alta':o.idx>=35?'atencao':'inv';
   const pc=ac/n,eF=bandas.f[1]-bandas.f[0],okD=bandas.d[0],q=(k,um,v)=>k+' '+(k===1?um:v);
   if(o.cls==='alta')o.motivo=ac===n?'Acertou todas as questões que respondeu.':pc>=.75?'Padrão coerente com bom domínio do que foi cobrado.':pc<.5?'Padrão coerente: os acertos se concentram nas questões mais fáceis. Sugere conteúdos ainda não dominados.':'Padrão coerente com o nível demonstrado na prova.';
@@ -3293,7 +3296,7 @@ function consSecao(A,id){
       +'<div class="qchips">'+Object.keys(CNIV).map(k=>'<span>'+CNIV[k]+': <b>'+c.bandas[k][0]+'</b> de '+c.bandas[k][1]+'</span>').join('')+'<span>Brancos: <b>'+c.br+'</b></span>'+(c.dp?'<span>Duplas: <b>'+c.dp+'</b></span>':'')+'</div>'
       +lst('Erros inesperados:',c.inE)+lst('Acertos inesperados:',c.inA)+(c.cautela?'<p class="ccau">'+c.cautela+'</p>':'')+'</div>';});
   if(!algum)h+='<p class="muted">Sem resultados neste período.</p>';
-  h+='<details><summary class="muted">Como é calculado</summary><p class="muted tight">A dificuldade de cada questão é estimada pelo nível dos alunos que responderam, pelo histórico do descritor e, se a mesma prova foi aplicada a outra turma, pelas respostas dela. Anuladas ficam de fora. Brancos e marcações duplas são contados à parte. 65 ou mais: consistência alta; 35 a 64: atenção; abaixo de 35: investigar. É um sinal para olhar com calma, não uma conclusão sobre o aluno.</p></details>';
+  h+='<details><summary class="muted">Como é calculado</summary><p class="muted tight">A dificuldade de cada questão é estimada pelo nível dos alunos que responderam, pelo histórico do descritor e, se a mesma prova foi aplicada a outra turma, pelas respostas dela. O índice só cai quando há erros em questões bem mais fáceis que outras acertadas, e uma única questão fora do esperado não tira a consistência alta. Anuladas ficam de fora. Brancos e marcações duplas são contados à parte. 65 ou mais: consistência alta; 35 a 64: atenção; abaixo de 35: investigar. É um sinal para olhar com calma, não uma conclusão sobre o aluno.</p></details>';
   return h+'</section>';}
 const REC_ST=new Map();
 function recCorpo(h){const L=[];for(let e=h.nextElementSibling;e;e=e.nextElementSibling){if(e.matches('.secH,.tabbar,nav,.gSave,.anSel')||(e.tagName==='SECTION'&&e.querySelector(':scope>h2:first-child')))break;L.push(e);}return L;}
