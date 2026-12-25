@@ -1007,10 +1007,10 @@ function vMais(){
    +'<div class="item" data-act="gen"><span class="leadIco">'+ico('printer')+'</span><div style="flex:1"><b>Gerar cartões-resposta</b><div class="muted">de 1 a 60 questões</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
    +'<div class="item" data-act="openAn"><span class="leadIco">'+ico('chart')+'</span><div style="flex:1"><b>Análises</b><div class="muted">turmas, alunos, descritores, evolução</div></div><span class="chev">'+ico('chevR',20)+'</span></div></section>'
    +'<p class="secH">Backup dos dados</p><section><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
-   +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button><button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
+   +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Prova em PDF com “Ver questão” · 25/12 (v34)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Backup com as questões das provas · 25/12 (v35)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2099,9 +2099,10 @@ const acts={
   qdet(el){const q=+el.dataset.q;view.qopen=view.qopen===q?null:q;render();},
   conf(el){const q=+el.dataset.q;cap.sets[q].done=true;(cap.manual=cap.manual||{})[q]={resp:cap.resp[q]};render();},
   saveCap(){doSave(true);},saveStay(){doSave(false);},
-  bkShare(){const name='backup-cartao-'+todayStr()+'.txt';const text=backupText();
+  bkShare(){if(!QPRONTO&&DB.avaliacoes.some(a=>a.qimg)){toast('Preparando as questões. Toque de novo.');return;}
+    const name='backup-cartao-'+todayStr()+'.txt';const arq=backupArquivo(),text=backupText();
     const done=()=>{DB.lastBackup=Date.now();save();render();};
-    sendFile(name,text,'text/plain',true).then(r=>{
+    sendFile(name,arq,'text/plain',true).then(r=>{
       if(r==='share'){done();return;}
       const m=modal('<h2>Salvar backup</h2><p>Este aparelho não gera arquivo daqui. Faça assim: toque em <b>Copiar backup</b>, abra o app <b>Notas</b>, crie uma nota nova e <b>cole</b>. Pronto.</p><textarea readonly rows="5" id="bkbox">'+esc(text)+'</textarea><div class="btns"><button class="btn" data-x="no">Fechar</button><button class="btn2" data-x="cp">Copiar backup</button></div>');
       m.addEventListener('click',async e=>{const x=e.target.dataset.x;if(x==='no')m.remove();if(x==='cp'){const ta=m.querySelector('#bkbox');let okc=false;try{await navigator.clipboard.writeText(text);okc=true;}catch(er){try{ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,text.length);okc=document.execCommand('copy');}catch(e2){}}
@@ -2116,16 +2117,17 @@ const acts={
   bkImport(){const m=modal('<h2>Restaurar backup</h2><p class="muted">Isto substitui os dados atuais deste aparelho.</p><label class="btn">'+ico('upload')+'Escolher arquivo de backup<input class="hid" id="bkf" type="file" accept=".json,application/json,text/plain"></label><label>Ou cole o texto do backup<textarea id="bkt" rows="4"></textarea></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn2" data-x="go">Restaurar</button></div>');
     const apply=text=>{let o;
       try{o=JSON.parse(text);}catch(e){m.remove();infoBox('<p><b>Backup não restaurado.</b></p><p>O arquivo não pôde ser lido. Seus dados atuais não foram alterados.</p>');return;}
+      const quest=qLimpa(o&&o.questoes),nq=Object.keys(quest).length;if(o)delete o.questoes;
       const err=validateBackup(o);
       if(err){m.remove();infoBox('<p><b>Backup não restaurado.</b></p><p>Problema encontrado: '+esc(err)+'</p><p>Seus dados atuais não foram alterados.</p>');return;}
       m.remove();
-      confirmBox('Este backup contém: '+backupResumo(o)+'. Os dados atuais deste aparelho ('+backupResumo(DB)+') serão substituídos. Uma cópia de segurança dos dados atuais será guardada antes. Continuar?','Restaurar',()=>{
+      confirmBox('Este backup contém: '+backupResumo(o)+(nq?', questões de '+nq+' prova(s)':'')+'. Os dados atuais deste aparelho ('+backupResumo(DB)+') serão substituídos. Uma cópia de segurança dos dados atuais será guardada antes. Continuar?','Restaurar',()=>{
         const antes=JSON.stringify(DB);
         try{localStorage.setItem(KEY_PREV,antes);}catch(e){}
         const novo=Object.assign({v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null,escola:''},migrate(o));delete novo.app;delete novo.exportadoEm;
         DB=novo;
         if(!save()){DB=JSON.parse(antes);infoBox('<p><b>Não foi possível gravar o backup neste aparelho.</b></p><p>Seus dados anteriores foram mantidos.</p>');return;}
-        nav('home');toast('Backup restaurado');});};
+        nav('home');toast('Backup restaurado');qRestaura(quest);});};
     m.addEventListener('click',e=>{const x=e.target.dataset.x;if(x==='no')m.remove();if(x==='go')apply(m.querySelector('#bkt').value);});
     m.addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files[0]){const r=new FileReader();r.onload=()=>apply(String(r.result));r.readAsText(e.target.files[0]);}});}
 };
@@ -3142,7 +3144,7 @@ function pdfSecao(av){const n=(av.qimg||[]).length;
   return '<p class="secH">Prova em PDF</p><section><p class="muted tight">'+(n?n+' de '+av.nq+' questões salvas. O botão “Ver questão” aparece nas análises.':'Adicione o PDF da prova. Cada questão deve começar com o número e um ponto (1. 2. 3.).')+'</p>'
     +(n?'<div class="vqList">'+av.qimg.map(k=>'<button type="button" class="vq" data-act="verQ" data-av="'+av.id+'" data-q="'+(k-1)+'">Q'+k+'</button>').join('')+'</div>':'')
     +'<label class="btn2">'+ico('upload')+(n?'Trocar o PDF':'Adicionar prova em PDF')+'<input class="hid" type="file" accept="application/pdf,.pdf" data-pdfq="'+av.id+'"></label>'
-    +(n?'<button class="btn2 danger" data-act="pdfqDel" data-av="'+av.id+'">'+ico('trash')+'Remover as questões</button>':'')+'<p class="muted tight">As imagens ficam só neste aparelho e não entram no backup. Guarde o PDF.</p></section>';}
+    +(n?'<button class="btn2 danger" data-act="pdfqDel" data-av="'+av.id+'">'+ico('trash')+'Remover as questões</button>':'')+'<p class="muted tight">As imagens entram no backup em arquivo, mas não no backup copiado como texto.</p></section>';}
 async function pdfImportar(avId,file){const av=avalById(avId);if(!av||!file)return;
   const wait=modal('<h2>Lendo a prova…</h2><p class="muted">Pode levar alguns segundos.</p>');let imgs;
   try{imgs=await pdfQuestoes(await file.arrayBuffer());}catch(e){console.error(e);wait.remove();infoBox('<p>'+(e.message==='paginas'?'O PDF tem mais de 30 páginas.':'Não consegui ler este PDF neste aparelho.')+'</p>');return;}
@@ -3152,13 +3154,25 @@ async function pdfImportar(avId,file){const av=avalById(avId);if(!av||!file)retu
   const m=modal('<h2>'+uso.length+' questões encontradas</h2>'+(falta.length?'<p class="bad">Não encontrei: '+falta.join(', ')+'.</p>':'')+(sobra?'<p class="bad">A avaliação tem '+av.nq+' questões; '+sobra+' a mais no PDF ficam de fora.</p>':'')+'<p class="muted">Confira os recortes antes de salvar.</p><div class="vqPrev">'+uso.map(k=>'<p><b>Questão '+k+'</b></p><img alt="Questão '+k+'" src="'+imgs[k]+'">').join('')+'</div><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
   m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok'){m.remove();return;}
     const g={};uso.forEach(k=>g[k]=imgs[k]);
-    try{await qdbDo('readwrite',s=>s.put({nome:file.name,imgs:g},avId));}catch(err){toast('Não consegui salvar. Verifique o espaço do aparelho.');return;}
+    try{await qdbDo('readwrite',s=>s.put({nome:file.name,imgs:g},avId));QCACHE[avId]={nome:file.name,imgs:g};}catch(err){toast('Não consegui salvar. Verifique o espaço do aparelho.');return;}
     m.remove();const a=avalById(avId);a.qimg=uso;save();render();toast('Questões salvas ✓');});}
 document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.pdfq){const f=i.files&&i.files[0];i.value='';if(f)pdfImportar(i.dataset.pdfq||view.id,f);}});
 Object.assign(acts,{
   verQ(el){verQ(el.dataset.av,+el.dataset.q);},
-  pdfqDel(el){const id=el.dataset.av;confirmBox('Remover as imagens das questões desta avaliação? Os resultados não mudam.','Remover',async()=>{try{await qdbDo('readwrite',s=>s.delete(id));}catch(e){}const a=avalById(id);delete a.qimg;save();render();});}
+  pdfqDel(el){const id=el.dataset.av;confirmBox('Remover as imagens das questões desta avaliação? Os resultados não mudam.','Remover',async()=>{try{await qdbDo('readwrite',s=>s.delete(id));delete QCACHE[id];}catch(e){}const a=avalById(id);delete a.qimg;save();render();});}
 });
+
+// ---- questões no backup em arquivo ----
+// cópia em memória: o compartilhamento do iPhone precisa do texto pronto na hora do toque
+const QCACHE={};let QPRONTO=false;
+const qCarga=(async()=>{try{const db=await qdb();await new Promise((ok,no)=>{const t=db.transaction('q','readonly'),c=t.objectStore('q').openCursor();c.onsuccess=()=>{const x=c.result;if(x){if(!QCACHE[x.key])QCACHE[x.key]=x.value;x.continue();}};t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});QPRONTO=true;}catch(e){console.error(e);}})();
+function qDoBackup(){const o={};DB.avaliacoes.forEach(a=>{if(a.qimg&&a.qimg.length&&QCACHE[a.id])o[a.id]=QCACHE[a.id];});return o;}
+function backupArquivo(){const o=JSON.parse(backupText()),q=qDoBackup();if(Object.keys(q).length)o.questoes=q;return JSON.stringify(o);}
+function qLimpa(q){const o={};Object.keys(q&&typeof q==='object'?q:{}).forEach(id=>{const d=q[id];if(!d||!d.imgs)return;const g={};Object.keys(d.imgs).forEach(k=>{if(/^\d+$/.test(k)&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d.imgs[k]))g[k]=d.imgs[k];});if(Object.keys(g).length)o[id]={nome:String(d.nome||''),imgs:g};});return o;}
+async function qRestaura(q){const ids=Object.keys(q);if(!ids.length)return;
+  try{await qdbDo('readwrite',s=>{ids.forEach(id=>s.put(q[id],id));});ids.forEach(id=>QCACHE[id]=q[id]);toast('Backup restaurado com as questões ✓');}
+  catch(e){console.error(e);infoBox('<p><b>Os dados foram restaurados, mas as imagens das questões não.</b></p><p>Verifique o espaço do aparelho e restaure o arquivo de novo.</p>');}}
+function qAviso(){const n=Object.keys(qDoBackup()).length;return '<p class="muted tight">'+(n?'O arquivo inclui as questões de '+n+' prova(s). O texto copiado não leva as imagens.':'O arquivo leva as imagens das questões; o texto copiado não.')+'</p>';}
 const REC_ST=new Map();
 function recCorpo(h){const L=[];for(let e=h.nextElementSibling;e;e=e.nextElementSibling){if(e.matches('.secH,.tabbar,nav,.gSave,.anSel')||(e.tagName==='SECTION'&&e.querySelector(':scope>h2:first-child')))break;L.push(e);}return L;}
 function recPor(h,ab){h.setAttribute('aria-expanded',ab);recCorpo(h).forEach(e=>e.classList.toggle('rec',!ab));}
