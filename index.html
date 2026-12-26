@@ -1092,7 +1092,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Barras maiores e chamada ajustada · 25/12 (v40)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Conteúdo da aula independente · 26/12 (v41)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2465,7 +2465,9 @@ function vGCh(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.dat
     if(!al.length)h+='<p class="muted">Cadastre alunos em Alunos.</p>';
     al.forEach(a=>{const k=dr.f[a.id]||0;h+='<div class="item" data-act="gFalta" data-a="'+a.id+'"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><span class="gSeg"><span data-act="gSeg" data-v="p" data-a="'+a.id+'" class="'+(k?'':'on p')+'">Presente</span><span data-act="gSeg" data-v="f" data-a="'+a.id+'" class="'+(k?'on f':'')+'">'+(k&&dr.n>1?'Falta ×'+k:'Falta')+'</span></span></div>';});
     h+='</section>'+(dr.n>1?'<p class="muted tight">Com mais de uma aula, cada toque soma uma falta; depois volta a presente.</p>':'')
-     +'<label style="margin-top:.8rem">Conteúdo dado na aula (diário)<textarea rows="3" data-g="chDiario" placeholder="O que foi trabalhado">'+esc(dr.diario)+'</textarea></label>';}
+;}
+    else h+='';
+    h+='<label style="margin-top:.8rem">Conteúdo dado na aula (diário)<textarea rows="3" data-g="chDiario" placeholder="O que foi trabalhado">'+esc((gPlanRec(t,d)||{}).d||'')+'</textarea></label><p class="muted tight">Salvo automaticamente, mesmo sem chamada no app.</p>';
   }
   const mine=gPend().filter(x=>x.t.id===t.id&&x.d!==d);
   if(mine.length){h+='<p class="secH">Outros dias pendentes no sistema</p><section>';mine.forEach(x=>{h+='<div class="item" data-act="gGoCh" data-id="'+t.id+'" data-d="'+x.d+'"><div style="flex:1"><b>'+gDt(x.d)+'</b><div class="muted">'+(x.r?'chamada feita aqui, falta lançar':'chamada ainda não lançada')+'</div></div><span class="chev">'+ico('chevR',20)+'</span></div>';});h+='</section>';}
@@ -2685,7 +2687,7 @@ Object.assign(acts,{
       if(r){const mudou=!r.sem&&(r.n!==gDr.n||JSON.stringify(Object.keys(r.f).sort().map(x=>[x,r.f[x]]))!==JSON.stringify(Object.keys(f).sort().map(x=>[x,f[x]])));
         r.n=gDr.n;r.f=f;if(r.sem){delete r.sem;toast('Chamada salva ✓');}else if(mudou&&r.sis){r.sis=false;r.alt=Date.now();toast('Chamada alterada: lance de novo no sistema');}else toast('Chamada salva ✓');}
       else{t.cham[d]={n:gDr.n,f,sis:false,t:Date.now()};toast('Chamada salva. Falta lançar no sistema.');}
-      if(gDr.diario.trim()||t.plan[d])gPlanRec(t,d,true).d=gDr.diario;}
+      }
     gDr=null;save();gR();},
   gSaveC(){const nome=$('#gcNome').value.trim();if(!nome){toast('Digite o nome da turma');return;}
     const V=gNum($('#gcV').value),M=gNum($('#gcM').value);if(V==null||V<=0||M==null||M<0||M>V){toast('Confira o valor e a média do bimestre');return;}
@@ -2756,7 +2758,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const app=$('#app');
   app.addEventListener('input',e=>{const el=e.target,g=el.dataset&&el.dataset.g;if(!g)return;const t=view.id?gTurma(view.id):null;if(!t)return;
     if(g==='plT'&&gDr&&gDr.kind==='plan'){gDr[el.dataset.k==='p'?'p':'dd']=el.value;gMark();}
-    else if(g==='chDiario'&&gDr&&gDr.kind==='ch'){gDr.diario=el.value;gMark();}
+    else if(g==='chDiario'){const d=view.date;if(el.value||t.plan[d]){gPlanRec(t,d,true).d=el.value;save();}if(gDr&&gDr.kind==='ch'&&gDr.d===d)gDr.diario=el.value;}
     else if(g==='nota'&&gDr&&gDr.kind==='nota'){const c=gNotaCtx(el);if(!c)return;const v=el.value.trim(),n=v===''?null:gNum(v);if(v!==''&&(n==null||n<0||n>c.mx+1e-9))return;
       gSetNota(gDr,c.a,el.dataset.a,el.dataset.i,n);gMark();const tt=document.getElementById('gt_'+el.dataset.a);if(tt)tt.textContent=gF(gDrTot(c.a,gDr.v[el.dataset.a]));}
     else if(g==='compU'&&gDr&&gDr.kind==='rec'){gDr.u[el.dataset.a]=el.checked;gMark();gRecPrev(el,t);}
