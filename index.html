@@ -668,6 +668,18 @@ p.secH+section>.item,p.secH+section>.al{margin-left:-.85rem;margin-right:-.85rem
 .sRow+*{}.secH+section .seg[role=group]:has([data-act=salaLado]){display:grid;grid-template-columns:repeat(4,1fr)}.seg button[data-act=salaLado]{padding:0 .1rem;font-size:.82rem}
 .sLista{max-height:50vh;overflow-y:auto}.sLista .btn2.cur{border-color:var(--mark)}
 @media print{.sala.print,.sala.print *{color:#0a1f38!important;background:#fff!important;border-color:#0a1f38!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sala.print{padding:6mm 4mm}.sala.print .sFt{border:0}}
+
+/* v43 */
+.secH,section>h2:first-child,.secH.recH[aria-expanded]{position:relative;padding-right:2.7rem!important}
+.secH.recH[aria-expanded]::after,section>h2.recH:first-child[aria-expanded]::after{content:""!important;flex:1 1 0!important;width:auto!important;height:2px!important;min-width:.6rem;margin:0!important;border:0!important;border-radius:0!important;transform:none!important;order:1;opacity:.65;background:linear-gradient(90deg,var(--mark),var(--ln))!important}
+.secH.recH[aria-expanded],section>h2.recH:first-child[aria-expanded]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6b7f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") right .85rem center/1.15rem 1.15rem no-repeat,linear-gradient(180deg,var(--acTint),var(--card))!important}
+.secH.recH[aria-expanded=true],section>h2.recH:first-child[aria-expanded=true]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6b7f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .85rem center/1.15rem 1.15rem no-repeat,linear-gradient(180deg,var(--acTint),var(--card))!important}
+.dotp .dpMT{fill:#d35400;font-weight:800;font-size:11.5px}
+details.como{margin:.8rem 0 0!important;padding:0!important;border-width:1px 0 0!important;border-radius:0!important;background:none!important;box-shadow:none!important}details.como summary{margin:0!important;cursor:pointer;list-style:none;padding:.8rem 0 .3rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mark)}details.como summary::-webkit-details-marker{display:none}details.como summary::after{content:" ›";font-size:1.1rem}details.como[open] summary::after{content:" ⌄"}
+.cmpRow{gap:.6rem!important}.cmpRow .cmpG{flex:1 0 5.6rem!important}.cmpRow .cmpBars{height:17rem!important;gap:2px!important}.cmpRow button.cmpB{max-width:1.25rem!important}.cmpRow .cmpN{font-size:.72rem}.cmpRow button.cmpB i{border-radius:.25rem .25rem 0 0!important}.cmpRow .cmpNum span{font-size:.66rem}.cmpRow .cmpL b{font-size:.68rem}
+.sArea{height:2.6rem!important}.salaIn>.sM{z-index:4}
+.sD{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sD.orig{opacity:.35}.sD.alvo{outline:3px solid var(--mark);outline-offset:2px}
+.sD.sGhost{position:fixed;z-index:99;transform:translate(-50%,-60%) scale(1.08);pointer-events:none;box-shadow:0 10px 22px rgba(7,28,54,.35);background:var(--card)}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1128,7 +1140,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Mapa da sala e anotações · 27/12 (v42)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Ajustes da sala e gráficos · 27/12 (v43)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1277,7 +1289,7 @@ function vSum(){
   const rows=la.map(a=>{const r=av.res[a.id];if(!r)return{a,k:'pend'};if(r.st==='faltou')return{a,k:'faltou'};const s=score(av,r);return{a,k:'ok',ok:s.ok,tot:s.tot,b:s.tot?bandOf(s.ok,s.tot):null};});
   const done=rows.filter(x=>x.k==='ok'&&x.b);
   const parts=['r','o','y','g'].map(k=>({k,c:done.filter(x=>x.b===k).length,color:BANDS[k][0],label:BANDS[k][1]}));
-  h+='<p class="secH">Resumo da turma</p><section>'+pontosHtml(t,av)+'</section>';
+  h+='<p class="secH">Mediana e distribuição</p><section>'+pontosHtml(t,av)+'</section>';
   if(full)h+='<p class="secH">Alunos por faixa de acerto</p><section>'+pieSvg(parts)+pieLegend(parts,true)+faixaBars(parts,done)+'</section>';
   if(full)h+=mapaAval(av,t);
   // barras por questão
@@ -1816,7 +1828,7 @@ function vAnT(){
   const part=A.E.reduce((a,e)=>a+e.n,0),falt=A.E.reduce((a,e)=>a+e.falt,0),sok=A.E.reduce((a,e)=>a+e.ok,0),stot=A.E.reduce((a,e)=>a+e.tot,0);
   if(!part)return h+'<p class="secH">Sem dados</p><section><p>Ainda não há cartões corrigidos nesta turma'+((periodo.de||periodo.ate)?' no período escolhido':'')+'.</p></section>'+(P==='turma'?compHtml(t):'');
   if(P==='turma'){
-  h+='<p class="secH">Resumo da turma</p><section>'+'<div class="kpis c4"><div class="kpi"><b>'+t.alunos.length+'</b><span>alunos</span></div><div class="kpi"><b>'+A.evs.length+((periodo.de||periodo.ate)?' de '+A.todas.length:'')+'</b><span>avaliações</span></div><div class="kpi"><b>'+pct(sok,stot)+'%</b><span>acerto geral</span></div><div class="kpi"><b>'+pct(falt,falt+part)+'%</b><span>faltas</span></div></div><p class="muted">Acertos: <b>'+sok+'/'+stot+'</b> no período.</p>'+(full?'<button class="btn2" data-act="csvAn" style="margin:0">'+ico('download')+'Exportar análise da turma (CSV)</button>':'')+(P==='turma'?pontosTurma(t,A):'')+'</section>';
+  h+='<p class="secH">Resumo da turma</p><section>'+'<div class="kpis c4"><div class="kpi"><b>'+t.alunos.length+'</b><span>alunos</span></div><div class="kpi"><b>'+A.evs.length+((periodo.de||periodo.ate)?' de '+A.todas.length:'')+'</b><span>avaliações</span></div><div class="kpi"><b>'+pct(sok,stot)+'%</b><span>acerto geral</span></div><div class="kpi"><b>'+pct(falt,falt+part)+'%</b><span>faltas</span></div></div><p class="muted">Acertos: <b>'+sok+'/'+stot+'</b> no período.</p>'+'</section>'+(P==='turma'?pontosTurma(t,A):'');
   h+=compHtml(t);
   
   }
@@ -2883,8 +2895,8 @@ function vCmp(){
       +'<div class="mdBar">'+MV.map(m=>G[m[0]].length?'<i class="'+m[0]+'" style="flex:'+G[m[0]].length+'"></i>':'').join('')+'</div>'
       +'<div class="mdCards">'+MV.map(m=>'<button class="'+m[0]+(CMP.mv===m[0]?' on':'')+'" data-act="cmpMv" data-m="'+m[0]+'" aria-pressed="'+(CMP.mv===m[0])+'"><em>'+m[1]+'</em><b>'+G[m[0]].length+'</b><span>'+m[2]+'</span></button>').join('')+'</div>'
       +'<p class="muted tight">'+tot+' aluno(s) fizeram as duas. Toque num quadro para ver os nomes.</p>';
-    if(CMP.mv){const l=G[CMP.mv].sort((u,v)=>u.x.nome.localeCompare(v.x.nome,'pt-BR')),pill=o=>'<span class="mdP" style="background:'+BANDG[o.k]+'22;border-color:'+BANDG[o.k]+'"><b>'+o.p+'%</b><small>'+BANDS[o.k][1]+'</small></span>';
-      h+=(l.length?l.map(o=>{const dif=o.x.p-o.p.p;return '<div class="mdAl '+CMP.mv+'"><div class="mdN"><b>'+esc(o.x.nome)+'</b><span>'+(dif>0?'+':'')+dif+' pontos</span></div><div class="mdFx">'+pill(o.p)+'<i>→</i>'+pill(o.x)+'</div></div>';}).join(''):'<p class="muted">Nenhum aluno.</p>');}
+    if(CMP.mv){const l=G[CMP.mv].sort((u,v)=>u.x.nome.localeCompare(v.x.nome,'pt-BR')),tg=o=>'<span class="fxt" style="border-color:'+BANDG[o.k]+'">'+BANDS[o.k][1]+' <small>('+o.p+'%)</small></span>';
+      h+='<div class="mvl">'+(l.length?l.map(o=>'<div><b>'+esc(o.x.nome)+'</b><p>estava '+tg(o.p)+' → está '+tg(o.x)+'</p></div>').join(''):'<p class="muted">Nenhum aluno.</p>')+'</div>';}
     h+='</section>';}
   return h;}
 function cmpRender(){const y=window.scrollY,e=document.getElementById('cmpSc'),x=e?e.scrollLeft:0;render();const n=document.getElementById('cmpSc');if(n)n.scrollLeft=x;window.scrollTo(0,y);}
@@ -3373,10 +3385,10 @@ function pontosHtml(t,av){
   const v=L.map(x=>x.v),med=quantil(v,.5),q1=quantil(v,.25),q3=quantil(v,.75),mean=v.reduce((a,b)=>a+b,0)/v.length,P=x=>Math.round(x)+'%';
   const W=360,pl=22,iw=W-pl*2,R=9,cols=new Map();
   const pts=L.map(x=>{const c=Math.round(x.v/100*iw/(R*2));const k=cols.get(c)||0;cols.set(c,k+1);return{x:pl+c*R*2*(iw/(Math.round(iw/(R*2))*R*2)),k,n:x.nome,v:x.v};});
-  const mx=Math.max(...cols.values()),H=Math.max(118,mx*(R*2+1)+40),base=H-24,X=p=>pl+iw*p/100;
+  const mx=Math.max(...cols.values()),H=Math.max(134,mx*(R*2+1)+56),base=H-24,X=p=>pl+iw*p/100;
   let s='<svg viewBox="0 0 '+W+' '+H+'" class="dotp" role="img" aria-label="Um ponto por aluno">';
-  s+='<rect x="'+X(q1)+'" y="8" width="'+Math.max(1,X(q3)-X(q1))+'" height="'+(base-8)+'" class="dpIq"/>';
-  s+='<line x1="'+X(med)+'" x2="'+X(med)+'" y1="4" y2="'+base+'" class="dpMd"/><line x1="'+X(mean)+'" x2="'+X(mean)+'" y1="4" y2="'+base+'" class="dpMe"/>';
+  s+='<rect x="'+X(q1)+'" y="20" width="'+Math.max(1,X(q3)-X(q1))+'" height="'+(base-20)+'" class="dpIq"/>';
+  s+='<line x1="'+X(med)+'" x2="'+X(med)+'" y1="20" y2="'+base+'" class="dpMd"/><line x1="'+X(mean)+'" x2="'+X(mean)+'" y1="18" y2="'+base+'" class="dpMe"/><text x="'+Math.max(36,Math.min(W-36,X(mean)))+'" y="13" text-anchor="middle" class="dpMT">média '+P(mean)+'</text>';
   s+='<line x1="'+(pl-R)+'" x2="'+(W-pl+R)+'" y1="'+(base+2)+'" y2="'+(base+2)+'" class="dpAx"/>';
   pts.forEach(p=>{s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+(base-R-1-p.k*(R*2+1))+'" r="'+R+'" class="dpPt" data-act="dpt" data-n="'+esc(p.n+' · '+P(p.v))+'"/>';});
   s+='<text x="'+pl+'" y="'+(H-7)+'" text-anchor="middle">0%</text><text x="'+(W/2)+'" y="'+(H-7)+'" text-anchor="middle" class="dpT">mediana '+P(med)+'</text><text x="'+(W-pl)+'" y="'+(H-7)+'" text-anchor="middle">100%</text></svg>';
@@ -3389,10 +3401,10 @@ function pontosHtml(t,av){
   else tx='Os alunos estão espalhados: a metade central vai de '+P(q1)+' a '+P(q3)+'.';
   return h+s+'<div class="hmdet muted dpNome">Toque num ponto pra ver quem é o aluno.</div><p style="margin:.6rem 0">'+tx+'</p>'
    +'<p class="note">Linha tracejada = mediana ('+P(med)+') · linha laranja = média ('+P(mean)+') · faixa azul = metade central ('+P(q1)+' a '+P(q3)+').</p>'
-   +'<div class="como"><p class="ctlLabel">Como entender</p><p><b>O que é:</b> a posição de cada aluno de 0 a 100, com a faixa azul marcando a metade central.</p><p><b>Como ler:</b> procure agrupamentos e buracos. Dois montes separados indicam dois ritmos na sala. Um monte só, turma parecida. Pontos isolados nas pontas são alunos pra olhar individualmente.</p><p><b>Que decisão melhora:</b> ajuda a formar grupos de reforço e de aprofundamento, sem planejar a aula pra um “aluno médio” que não existe.</p><p><b>Cuidado:</b> com poucos alunos ou poucas questões, os grupos podem mudar de uma prova pra outra.</p></div>';}
+   +'<details class="como"><summary>Como entender</summary><p><b>O que é:</b> a posição de cada aluno de 0 a 100, com a faixa azul marcando a metade central.</p><p><b>Como ler:</b> procure agrupamentos e buracos. Dois montes separados indicam dois ritmos na sala. Um monte só, turma parecida. Pontos isolados nas pontas são alunos pra olhar individualmente.</p><p><b>Que decisão melhora:</b> ajuda a formar grupos de reforço e de aprofundamento, sem planejar a aula pra um “aluno médio” que não existe.</p><p><b>Cuidado:</b> com poucos alunos ou poucas questões, os grupos podem mudar de uma prova pra outra.</p></details>';}
 function pontosTurma(t,A){const L=A.evs.filter(av=>notasLista(av,t).length);if(!L.length)return '';
   const av=L.find(x=>x.id===view.dpa)||L[L.length-1];
-  return '<div style="margin-top:.8rem">'+(L.length>1?'<div class="frow">'+fsel('dpa','Avaliação dos pontos',L.map(x=>[x.id,x.nome]),av.id)+'</div>':'')+pontosHtml(t,av)+'</div>';}
+  return '<p class="secH">Mediana e distribuição</p><section>'+(L.length>1?'<div class="frow">'+fsel('dpa','Avaliação dos pontos',L.map(x=>[x.id,x.nome]),av.id)+'</div>':'')+pontosHtml(t,av)+'</section>';}
 
 // ---------- aluno × descritor ----------
 mapaHtml=function(t,A){
@@ -3454,7 +3466,7 @@ const nomeCurto=(a,al)=>{const p=a.nome.trim().split(/\s+/);if(p.length<2)return
 const pClamp=p=>Math.max(6,Math.min(94,Math.round(p)));
 function paredeSty(o){const p=pClamp(o.p);return o.l==='frente'?'left:'+p+'%;top:0':o.l==='fundo'?'left:'+p+'%;top:100%':o.l==='esq'?'left:0;top:'+p+'%':'left:100%;top:'+p+'%';}
 function salaHtml(t,opt){const s=salaDe(t),al=gAlunos(t),by=new Map(al.map(a=>[a.id,a])),dr=opt&&opt.dr;
-  let h='<div class="sala'+(opt&&opt.print?' print':'')+'"><div class="salaIn"><div class="sQ sW '+s.quadro.l+'" data-drag="quadro" style="'+paredeSty(s.quadro)+'">QUADRO</div><div class="sP sW '+s.porta.l+'" data-drag="porta" style="'+paredeSty(s.porta)+'">PORTA</div><div class="sArea"><div class="sM" data-drag="mesa" style="left:'+s.mesa.x+'%;top:'+s.mesa.y+'%">Mesa do professor</div></div><div class="sFilas" style="grid-template-columns:repeat('+Math.max(1,s.filas.length)+',minmax(0,1fr))">';
+  let h='<div class="sala'+(opt&&opt.print?' print':'')+'"><div class="salaIn"><div class="sQ sW '+s.quadro.l+'" data-drag="quadro" style="'+paredeSty(s.quadro)+'">QUADRO</div><div class="sP sW '+s.porta.l+'" data-drag="porta" style="'+paredeSty(s.porta)+'">PORTA</div><div class="sArea"></div><div class="sM" data-drag="mesa" style="left:'+s.mesa.x+'%;top:'+(s.mesa.v?s.mesa.y+'%':'2.6rem')+'">Mesa do professor</div><div class="sFilas" style="grid-template-columns:repeat('+Math.max(1,s.filas.length)+',minmax(0,1fr))">';
   s.filas.forEach((n,f)=>{h+='<div class="sFila"><div class="sFt">FILA '+(f+1)+'</div>';for(let r=0;r<n;r++){const k=f+'-'+r,a=by.get(s.lug[k]),falta=dr&&a&&dr.f[a.id]>0;
     h+='<button type="button" class="sD'+(a?'':' vz')+(dr&&a?(falta?' fl':' pr'):'')+(view.sk===k?' sel':'')+'" data-act="salaD" data-k="'+k+'"><span>'+(a?esc(nomeCurto(a,al))+(falta&&dr.n>1?' ×'+dr.f[a.id]:''):'Vazia')+'</span></button>';}h+='</div>';});
   return h+'</div></div></div>';}
@@ -3470,11 +3482,10 @@ function vGMapa(){const t=gTurma(view.id);if(!t)return gMissing();const s=salaDe
     h+='<p><b>'+(al.length-nf)+' presente(s), '+nf+' faltoso(s)</b> <span class="muted">· '+dr.n+' aula(s) · toque na mesa pra marcar falta</span></p>'+salaHtml(t,{dr});
     if(sem.length)h+='<p class="ctlLabel">Sem lugar</p>'+sem.map(a=>'<div class="item" data-act="gFalta" data-a="'+a.id+'"><b style="flex:1;min-width:0">'+esc(a.nome)+'</b><span class="gChip '+(dr.f[a.id]?'f':'p')+'">'+(dr.f[a.id]?'Falta':'Presente')+'</span></div>').join('');
     return h+'<button class="btn2" data-act="gGoCh" data-id="'+t.id+'" data-d="'+d+'">Abrir a Chamada completa</button>'+gSaveBar();}
-  h+=salaHtml(t)+'<p><b>'+(al.length-sem.length)+' de '+al.length+' alunos com lugar</b> <span class="muted">· toque numa mesa pra mexer · arraste o quadro, a porta e a mesa do professor</span></p>';
+  h+=salaHtml(t)+'<p><b>'+(al.length-sem.length)+' de '+al.length+' alunos com lugar</b> <span class="muted">· toque numa mesa pra mexer · arraste o quadro, a porta e a mesa do professor · segure numa mesa e arraste para trocar de lugar</span></p>';
   h+='<p class="secH">Sem lugar</p><section>'+(sem.length?'<div class="pills">'+sem.map(a=>'<button type="button" data-act="salaSem" data-a="'+a.id+'">'+esc(a.nome)+'</button>').join('')+'</div><p class="muted tight">Toque num nome pra colocar na primeira mesa vazia.</p>':'<p class="muted">'+(al.length?'Todo mundo com lugar.':'Cadastre alunos em Alunos.')+'</p>')+'</section>';
   const st=(a,d,x)=>'<button type="button" class="stp" data-act="'+a+'" '+x+' data-n="'+d+'">'+(d<0?'−':'+')+'</button>';
   h+='<p class="secH">Filas e cadeiras</p><section>'+s.filas.map((n,f)=>'<div class="sRow"><span>Fila '+(f+1)+'</span>'+st('salaCad',-1,'data-f="'+f+'"')+'<b>'+n+'</b>'+st('salaCad',1,'data-f="'+f+'"')+'<button type="button" class="lnk bad" data-act="salaRemF" data-f="'+f+'">Remover</button></div>').join('')+'<div class="sRow"><span>Nova fila</span><button type="button" class="stp" data-act="salaNovaF">+</button></div></section>';
-  [['porta','Porta'],['quadro','Quadro']].forEach(([k,nm])=>{h+='<p class="secH">'+nm+'</p><section><div class="seg" role="group">'+PAREDES.map(p=>'<button data-act="salaLado" data-k="'+k+'" data-v="'+p[0]+'"'+(s[k].l===p[0]?' class="on"':'')+'>'+p[1]+'</button>').join('')+'</div><div class="sRow"><span>Posição na parede</span>'+st('salaPos',-1,'data-k="'+k+'"')+'<b>'+s[k].p+'%</b>'+st('salaPos',1,'data-k="'+k+'"')+'</div></section>';});
   return h+'<div class="two" style="margin-top:.8rem"><button class="btn" data-act="salaSortear">Sortear lugares</button><button class="btn2" data-act="salaPrint">Imprimir / PDF</button></div>';}
 function salaSalvar(){save();gR();}
 function salaMesa(k){const t=gTurma(view.id),s=salaDe(t),al=gAlunos(t),atual=s.lug[k];
@@ -3485,13 +3496,27 @@ function salaMesa(k){const t=gTurma(view.id),s=salaDe(t),al=gAlunos(t),atual=s.l
     if(b){const id=b.dataset.al,de=onde(id);if(de){if(atual&&de!==k)s.lug[de]=atual;else delete s.lug[de];}s.lug[k]=id;m.remove();salaSalvar();}});}
 let salaArr=null;
 document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.sala:not(.print) [data-drag]');if(!el||view.name!=='gMapa'||view.mm==='ch')return;e.preventDefault();salaArr={el,k:el.dataset.drag,moveu:false};});
-document.addEventListener('pointermove',e=>{if(!salaArr)return;const t=gTurma(view.id);if(!t)return;const s=salaDe(t),box=salaArr.el.closest(salaArr.k==='mesa'?'.sArea':'.salaIn').getBoundingClientRect();
+document.addEventListener('pointermove',e=>{if(!salaArr)return;const t=gTurma(view.id);if(!t)return;const s=salaDe(t),box=salaArr.el.closest('.salaIn').getBoundingClientRect();
   const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;salaArr.moveu=true;
-  if(salaArr.k==='mesa'){s.mesa={x:Math.round(Math.max(15,Math.min(85,x*100))),y:50};salaArr.el.style.left=s.mesa.x+'%';}
+  if(salaArr.k==='mesa'){s.mesa={x:Math.round(Math.max(14,Math.min(86,x*100))),y:Math.round(Math.max(3,Math.min(97,y*100))),v:1};salaArr.el.style.left=s.mesa.x+'%';salaArr.el.style.top=s.mesa.y+'%';}
   else{const d=[['frente',y],['fundo',1-y],['esq',x],['dir',1-x]].sort((a,b)=>a[1]-b[1])[0][0],o=s[salaArr.k];o.l=d;o.p=pClamp((d==='esq'||d==='dir'?y:x)*100);
     salaArr.el.style.cssText=paredeSty(o);salaArr.el.className=(salaArr.k==='porta'?'sP':'sQ')+' sW '+d;}});
 const salaSolta=()=>{if(!salaArr)return;const m=salaArr.moveu;salaArr=null;if(m)salaSalvar();};
 document.addEventListener('pointerup',salaSolta);document.addEventListener('pointercancel',salaSolta);
+// segurar numa mesa e arrastar para outra: troca os lugares
+let salaTr=null,salaSemClique=0;
+function trPonto(x,y){const d=document.elementFromPoint(x,y);return d&&d.closest&&d.closest('.sala:not(.print) .sD');}
+function trFim(){if(!salaTr)return;clearTimeout(salaTr.tm);if(salaTr.g)salaTr.g.remove();document.querySelectorAll('.sD.orig,.sD.alvo').forEach(e=>e.classList.remove('orig','alvo'));salaTr=null;}
+function trMover(x,y){const q=salaTr;q.g.style.left=x+'px';q.g.style.top=y+'px';document.querySelectorAll('.sD.alvo').forEach(e=>e.classList.remove('alvo'));const d=trPonto(x,y);if(d&&d!==q.el)d.classList.add('alvo');}
+document.addEventListener('pointerdown',e=>{trFim();const el=e.target.closest&&e.target.closest('.sala:not(.print) .sD');if(!el||view.name!=='gMapa'||view.mm==='ch'||el.classList.contains('vz')||e.isPrimary===false)return;
+  const q=salaTr={el,k:el.dataset.k,x:e.clientX,y:e.clientY,on:false,g:null};
+  q.tm=setTimeout(()=>{if(salaTr!==q||!el.isConnected)return;q.on=true;const g=q.g=el.cloneNode(true);g.removeAttribute('data-act');g.classList.add('sGhost');g.style.width=el.offsetWidth+'px';document.body.appendChild(g);el.classList.add('orig');trMover(q.x,q.y);if(navigator.vibrate)navigator.vibrate(20);},260);});
+document.addEventListener('pointermove',e=>{const q=salaTr;if(!q)return;if(!q.on){if(Math.hypot(e.clientX-q.x,e.clientY-q.y)>10)trFim();return;}trMover(e.clientX,e.clientY);});
+document.addEventListener('touchmove',e=>{if(salaTr&&salaTr.on&&e.cancelable)e.preventDefault();},{passive:false});
+document.addEventListener('pointerup',e=>{const q=salaTr;if(!q)return;if(!q.on){trFim();return;}const d=trPonto(e.clientX,e.clientY),de=q.k;trFim();salaSemClique=Date.now();
+  if(!d||d.dataset.k===de)return;const t=gTurma(view.id),s=salaDe(t),para=d.dataset.k,a=s.lug[de],b=s.lug[para];if(!a)return;s.lug[para]=a;if(b)s.lug[de]=b;else delete s.lug[de];salaSalvar();});
+document.addEventListener('pointercancel',trFim);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.sala'))e.preventDefault();});
 document.addEventListener('change',e=>{if(e.target.id==='salaData'&&e.target.value){const v=e.target.value;gGuard(()=>{view.date=v;render();},()=>render());}});
 
 Object.assign(GV,{gAn:vGAn,gMapa:vGMapa});
@@ -3501,7 +3526,7 @@ Object.assign(acts,{
   mxPct(){view.semPct=!view.semPct;gR();},
   mxD(el){const t=turmaById(view.id),A=anData(t),d=el.dataset.d,D=A.D.find(x=>x.nome===d),i=descInfo(d);
     const L=A.stu.filter(s=>s.d[d]&&pct(s.d[d].ok,s.d[d].tot)<35);
-    mxMostra('<b>'+esc(d)+'</b>'+(i?' · '+esc(i.s):'')+' · turma '+(D?pct(D.ok,D.tot):0)+'%<br>Abaixo de 35%: '+(L.length?L.map(s=>esc(s.nome)+' ('+pct(s.d[d].ok,s.d[d].tot)+'%)').join(', '):'ninguém.'));},
+    mxMostra('<b>'+esc(d)+'</b>'+(i?' · <b>'+esc(i.s)+'</b><br>'+esc(i.f):'')+'<br>Turma: '+(D?pct(D.ok,D.tot):0)+'%<br>Abaixo de 35%: '+(L.length?L.map(s=>esc(s.nome)+' ('+pct(s.d[d].ok,s.d[d].tot)+'%)').join(', '):'ninguém.'));},
   mxA(el){const t=turmaById(view.id),A=anData(t),s=A.stu.find(x=>x.id===el.dataset.id);if(!s)return;
     const L=Object.keys(s.d).filter(k=>k!==SEMD).map(k=>({k,p:pct(s.d[k].ok,s.d[k].tot)})).sort((a,b)=>a.p-b.p),f=l=>l.length?l.map(x=>esc(x.k)+' ('+x.p+'%)').join(', '):'nenhum';
     mxMostra('<b>'+esc(s.nome)+'</b><br>Fracos (abaixo de 50%): '+f(L.filter(x=>x.p<50).slice(0,4))+'<br>Fortes (75% ou mais): '+f(L.filter(x=>x.p>=75).reverse().slice(0,4))+'<br><button type="button" class="sm" data-act="anAluno" data-id="'+s.id+'">Abrir análise do aluno</button>');},
@@ -3511,7 +3536,7 @@ Object.assign(acts,{
   anFix(el){const x=anLista(view.al).find(z=>z.id===el.dataset.id);if(x){x.fix=!x.fix;save();gR();}},
   anDel(el){const k=view.al,id=el.dataset.id;confirmBox('Apagar esta anotação? Não dá para desfazer.','Apagar',()=>{GD().anot[k]=anLista(k).filter(z=>z.id!==id);save();gR();});},
   salaModo(el){const v=el.dataset.v;if(v===(view.mm||''))return;gGuard(()=>{view.mm=v;view.date=todayStr();render();});},
-  salaD(el){const t=gTurma(view.id),s=salaDe(t),k=el.dataset.k;
+  salaD(el){if(Date.now()-salaSemClique<400)return;const t=gTurma(view.id),s=salaDe(t),k=el.dataset.k;
     if(view.mm==='ch'){const id=s.lug[k];if(!id)return;const dr=gChDr(t,view.date);dr.f[id]=((dr.f[id]||0)+1)%(dr.n+1);if(!dr.f[id])delete dr.f[id];gMark();gR();return;}
     salaMesa(k);},
   salaSem(el){const t=gTurma(view.id),s=salaDe(t);for(let r=0;r<12;r++)for(let f=0;f<s.filas.length;f++)if(r<s.filas[f]&&!s.lug[f+'-'+r]){s.lug[f+'-'+r]=el.dataset.a;salaSalvar();return;}toast('Não há mesa vazia: acrescente uma cadeira');},
