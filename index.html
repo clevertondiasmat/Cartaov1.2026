@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão-resposta</title>
-<meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartão"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartão"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 :root{--bg:#ffffff;--card:#fff;--fg:#0a1f38;--mut:#5a6b7f;--sec:#5a6b7f;--ln:#dde4ec;--cardln:#dde4ec;--navy:#0a2a52;--navy2:#2f6fb8;--ac:#0a2a52;--acFill:#0a2a52;--ac2:#2f6fb8;--grad:linear-gradient(140deg,#071c36,#0a3a6e 65%,#2f6fb8);--gradDark:linear-gradient(140deg,#071c36,#0a3a6e 65%,#2f6fb8);--field:#f4f7fb;--sel:#eef1f5;--track:#e6ebf2;--btnBg:#fff;--btnFg:#0a1f38;--btnBrd:#0a2a52;--btnln:#0a2a52;--btnIco:#5a6b7f;--chipBg:#fff;--chipFg:#0a1f38;--chipLn:#0a2a52;--segBg:#e6ebf2;--segFg:#5a6b7f;--tabBg:rgba(7,24,44,.95);--tabFg:#9db4cc;--shadow:0 5px 16px rgba(7,28,54,.13);--btnShadow:0 3px 10px rgba(10,70,140,.12),inset 0 1px 0 rgba(255,255,255,.85);--btnShadowDown:0 1px 4px rgba(10,70,140,.16),inset 0 1px 0 rgba(255,255,255,.65);--inset:inset 0 1px 3px rgba(16,60,110,.16);--dangerBg:#fff;--badLn:#f3d2d0;--ok:#1a7f37;--bad:#c81e1e;--badFill:#c81e1e;--badTint:rgba(200,30,30,.08);--wn:#9a5b00;--wnTint:rgba(230,140,0,.14);--radius:14px;--btnR:11px;--mark:#0b8f7d;--acTint:rgba(13,148,136,.16);--dot:linear-gradient(140deg,#0b8f7d,#2dd4bf);--tabOnBg:rgba(45,212,191,.20);--tabOnFg:#5eead4;--gradShadow:0 10px 22px rgba(13,148,136,.18),inset 0 1px 0 rgba(255,255,255,.35);--band:linear-gradient(180deg,rgba(13,148,136,.16) 0,transparent 100%)}
 html[data-theme="1"]{--bg:#ffffff;--card:#fff;--fg:#0a1f38;--mut:#5a6b7f;--sec:#5a6b7f;--ln:#dde4ec;--cardln:#dde4ec;--navy:#0a2a52;--navy2:#2f6fb8;--ac:#0a2a52;--acFill:#0a2a52;--ac2:#2f6fb8;--grad:linear-gradient(140deg,#071c36,#0a3a6e 65%,#2f6fb8);--gradDark:linear-gradient(140deg,#071c36,#0a3a6e 65%,#2f6fb8);--field:#f4f7fb;--sel:#eef1f5;--track:#e6ebf2;--btnBg:#fff;--btnFg:#0a1f38;--btnBrd:#0a2a52;--btnln:#0a2a52;--btnIco:#5a6b7f;--chipBg:#fff;--chipFg:#0a1f38;--chipLn:#0a2a52;--segBg:#e6ebf2;--segFg:#5a6b7f;--tabBg:rgba(7,24,44,.95);--tabFg:#9db4cc;--shadow:0 5px 16px rgba(7,28,54,.13);--btnShadow:0 3px 10px rgba(10,70,140,.12),inset 0 1px 0 rgba(255,255,255,.85);--btnShadowDown:0 1px 4px rgba(10,70,140,.16),inset 0 1px 0 rgba(255,255,255,.65);--inset:inset 0 1px 3px rgba(16,60,110,.16);--dangerBg:#fff;--badLn:#f3d2d0;--ok:#1a7f37;--bad:#c81e1e;--badFill:#c81e1e;--badTint:rgba(200,30,30,.08);--wn:#9a5b00;--wnTint:rgba(230,140,0,.14);--radius:18px;--btnR:14px;--mark:#0a64d8;--acTint:rgba(10,100,216,.14);--dot:linear-gradient(140deg,#0a64d8,#63b8f5);--tabOnBg:rgba(10,100,216,.24);--tabOnFg:#63b8f5;--gradShadow:0 10px 22px rgba(10,100,216,.18),inset 0 1px 0 rgba(255,255,255,.35);--band:linear-gradient(180deg,rgba(10,100,216,.14) 0,transparent 100%)}
@@ -723,6 +723,91 @@ body:has(.edOver) #gAlert{display:none!important}body:has(.edOver){overflow:hidd
 #app button.gBigT{background:#14294f;color:#fff;border:0;border-radius:1.4rem;padding:1.35rem 1.3rem;box-shadow:0 8px 20px rgba(15,30,60,.18)}#app button.gBigT small{color:#c3d1ea}#app button.gBigT .ico{color:#fff}
 .zm{margin:.3rem 0}.zmB{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;margin-bottom:.3rem}.zmB button{width:2.4rem;height:2.2rem;min-height:0;margin:0;padding:0;border-radius:.6rem;border:1.5px solid var(--ln);background:var(--card);color:var(--fg);font-size:1.3rem;font-weight:700;box-shadow:none}.zmB button:disabled{opacity:.3}.zmB span{font-size:.72rem;color:var(--mut);min-width:2.6rem;text-align:center}
 .zm.z .zmV{overflow-x:auto;overflow-y:hidden}.zm.z .zmI{transform-origin:0 0}
+
+/* v47 */
+.nmLk,span.nmLk,button.nmLk{text-decoration:none!important}
+.nmb,.nmLk{font-weight:800!important}
+.soEscuro{display:none}
+.qcmp{border:1.5px solid var(--ln);border-radius:1rem;padding:.6rem .8rem;margin:.6rem 0;background:var(--card)}.qcmp h3{margin:0;font-size:.95rem;padding:0;background:none;border:0}.qcmp>p{margin:.2rem 0 .4rem;font-size:.8rem}
+.qcl{display:grid;grid-template-columns:1fr auto;gap:0 .6rem;font-size:.85rem;margin:.35rem 0}.qcl .qbar{grid-column:1/-1}.qcmp>p.qcd{margin:.4rem 0 0;font-size:.82rem}
+.edSheet .edTools .gBar{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.edTams{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;margin-bottom:.35rem}.edTams[hidden]{display:none}.edTams button{min-width:0;min-height:2.9rem;margin:0;padding:.2rem;border:1.5px solid var(--ln);border-radius:.7rem;background:var(--card);color:var(--fg);box-shadow:none;font-weight:700;line-height:1.1}.edTams button.on{border-color:var(--ac2);background:var(--ac2);color:#fff}
+@media screen and (prefers-color-scheme:dark){
+:root,html[data-theme],html[data-theme][data-area]{--bg:#16181d!important;--card:#20232a!important;--fg:#f2f4f8!important;--mut:#9aa3b2!important;--sec:#9aa3b2!important;--ln:#30343e!important;--cardln:#30343e!important;--navy:#20232a!important;--navy2:#f2f4f8!important;--ac:#9aa3b2!important;--acFill:#3d424e!important;--ac2:#3d424e!important;--grad:linear-gradient(#0a84ff,#0a84ff)!important;--gradDark:linear-gradient(#20232a,#20232a)!important;--field:#2b2f38!important;--sel:#2b2f38!important;--track:#2b2f38!important;--btnBg:#2b2f38!important;--btnFg:#f2f4f8!important;--btnBrd:#30343e!important;--btnln:#30343e!important;--btnIco:#9aa3b2!important;--chipBg:#20232a!important;--chipFg:#f2f4f8!important;--chipLn:#30343e!important;--segBg:#2b2f38!important;--segFg:#9aa3b2!important;--tabBg:#20232a!important;--tabFg:#9aa3b2!important;--tabOnBg:transparent!important;--tabOnFg:#0a84ff!important;--dangerBg:#20232a!important;--mark:#9aa3b2!important;--acTint:rgba(255,255,255,.06)!important;--dot:linear-gradient(#0a84ff,#0a84ff)!important;--gradShadow:0 6px 16px rgba(0,0,0,.35)!important;--band:linear-gradient(180deg,#232833 0,transparent 100%)!important}
+.soClaro{display:none}.soEscuro{display:inline}
+a{color:#0a84ff}
+.anHead{background:none!important}
+/* faixa de seção */
+#app .secH,#app section>h2:first-child,#app .hd,.modal .secH,.modal section>h2:first-child{background-image:linear-gradient(180deg,#232833,#16181d)!important;background-color:transparent!important}
+#app section>h2:first-child,#app .box section>h2:first-child{background-image:linear-gradient(180deg,#232833,#20232a)!important}
+#app .secH.recH[aria-expanded],#app section>h2.recH:first-child[aria-expanded]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right .85rem center/1.15rem 1.15rem no-repeat,linear-gradient(180deg,#232833,#16181d)!important}
+#app .secH.recH[aria-expanded=true],#app section>h2.recH:first-child[aria-expanded=true]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") right .85rem center/1.15rem 1.15rem no-repeat,linear-gradient(180deg,#232833,#16181d)!important}
+.secH::before,section>h2:first-child::before,.hd h2::before,.tmH::before{background:#0a84ff!important}
+.secH::after,section>h2:first-child::after,.secH.recH[aria-expanded]::after,section>h2.recH:first-child[aria-expanded]::after,.tmH::after{background:linear-gradient(90deg,#0a84ff,#30343e)!important}
+.tmH{background:linear-gradient(180deg,#232833,transparent)}
+/* botões: só o principal é azul */
+.btn:active,.btn2:active,.sm:active,label.btn2:active{background-image:none}
+.btn.gSis.dim{background:#4a505c}
+.btn2:active,.sm:active,label.btn2:active,.ch:active{background:#3d424e!important;color:#f2f4f8}
+.btn::before,.btn2::before,.sm::before,.themeOpt::before,.seg button::before,.tabbar button::before,.back::before,.ch::before{display:none}
+.seg button.on,.ch.on,.ch.on:active,.gDay.on,.calEd .gDay.on,.pills button.on,.anNav button.on,.sQ,.gBar button.on{background:#3d424e!important;border-color:#9aa3b2!important;color:#f2f4f8!important}
+.dcode,.dtag,.gTag,.gHj{background:#2b2f38!important;color:#f2f4f8!important;box-shadow:none}
+.gBigT,#app button.gBigT,.gHero,.plHero,.toast{background:#20232a!important;color:#f2f4f8!important;border:1.5px solid #30343e!important}
+#app button.gBigT small,#app button.gBigT .ico,.gHero p,.plHero p{color:#9aa3b2!important}
+.gHero h2,.plHero h2,.gHero b{color:#f2f4f8!important}
+.tabbar{box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.tabbar button:active{background:#2b2f38!important;color:#f2f4f8}
+.tabbar button.on{background:transparent!important;color:#0a84ff!important}
+/* ícones e detalhes em cinza */
+.avItem .leadIco,.leadIco,.gTile>.ico,.tmI,.gUns,.gFeito button,.tlM,.hubi{color:#9aa3b2!important}
+.ondR u,.gDh u{background:#9aa3b2!important}
+.gUse input[type=checkbox]{background:#3d424e!important}.gUse input[type=checkbox]:checked{background:#9aa3b2!important}
+.ck input,.chk input{accent-color:#9aa3b2}
+.sD{border-color:#4a505c}.sD.pr{border-color:#2e9e57}.sD.fl{border-color:#d64545}
+.anIt{border-left-color:#4a505c!important}.anIt::before{border-color:#9aa3b2!important}.anIt.fix::before{background:#9aa3b2!important}.anSw.dir .anBg{background:#3d424e}
+.amk,.qcard,.ccard:not(.alta):not(.atencao):not(.inv){border-left-color:#4a505c!important}.amd{background:#2b2f38}
+.amb,.compTab.nv .mbar,.eixr .rb,.hm .hn,.gCol{background:#2b2f38}
+.compTab.nv .mnum{color:#f2f4f8!important}
+.cmpKey{border-color:#9aa3b2}.cmpKey::after{background:#9aa3b2}
+.calEd{--ca:#9aa3b2!important;--caL:#2b2f38!important}
+.eixr.on{outline-color:#f2f4f8}
+.mdCards button:not(.up){--c:#9aa3b2}
+/* planejamento */
+.edHd{background:#20232a!important;border-bottom:1px solid #30343e;color:#f2f4f8}
+.plBx{border-top-color:#4a505c}.plBh span,.plDt.hj,.plTx em.p{background:#3d424e!important;border-color:#3d424e!important;color:#f2f4f8}
+.edSheet.verde .edHd{background:#20232a!important;border-bottom:3px solid #23804a}.plBx.verde .plBh span{background:#23804a!important}.plBx.verde{border-top-color:#23804a}
+/* botões de dia e de aula sem tom azulado */
+button.gBx{border-color:#30343e!important;background:#20232a!important}
+button.gBx small,button.gLv small,button.gLv.lvh small,.gBx .dc{color:#9aa3b2!important}
+button.gLv,button.gLinB,button.gLv.lvh{border-color:#4a505c!important;color:#9aa3b2!important}
+.qnav .qnBt{background:#2b2f38!important;color:#f2f4f8}
+.gBH,.gSeg,.gTLh .hj,.gCol.hj{background:#2b2f38!important;color:#f2f4f8}
+.gDay.hoje,.gCell.hj{outline-color:#f2f4f8;border-color:#f2f4f8}
+.kpis.mv button.kpi.on{outline-color:#9aa3b2}
+/* gráficos: superfície, grade cinza, texto claro */
+.hmwrap,.fxb,svg.ln,svg.dotp,svg.pie,#cmpSc{background-color:transparent}
+.dpPt{fill:#c3c9d4}.dpIq{fill:rgba(255,255,255,.08)}
+.dotp text,svg.ln text{fill:#9aa3b2}.dotp text.dpT{fill:#f2f4f8}.dotp text.dpMT{fill:#e67e22}
+/* séries dos gráficos: claras sobre a superfície */
+#app svg.ln [stroke="#12284f"],#app svg.ln [stroke="#0a2a6b"],#app svg.ln [stroke="#2f6fb8"]{stroke:#f2f4f8}
+#app svg.ln [fill="#12284f"],#app svg.ln [fill="#0a2a6b"],#app svg.ln [fill="#2f6fb8"]{fill:#f2f4f8}
+#app svg.ln [stroke="#5b21b6"],#app svg.ln [stroke="#6a1b9a"]{stroke:#c4a8ff}
+#app svg.ln [fill="#5b21b6"],#app svg.ln [fill="#6a1b9a"]{fill:#c4a8ff}
+#app svg.ln [stroke="#fff"]{stroke:#20232a}#app svg.ln rect[fill="#fff"],#app svg.ln rect[fill="#ffffff"]{fill:#20232a}
+#app svg.ln line:not([data-c]):not([stroke="#5b21b6"]):not([stroke="#6a1b9a"]){stroke:#30343e}
+.lgd[data-lg="#12284f"] i,.lgd[data-lg="#0a2a6b"] i,.lgd[data-lg="#2f6fb8"] i{color:#f2f4f8!important}
+.lgd[data-lg="#5b21b6"] i,.lgd[data-lg="#6a1b9a"] i,.note [style*="#6a1b9a"]{color:#c4a8ff!important}
+.lgd[data-lg="#c62828"] i{color:#ff8a80!important}.note [style*="#0a2a6b"]{color:#f2f4f8!important}
+.pieSombra{fill:#2b2f38}
+#app .rb i[style*="#0a1f38"]{background:#f2f4f8!important}
+.kpi [style*="#1d7a4a"],.compTab .hi,.dfrac .ok,.dfrac b.ok,.evr .up,.amh em{color:var(--ok)!important}
+.kpi [style*="#c0392b"],.compTab .lo,.dn{color:var(--bad)!important}
+.kpi .up,.kpi .ok{color:var(--ok)!important}.kpi .dn,.kpi .lo{color:var(--bad)!important}
+table.mx td.hbo span,table.mx td.hby span{color:#16181d!important}
+.gBol th.gAtC,.gBol td.gAtC{background:rgba(255,255,255,.05)}
+.gAbtn{background:#20232a;color:#f2f4f8}
+input.busca,.busca input,#app input[type=search],#app .busca{background-color:#2b2f38;border-color:#30343e;color:#f2f4f8}
+}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1183,7 +1268,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Zoom, fonte e aula da grade · 27/12 (v46)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Grafite e comparações · 27/12 (v47)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -1743,7 +1828,7 @@ function compHtml(t){
   h+='</div>';
   // linha da evolução
   const lab=C.sel.map(a=>fmtDate(a.data).slice(0,5)||'—');
-  h+='<div class="slide"><h3>Evolução</h3><p class="cap">Média da turma (azul), maior e menor nota (tracejado)</p>'
+  h+='<div class="slide"><h3>Evolução</h3><p class="cap">Média da turma (<span class="soClaro">azul</span><span class="soEscuro">branco</span>), maior e menor nota (tracejado)</p>'
    +lineMulti(lab,[{v:C.rows.map(r=>r.max),color:'#2e7d32',dash:1,w:1.4},
                     {v:C.rows.map(r=>r.min),color:'#c62828',dash:1,w:1.4},
                     {v:C.rows.map(r=>r.mean),color:'#2f6fb8',dots:'band',val:1,w:3}],300)
@@ -2892,7 +2977,7 @@ const KEY_MODO='cartao_modo_v1';
 function modoPref(){try{return localStorage.getItem(KEY_MODO)||'auto';}catch(e){return 'auto';}}
 function applyModo(){const m=modoPref(),walk=list=>{for(const r of Array.from(list||[])){if(r.media&&r.cssRules){if(r._m==null)r._m=r.media.mediaText;
       if(/prefers-color-scheme/.test(r._m))r.media.mediaText=m==='auto'?r._m:r._m.replace(/\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/g,(x,k)=>(k==='dark')===(m==='escuro')?'(min-width: 0px)':'(max-width: 0px)');walk(r.cssRules);}}};
-  try{Array.from(document.styleSheets).forEach(sh=>walk(sh.cssRules));document.documentElement.style.colorScheme=m==='auto'?'light dark':m==='escuro'?'dark':'light';}catch(e){}}
+  try{Array.from(document.styleSheets).forEach(sh=>walk(sh.cssRules));const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.media=m==='auto'?'(prefers-color-scheme: dark)':m==='escuro'?'all':'not all';document.documentElement.style.colorScheme=m==='auto'?'light dark':m==='escuro'?'dark':'light';}catch(e){}}
 applyModo();
 /* Comparar: alunos por faixa em cada avaliação */
 const CMP={turma:null,ids:null,sel:null};
@@ -3424,13 +3509,13 @@ function pontosHtml(t,av){
   const v=L.map(x=>x.v),med=quantil(v,.5),q1=quantil(v,.25),q3=quantil(v,.75),mean=v.reduce((a,b)=>a+b,0)/v.length,P=x=>Math.round(x)+'%';
   const W=360,pl=22,iw=W-pl*2,R=9,cols=new Map();
   const pts=L.map(x=>{const c=Math.round(x.v/100*iw/(R*2));const k=cols.get(c)||0;cols.set(c,k+1);return{x:pl+c*R*2*(iw/(Math.round(iw/(R*2))*R*2)),k,n:x.nome,v:x.v};});
-  const mx=Math.max(...cols.values()),H=Math.max(134,mx*(R*2+1)+56),base=H-24,X=p=>pl+iw*p/100;
+  const mx=Math.max(...cols.values()),H=Math.max(148,mx*(R*2+1)+70),base=H-38,X=p=>pl+iw*p/100;
   let s='<svg viewBox="0 0 '+W+' '+H+'" class="dotp" role="img" aria-label="Um ponto por aluno">';
   s+='<rect x="'+X(q1)+'" y="20" width="'+Math.max(1,X(q3)-X(q1))+'" height="'+(base-20)+'" class="dpIq"/>';
   s+='<line x1="'+X(med)+'" x2="'+X(med)+'" y1="20" y2="'+base+'" class="dpMd"/><line x1="'+X(mean)+'" x2="'+X(mean)+'" y1="18" y2="'+base+'" class="dpMe"/><text x="'+Math.max(36,Math.min(W-36,X(mean)))+'" y="13" text-anchor="middle" class="dpMT">média '+P(mean)+'</text>';
   s+='<line x1="'+(pl-R)+'" x2="'+(W-pl+R)+'" y1="'+(base+2)+'" y2="'+(base+2)+'" class="dpAx"/>';
   pts.forEach(p=>{s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+(base-R-1-p.k*(R*2+1))+'" r="'+R+'" class="dpPt" data-act="dpt" data-n="'+esc(p.n+' · '+P(p.v))+'" data-id="'+(((t.alunos.find(a=>a.nome===p.n))||{}).id||'')+'" data-t="'+t.id+'"/>';});
-  s+='<text x="'+pl+'" y="'+(H-7)+'" text-anchor="middle">0%</text><text x="'+(W/2)+'" y="'+(H-7)+'" text-anchor="middle" class="dpT">mediana '+P(med)+'</text><text x="'+(W-pl)+'" y="'+(H-7)+'" text-anchor="middle">100%</text></svg>';
+  s+='<text x="'+pl+'" y="'+(H-21)+'" text-anchor="middle">0%</text><text x="'+(W-pl)+'" y="'+(H-21)+'" text-anchor="middle">100%</text><text x="'+Math.max(42,Math.min(W-42,X(med)))+'" y="'+(H-5)+'" text-anchor="middle" class="dpT">mediana '+P(med)+'</text></svg>';
   let gap=0,gi=-1;for(let i=2;i<v.length-1;i++)if(v[i]-v[i-1]>gap){gap=v[i]-v[i-1];gi=i;}
   const perto=v.filter(x=>Math.abs(x-mean)<=7).length/v.length;
   let tx;
@@ -3439,8 +3524,8 @@ function pontosHtml(t,av){
   else if(q3-q1<=25)tx='A metade central está concentrada entre '+P(q1)+' e '+P(q3)+': turma mais parecida entre si.';
   else tx='Os alunos estão espalhados: a metade central vai de '+P(q1)+' a '+P(q3)+'.';
   return h+s+'<div class="hmdet muted dpNome">Toque num ponto pra ver quem é o aluno.</div><p style="margin:.6rem 0">'+tx+'</p>'
-   +'<p class="note">Linha tracejada = mediana ('+P(med)+') · linha laranja = média ('+P(mean)+') · faixa azul = metade central ('+P(q1)+' a '+P(q3)+').</p>'
-   +'<details class="como"><summary>Como entender</summary><p><b>O que é:</b> a posição de cada aluno de 0 a 100, com a faixa azul marcando a metade central.</p><p><b>Como ler:</b> procure agrupamentos e buracos. Dois montes separados indicam dois ritmos na sala. Um monte só, turma parecida. Pontos isolados nas pontas são alunos pra olhar individualmente.</p><p><b>Que decisão melhora:</b> ajuda a formar grupos de reforço e de aprofundamento, sem planejar a aula pra um “aluno médio” que não existe.</p><p><b>Cuidado:</b> com poucos alunos ou poucas questões, os grupos podem mudar de uma prova pra outra.</p></details>';}
+   +'<p class="note">Linha tracejada = mediana ('+P(med)+') · linha laranja = média ('+P(mean)+') · <span class="soClaro">faixa azul</span><span class="soEscuro">faixa cinza</span> = metade central ('+P(q1)+' a '+P(q3)+').</p>'
+   +'<details class="como"><summary>Como entender</summary><p><b>O que é:</b> a posição de cada aluno de 0 a 100, com a <span class="soClaro">faixa azul</span><span class="soEscuro">faixa cinza</span> marcando a metade central.</p><p><b>Como ler:</b> procure agrupamentos e buracos. Dois montes separados indicam dois ritmos na sala. Um monte só, turma parecida. Pontos isolados nas pontas são alunos pra olhar individualmente.</p><p><b>Que decisão melhora:</b> ajuda a formar grupos de reforço e de aprofundamento, sem planejar a aula pra um “aluno médio” que não existe.</p><p><b>Cuidado:</b> com poucos alunos ou poucas questões, os grupos podem mudar de uma prova pra outra.</p></details>';}
 function pontosTurma(t,A){const L=A.evs.filter(av=>notasLista(av,t).length);if(!L.length)return '';
   const av=L.find(x=>x.id===view.dpa)||L[L.length-1];
   return '<p class="secH">Mediana e distribuição</p><section>'+(L.length>1?'<div class="frow">'+fsel('dpa','Avaliação dos pontos',L.map(x=>[x.id,x.nome]),av.id)+'</div>':'')+pontosHtml(t,av)+'</section>';}
@@ -3612,6 +3697,29 @@ Object.assign(acts,{
 });
 
 // ---------- por questão ----------
+// índice de cada aluno (acertos ÷ questões) nas provas e questões escolhidas
+function qIndice(avs,aid,usa){let ok=0,tot=0;avs.forEach(p=>{const r=p.res&&p.res[aid];if(!r||r.st!=='ok')return;
+  for(let q=0;q<p.nq;q++){if((p.anul&&p.anul[q])||!(p.key&&p.key[q])||!usa(p,q))continue;tot++;if(qHit(p,q,(r.resp||[])[q]||''))ok++;}});return tot?ok/tot:null;}
+// divide ao meio; empatados no meio contam em parte nas duas metades
+function qMetades(al){al.sort((x,y)=>y.s-x.s);const meia=al.length/2,ig=(a,b)=>Math.abs(a-b)<1e-9;
+  let pos=0;while(pos<al.length){let f=pos;while(f<al.length&&ig(al[f].s,al[pos].s))f++;const c=Math.max(0,Math.min(f,meia)-pos)/(f-pos);for(let k=pos;k<f;k++)al[k].c=c;pos=f;}return al;}
+function qComparar(av,t,i,dsc){
+  const fez=listAv(av,t).filter(a=>av.res[a.id]&&av.res[a.id].st==='ok'),avs=DB.avaliacoes.filter(p=>p.turmaId===av.turmaId),fora=(p,q)=>!(p.id===av.id&&q===i);
+  const bloco=(tit,expl,usa,provas,vazio)=>{const al=qMetades(fez.map(a=>({a,s:qIndice(provas,a.id,usa)})).filter(x=>x.s!==null));
+    let h='<div class="qcmp"><h3>'+tit+'</h3><p class="muted">'+expl+'</p>';
+    if(al.length<4)return h+'<p class="muted">'+(al.length?'Menos de 4 alunos com dados: pouco para dividir em metades.':vazio)+'</p></div>';
+    const G=[['Metade de melhor índice',x=>x.c],['Outra metade',x=>1-x.c]].map(g=>{let ok=0,tot=0;al.forEach(x=>{const w=g[1](x);tot+=w;if(qHit(av,i,(av.res[x.a.id].resp||[])[i]||''))ok+=w;});return[g[0],Math.round(ok/tot*100+1e-9)];});
+    const d=G[0][1]-G[1][1];
+    h+=G.map(g=>'<div class="qcl"><span>'+g[0]+'</span><b>'+g[1]+'%</b><span class="qbar"><i style="width:'+g[1]+'%;background:#2e9e57"></i></span></div>').join('');
+    h+='<p class="qcd">Diferença: <b>'+(d>0?'+':'')+d+' pontos</b>'+(al.length<fez.length?' · '+(fez.length-al.length)+' aluno(s) sem dado ficaram de fora':'')+'</p>';
+    return h+'</div>';};
+  if(fez.length<4)return '<p class="secH">Comparar</p><section><p class="muted">São necessários pelo menos 4 alunos com cartão corrigido.</p></section>';
+  return '<p class="secH">Comparar</p><section><p class="muted">Quanto cada metade da turma acertou <b>esta questão</b>.</p>'
+    +bloco('Pela nota nesta prova','Metades formadas pelas outras questões desta prova.',(p,q)=>fora(p,q),[av],'Não há outra questão nesta prova.')
+    +(dsc?bloco('Pelo descritor '+esc(dsc),'Metades formadas pelas outras questões de '+esc(dsc)+' em todas as provas da turma.',(p,q)=>fora(p,q)&&normDesc(p.desc&&p.desc[q])===dsc,avs,'Não há outra questão de '+esc(dsc)+' para comparar.')
+      :'<div class="qcmp"><h3>Pelo descritor</h3><p class="muted">Esta questão não tem descritor.</p></div>')
+    +bloco('Por todas as provas','Metades formadas pelo índice em todas as provas da turma.',(p,q)=>fora(p,q),avs,'Sem outras questões corrigidas.')
+    +'<p class="muted tight">A própria questão não entra na formação das metades. Empate no meio conta em parte nas duas.</p></section>';}
 function vAnQ(){const av=avalById(view.id);if(!av)return topbar('Por questão','anPick')+'<section><p>Avaliação não encontrada.</p></section>';
   const t=turmaById(av.turmaId),st=stats(av,t),L='ABCDE'.slice(0,av.nopt).split(''),n=st.n;
   const i=Math.max(0,Math.min(av.nq-1,view.qi||0)),o=st.q[i],anul=av.anul&&av.anul[i],dsc=normDesc(av.desc[i]),tem=temQ(av,i),q=QCACHE[av.id],img=tem&&q&&q.imgs[i+1];
@@ -3633,16 +3741,7 @@ function vAnQ(){const av=avalById(view.id);if(!av)return topbar('Por questão','
   h+='<p class="ctlLabel">O que os alunos marcaram</p><p class="muted tight">Toque numa barra para ver os nomes.</p><div class="qops">'+linhas.map(x=>{const k=tem_g&&x.l===o.key,pc=pct(x.n,n),ab=view.qw&&view.qw[i+':'+x.l],cor=k?'#2e9e57':x.l==='br'?ALTBR:x.l==='inv'?ALTINV:tem_g?'#d64545':ALTC[x.l];
     return '<div class="qop'+(k?' certa':'')+'"><button type="button" data-act="qwho" data-q="'+i+'" data-l="'+x.l+'" aria-expanded="'+!!ab+'" aria-label="'+x.nm+': '+x.n+' alunos, '+pc+'%"><span class="qlt" style="background:'+cor+'">'+x.t+'</span><span class="qmid"><span class="qtg">'+(k?'<em class="ok">✓ gabarito</em>':'')+(top&&x.n===top&&x.l.length===1?'<em>mais marcada</em>':'')+(x.l.length>1?'<em>'+x.nm+'</em>':'')+'</span><span class="qbar"><i style="width:'+pc+'%;background:'+cor+'"></i></span></span><span class="qpc"><b>'+pc+'%</b><small>'+x.n+'</small></span></button>'
       +(ab?'<div class="qnomes">'+(x.w.length?x.w.map((a,j)=>nmA(x.id[j],a,t.id)).join(''):'<span class="muted">Ninguém.</span>')+'</div>':'')+'</div>';}).join('')+'</div>';
-  if(tem_g){const erradas=L.filter(l=>l!==o.key&&o.cnt[l]).sort((a,b)=>o.cnt[b]-o.cnt[a]),d=erradas[0];
-    let tx=p>=70?'A maioria acertou.':p>=40?'A turma ficou dividida.':'A maioria não acertou.';
-    if(d){const emp=erradas.filter(l=>o.cnt[l]===o.cnt[d]);tx+=' Erro mais comum: '+(emp.length>1?'letras '+emp.join(' e ')+', ':'letra <b>'+d+'</b>, ')+o.cnt[d]+' aluno(s)'+(emp.length>1?' cada':'')+'.';if(o.cnt[d]>o.ok)tx+=' Essa resposta errada foi mais marcada que a certa: vale revisar o enunciado e o conteúdo em sala.';}
-    h+='<div class="qlei"><b>Leitura rápida</b><p>'+tx+'</p></div>';
-    const al=listAv(av,t).filter(a=>av.res[a.id]&&av.res[a.id].st==='ok').map(a=>({a,s:score(av,av.res[a.id]).ok})).sort((x,y)=>y.s-x.s);
-    if(al.length>=4){const meia=al.length/2;
-      // empatados na nota dividem as vagas por igual: ninguém fica de fora e a ordem da lista não interfere
-      let pos=0;while(pos<al.length){let f=pos;while(f<al.length&&al[f].s===al[pos].s)f++;const cima=Math.max(0,Math.min(f,meia)-pos)/(f-pos);for(let k=pos;k<f;k++)al[k].c=cima;pos=f;}
-      const G=[['Metade com mais acertos na prova',x=>x.c],['Metade com menos acertos na prova',x=>1-x.c]];
-      h+='<p class="ctlLabel">Comparando duas metades da turma</p><div class="qmet">'+G.map(g=>{let ok=0,tot=0;al.forEach(x=>{const w=g[1](x);tot+=w;if(qHit(av,i,(av.res[x.a.id].resp||[])[i]||''))ok+=w;});const pc=Math.round(ok/tot*100+1e-9);return '<div><span>'+g[0]+'</span><span class="qbar"><i style="width:'+pc+'%;background:#2e9e57"></i></span><b>'+pc+'%</b></div>';}).join('')+'<p class="muted tight">Ordem pela nota na prova inteira. Todos entram na conta; quem empata na nota do meio conta em parte nas duas metades.</p></div>';}}
+  if(tem_g)h+=qComparar(av,t,i,dsc);
   return h+nav_;}
 Object.assign(acts,{qGo(el){const av=avalById(view.id);if(!av)return;view.qi=Math.max(0,Math.min(av.nq-1,(view.qi||0)+ +el.dataset.n));view.qw=null;const y=window.scrollY;render();window.scrollTo(0,el.closest('.qnav')&&y<300?y:0);}});
 
@@ -3690,16 +3789,19 @@ const hsl=(h,s,l)=>{s/=100;l/=100;const f=n=>{const k=(n+h/30)%12,v=l-s*Math.min
 const ED_CORES=[['#ffffff','#e6e6e6','#cccccc','#b0b0b0','#949494','#787878','#5c5c5c','#404040','#242424','#000000']].concat([[0,85],[22,92],[45,95],[75,70],[135,65],[178,75],[205,85],[228,80],[265,70],[325,75],[22,45]].map(c=>[92,84,74,64,55,48,40,33,25,17].map(l=>hsl(c[0],c[1],l))));
 let edAlvo='cor',edSel=null;
 function edBar(){const bt=(c,lb,al)=>'<button type="button" data-ed="'+c+'" aria-label="'+al+'" title="'+al+'">'+lb+'</button>';
-  return '<div class="edTools"><div class="edCores" hidden><div class="seg" role="group" aria-label="Onde aplicar a cor">'+[['cor','Cor da letra'],['fundo','Cor de fundo']].map(o=>'<button type="button" data-alvo="'+o[0]+'"'+(edAlvo===o[0]?' class="on"':'')+'>'+o[1]+'</button>').join('')+'</div><div class="edGrade">'+ED_CORES.map(r=>r.map(c=>'<button type="button" data-cor="'+c+'" aria-label="Cor '+c+'" style="background:'+c+'"></button>').join('')).join('')+'</div></div>'
-   +'<div class="gBar" role="toolbar" aria-label="Formatação">'+bt('bold','<b>N</b>','Negrito')+bt('italic','<i>I</i>','Itálico')+bt('underline','<u>S</u>','Sublinhado')+bt('strikeThrough','<s>T</s>','Riscado')+bt('h3','Título','Título')+bt('insertUnorderedList','• Lista','Tópicos')+bt('insertOrderedList','1. Lista','Lista numerada')+bt('mark','<mark>Marcar</mark>','Marca-texto')+'<button type="button" data-cores="1" aria-label="Cores" aria-expanded="false"><i class="edRoda"></i>Cor</button><button type="button" data-fs="-1" aria-label="Diminuir a fonte">A−</button><button type="button" data-fs="1" aria-label="Aumentar a fonte">A+</button>'+bt('undo','↶','Desfazer')+bt('redo','↷','Refazer')+'</div></div>';}
-const edBt=e=>e.target.closest&&e.target.closest('[data-cor],[data-cores],[data-alvo],[data-fs]');
+  return '<div class="edTools"><div class="edTams" hidden>'+ED_TAM.map(x=>'<button type="button" data-fs="'+x[0]+'" style="font-size:'+Math.min(1.6,parseFloat(FS[x[0]]))+'rem">'+x[1]+'</button>').join('')+'</div><div class="edCores" hidden><div class="seg" role="group" aria-label="Onde aplicar a cor">'+[['cor','Cor da letra'],['fundo','Cor de fundo']].map(o=>'<button type="button" data-alvo="'+o[0]+'"'+(edAlvo===o[0]?' class="on"':'')+'>'+o[1]+'</button>').join('')+'</div><div class="edGrade">'+ED_CORES.map(r=>r.map(c=>'<button type="button" data-cor="'+c+'" aria-label="Cor '+c+'" style="background:'+c+'"></button>').join('')).join('')+'</div></div>'
+   +'<div class="gBar" role="toolbar" aria-label="Formatação">'+bt('bold','<b>N</b>','Negrito')+bt('italic','<i>I</i>','Itálico')+bt('underline','<u>S</u>','Sublinhado')+bt('strikeThrough','<s>T</s>','Riscado')+bt('h3','Título','Título')+bt('insertUnorderedList','• Lista','Tópicos')+bt('insertOrderedList','1. Lista','Lista numerada')+bt('mark','<mark>Marcar</mark>','Marca-texto')+'<button type="button" data-cores="1" aria-label="Cores" aria-expanded="false"><i class="edRoda"></i>Cor</button><button type="button" data-tam="1" aria-label="Tamanho da fonte" aria-expanded="false">Tamanho</button>'+bt('undo','↶','Desfazer')+bt('redo','↷','Refazer')+'</div></div>';}
+const edBt=e=>e.target.closest&&e.target.closest('[data-cor],[data-cores],[data-alvo],[data-fs],[data-tam]');
 ['pointerdown','mousedown'].forEach(n=>document.addEventListener(n,e=>{if(edBt(e))e.preventDefault();}));
 document.addEventListener('selectionchange',()=>{const ed=document.querySelector('.gEd'),s=window.getSelection();if(ed&&s.rangeCount&&ed.contains(s.anchorNode)&&ed.contains(s.focusNode))edSel=s.getRangeAt(0).cloneRange();});
-document.addEventListener('click',e=>{const b=edBt(e);if(!b)return;const box=b.closest('.edTools'),ed=document.querySelector('.gEd');if(!box||!ed)return;const pn=box.querySelector('.edCores');
-  if(b.dataset.cores){pn.hidden=!pn.hidden;b.setAttribute('aria-expanded',!pn.hidden);b.classList.toggle('on',!pn.hidden);return;}
+document.addEventListener('click',e=>{const b=edBt(e);if(!b)return;const box=b.closest('.edTools'),ed=document.querySelector('.gEd');if(!box||!ed)return;const pn=box.querySelector('.edCores'),pt=box.querySelector('.edTams'),bT=box.querySelector('[data-tam]');
+  const fecha=(p,bt)=>{p.hidden=true;bt.classList.remove('on');bt.setAttribute('aria-expanded','false');};
+  if(b.dataset.tam){const ab=pt.hidden;fecha(pn,box.querySelector('[data-cores]'));pt.hidden=!ab;b.setAttribute('aria-expanded',ab);b.classList.toggle('on',ab);
+    if(ab){const k=edTam(ed);pt.querySelectorAll('[data-fs]').forEach(x=>x.classList.toggle('on',+x.dataset.fs===k));}return;}
+  if(b.dataset.cores){fecha(pt,bT);pn.hidden=!pn.hidden;b.setAttribute('aria-expanded',!pn.hidden);b.classList.toggle('on',!pn.hidden);return;}
   if(b.dataset.alvo){edAlvo=b.dataset.alvo;pn.querySelectorAll('[data-alvo]').forEach(x=>x.classList.toggle('on',x===b));return;}
   const s=window.getSelection();if(!(s.rangeCount&&ed.contains(s.anchorNode))){ed.focus();let r=edSel;if(!r||!ed.contains(r.startContainer)){r=document.createRange();r.selectNodeContents(ed);r.collapse(false);}s.removeAllRanges();s.addRange(r);}
-  if(b.dataset.fs){edFonte(ed,+b.dataset.fs);return;}
+  if(b.dataset.fs){edFonte(ed,+b.dataset.fs);fecha(pt,bT);return;}
   const sem=s.isCollapsed;document.execCommand('styleWithCSS',false,true);document.execCommand(edAlvo==='fundo'?'hiliteColor':'foreColor',false,b.dataset.cor);document.execCommand('styleWithCSS',false,false);
   pn.hidden=true;const bc=box.querySelector('[data-cores]');bc.classList.remove('on');bc.setAttribute('aria-expanded','false');if(sem)toast('Cor escolhida: o que você digitar agora sai nela');gEdMudou(ed);});
 const gHex=c=>{if(!c)return '';const m=String(c).match(/^rgba?\((\d+), ?(\d+), ?(\d+)(?:, ?([\d.]+))?\)$/);if(m){if(m[4]==='0')return '';return '#'+[1,2,3].map(i=>Math.min(255,+m[i]).toString(16).padStart(2,'0')).join('');}return /^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():'';};
@@ -3714,15 +3816,17 @@ function gSan(h){const walk=n=>{let o='';n.childNodes.forEach(c=>{if(c.nodeType=
 
 const FS={2:'0.85rem',3:'1rem',4:'1.2rem',5:'1.5rem',6:'1.9rem',7:'2.4rem'},FSK={small:2,medium:3,large:4,'x-large':5,'xx-large':6,'xxx-large':7};
 let edPend=null;
-function edFonte(ed,d){const s=window.getSelection();let n=s.anchorNode;
-  if(n&&n.nodeType===1&&n.childNodes[s.anchorOffset])n=n.childNodes[s.anchorOffset];while(n&&n.nodeType===1&&n.firstChild)n=n.firstChild;const el=n&&n.nodeType!==1?n.parentNode:n;
+const ED_TAM=[[2,'Pequena'],[3,'Normal'],[4,'Média'],[5,'Grande'],[6,'Muito grande'],[7,'Enorme']];
+// tamanho onde está o cursor
+function edTam(ed){let s=window.getSelection();if(!(s.rangeCount&&ed.contains(s.anchorNode))){if(!edSel||!ed.contains(edSel.startContainer))return 3;ed.focus();s.removeAllRanges();s.addRange(edSel);}
+  if(s.isCollapsed&&edPend&&edPend.n===s.anchorNode&&edPend.o===s.anchorOffset)return edPend.k;
+  let n=s.anchorNode;if(n&&n.nodeType===1&&n.childNodes[s.anchorOffset])n=n.childNodes[s.anchorOffset];while(n&&n.nodeType===1&&n.firstChild)n=n.firstChild;const el=n&&n.nodeType!==1?n.parentNode:n;
   const raiz=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,atual=parseFloat(getComputedStyle(el&&ed.contains(el)?el:ed).fontSize)/raiz;
-  let k=2;for(let i=3;i<=7;i++)if(Math.abs(parseFloat(FS[i])-atual)<Math.abs(parseFloat(FS[k])-atual))k=i;
-  if(s.isCollapsed&&edPend&&edPend.n===s.anchorNode&&edPend.o===s.anchorOffset)k=edPend.k;
-  const novo=Math.max(2,Math.min(7,k+d));if(novo===k){toast(d>0?'Já está no maior tamanho':'Já está no menor tamanho');return;}
-  document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,String(novo));
+  let k=2;for(let i=3;i<=7;i++)if(Math.abs(parseFloat(FS[i])-atual)<Math.abs(parseFloat(FS[k])-atual))k=i;return k;}
+function edFonte(ed,k){const s=window.getSelection();
+  document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,String(k));
   ed.querySelectorAll('font[size] [style]').forEach(x=>{x.style.fontSize='';});
-  edPend={n:s.anchorNode,o:s.anchorOffset,k:novo};if(s.isCollapsed)toast('Tamanho escolhido: o que você digitar agora sai nele');gEdMudou(ed);}
+  edPend={n:s.anchorNode,o:s.anchorOffset,k};if(s.isCollapsed)toast('Tamanho escolhido: o que você digitar agora sai nele');gEdMudou(ed);}
 // o editor acompanha o teclado do iPhone, para os botões ficarem sempre à vista
 function edVV(){const v=window.visualViewport;if(!v)return;document.querySelectorAll('.edOver').forEach(o=>{o.style.top=v.offsetTop+'px';o.style.height=v.height+'px';o.style.bottom='auto';});}
 if(window.visualViewport){visualViewport.addEventListener('resize',edVV);visualViewport.addEventListener('scroll',edVV);}
@@ -3787,6 +3891,23 @@ function zmMonta(){if(zmObs)zmObs.disconnect();zmObs=window.ResizeObserver?new R
     w.innerHTML='<div class="zmB"><button type="button" data-z="-1" aria-label="Afastar o gráfico">−</button><span>100%</span><button type="button" data-z="1" aria-label="Aproximar o gráfico">+</button></div><div class="zmV"><div class="zmI"></div></div>';
     el.before(w);w.querySelector('.zmI').appendChild(el);if(zmObs){zmObs.observe(w.querySelector('.zmV'));zmObs.observe(w.querySelector('.zmI'));}zmAplica(w);});}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.zmB [data-z]');if(!b)return;e.stopPropagation();const w=b.closest('.zm'),k=w.dataset.k,i=ZMN.indexOf(ZM[k]||1);ZM[k]=ZMN[Math.max(0,Math.min(ZMN.length-1,i+ +b.dataset.z))];zmAplica(w);},true);
+
+/* ===== v47: nome do aluno em negrito em todas as telas ===== */
+const NM_FORA='#printArea,.sheetPrev,script,style,textarea,select,option,[contenteditable],.gRich,.anIt>p,.nmb,.nmLk';
+let nmSig=null,nmRe=null;
+function nmRegex(){const S=new Set();try{(DB.turmas||[]).forEach(t=>(t.alunos||[]).forEach(a=>S.add((a.nome||'').trim())));(GD().turmas||[]).forEach(t=>(t.alunos||[]).forEach(a=>S.add((a.nome||'').trim())));}catch(e){}
+  const L=[...S].filter(n=>n.length>2).sort((a,b)=>b.length-a.length),sig=L.join('|');
+  if(sig!==nmSig){nmSig=sig;nmRe=L.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+L.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','gu'):null;}return nmRe;}
+function nmTexto(n,re){const p=n.parentElement;if(!p||!n.nodeValue||n.nodeValue.length<3||p.closest(NM_FORA))return;re.lastIndex=0;const v=n.nodeValue,ms=[...v.matchAll(re)];if(!ms.length)return;
+  if(p.namespaceURI==='http://www.w3.org/2000/svg'){if(p.style)p.style.fontWeight='800';return;}
+  if(ms.length===1&&ms[0][0]===v.trim()&&p.childNodes.length===1){p.classList.add('nmb');return;}
+  const f=document.createDocumentFragment();let u=0;ms.forEach(m=>{f.append(v.slice(u,m.index));const b=document.createElement('b');b.className='nmb';b.textContent=m[0];f.append(b);u=m.index+m[0].length;});f.append(v.slice(u));
+  if(/flex|grid/.test(getComputedStyle(p).display)){const w=document.createElement('span');w.append(f);n.replaceWith(w);}else n.replaceWith(f);}
+function nmNegrito(raiz){const re=nmRegex();if(!re)return;if(raiz.nodeType===3){nmTexto(raiz,re);return;}if(raiz.nodeType!==1||raiz.closest(NM_FORA))return;
+  const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>nmTexto(n,re));
+  [...(raiz.matches('input')?[raiz]:[]),...raiz.querySelectorAll('input')].forEach(x=>{re.lastIndex=0;const m=re.exec(x.value||'');if(m&&m[0]===x.value.trim())x.classList.add('nmb');});}
+new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData'){if(m.target.isConnected)nmTexto(m.target,nmRegex()||/(?!)/g);}else m.addedNodes.forEach(n=>{if(n.isConnected)nmNegrito(n);});});}).observe(document.body,{childList:true,subtree:true,characterData:true});
+nmNegrito(document.body);
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
