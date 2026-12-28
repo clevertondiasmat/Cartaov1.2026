@@ -714,6 +714,15 @@ button.plIt{display:flex;align-items:center;gap:.8rem;width:100%;margin:.5rem 0;
 body:has(.edOver) #gAlert{display:none!important}body:has(.edOver){overflow:hidden}.plBx .gRich,.plBx>p{margin:0 0 .75rem}
 .edCores{max-height:58vh!important}.edGrade button{aspect-ratio:1.2!important}
 .edSheet .gSave{bottom:calc(.8rem + env(safe-area-inset-bottom))}.edSheet .gSpacer{height:0}
+/* v46 */
+.gRich font[size="2"]{font-size:.85rem}.gRich font[size="3"]{font-size:1rem}.gRich font[size="4"]{font-size:1.2rem}.gRich font[size="5"]{font-size:1.5rem}.gRich font[size="6"]{font-size:1.9rem}.gRich font[size="7"]{font-size:2.4rem}
+.edSheet{display:flex;flex-direction:column;overflow:hidden!important;padding:0!important}.edHd{margin:0!important;flex:none}.edBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.5rem .9rem 1rem}.edBody .gEd{min-height:60%!important;margin-top:0!important}
+.edSheet .edTools{position:static;flex:none;border-top:1.5px solid var(--ln);padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom))}.edSheet .edTools .gBar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;padding:0}.edSheet .edTools .gBar button{min-width:0;padding:0;font-size:.74rem;white-space:nowrap}.edSheet .edCores{max-height:42vh!important;margin-bottom:.35rem}.edSheet .edGrade button{aspect-ratio:1.55!important}
+.edHd button.edOk{flex:none;width:2.8rem;height:2.8rem;min-height:0;margin:0;padding:0;border-radius:50%;border:0;background:#fff;color:#1d7a4a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.edHd button.edOk.dim{opacity:.45}
+.edHd button.edOk,.edHd button.edOk:active{background:none!important;box-shadow:none!important;border:0!important;border-radius:0;color:#fff!important}.edHd button.edOk svg{width:2.1rem;height:2.1rem;stroke-width:3}
+#app button.gBigT{background:#14294f;color:#fff;border:0;border-radius:1.4rem;padding:1.35rem 1.3rem;box-shadow:0 8px 20px rgba(15,30,60,.18)}#app button.gBigT small{color:#c3d1ea}#app button.gBigT .ico{color:#fff}
+.zm{margin:.3rem 0}.zmB{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;margin-bottom:.3rem}.zmB button{width:2.4rem;height:2.2rem;min-height:0;margin:0;padding:0;border-radius:.6rem;border:1.5px solid var(--ln);background:var(--card);color:var(--fg);font-size:1.3rem;font-weight:700;box-shadow:none}.zmB button:disabled{opacity:.3}.zmB span{font-size:.72rem;color:var(--mut);min-width:2.6rem;text-align:center}
+.zm.z .zmV{overflow-x:auto;overflow-y:hidden}.zm.z .zmI{transform-origin:0 0}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1174,7 +1183,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Empates nas metades · 27/12 (v45)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Zoom, fonte e aula da grade · 27/12 (v46)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2098,7 +2107,7 @@ function avalEditImpact(a,nq,nopt,key,desc,ex){ex=ex||{};
 function render(){if(view.name!=='anT'&&view.name!=='anAluno')ANFOCO='';
   gRedir();const v=view,fn=Object.assign({},GV,{home:vHome,avaliacoes:vAvaliacoes,turmas:vTurmas,mais:vMais,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT,anPick:vAnPick,anAluno:vAnAluno,anQ:vAnQ,gen:vGen})[v.name];
   try{if(document.documentElement)document.documentElement.dataset.area=tabOf(v.name);}catch(e){}
-  $('#app').innerHTML=anNav(v)+fn()+tabbarHtml();anNavPos();recolher(v);lgAplica();try{gAlertRender();}catch(e){}
+  $('#app').innerHTML=anNav(v)+fn()+tabbarHtml();anNavPos();zmMonta();edVV();recolher(v);lgAplica();try{gAlertRender();}catch(e){}
   if(v.name==='avalForm'&&$('#anq')){const a=v.id?avalById(v.id):null;form=a?{key:a.key.slice(),desc:a.desc.slice(),pesos:(a.pesos||[]).slice(),anul:Array.from({length:a.nq},(_,i)=>(a.anul&&a.anul[i])||'')}:form;buildQTab();}
   if(v.name==='cap'&&cap&&cap.res&&cap.res.ok)drawOverlay();
   const car=document.getElementById('compCar');
@@ -2513,7 +2522,7 @@ function vGAu(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.dat
 // ---- rascunhos (botão Salvar) ----
 let gDr=null;
 const gDirty=()=>!!(gDr&&gDr.dirty);
-function gMark(){if(!gDr)return;gDr.dirty=true;const b=document.getElementById('gSaveBtn');if(b){b.textContent=gDr.label||'Salvar alterações';b.classList.remove('dim');}}
+function gMark(){if(!gDr)return;gDr.dirty=true;const o=document.getElementById('edOk');if(o)o.classList.remove('dim');const b=document.getElementById('gSaveBtn');if(b){b.textContent=gDr.label||'Salvar alterações';b.classList.remove('dim');}}
 function gSaveBar(){const d=gDirty();return '<div class="gSpacer"></div><div class="gSave"><button id="gSaveBtn" class="btn gSis'+(d?'':' dim')+'" data-act="gSaveDr">'+(d?esc(gDr.label||'Salvar alterações'):'Tudo salvo ✓')+'</button></div>';}
 function gClean(discard){if(gDr&&discard&&gDr.kind==='plan')(gDr.novos||[]).forEach(id=>idbDel(id));gDr=null;}
 function gGuard(fn,cancel){if(!gDirty()){gClean(false);fn();return;}
@@ -3621,7 +3630,7 @@ function vAnQ(){const av=avalById(view.id);if(!av)return topbar('Por questão','
   if(tem_g)h+='<div class="qkp"><div class="g"><b>'+o.key+'</b><span>gabarito</span></div><div><b>'+p+'%</b><span>acertaram ('+o.ok+' de '+n+')</span></div><div class="'+dif[1]+'"><b>'+dif[0]+'</b><span>dificuldade</span></div></div>';
   const linhas=L.map(l=>({l,t:l,n:o.cnt[l]||0,w:o.who[l],id:o.wid[l],nm:'Alternativa '+l})).concat([{l:'br',t:'Br',n:o.blank,w:o.who.blank,id:o.wid.blank,nm:'Em branco'},{l:'inv',t:'In',n:o.inv,w:o.who.inv,id:o.wid.inv,nm:'Inválida'}].filter(x=>x.n));
   const top=Math.max(0,...L.map(l=>o.cnt[l]||0));
-  h+='<p class="ctlLabel">O que os alunos marcaram</p><p class="muted tight">Toque numa barra para ver os nomes.</p><div class="qops">'+linhas.map(x=>{const k=tem_g&&x.l===o.key,pc=pct(x.n,n),ab=view.qw&&view.qw[i+':'+x.l],cor=k?'#2e9e57':x.l==='br'?ALTBR:x.l==='inv'?ALTINV:tem_g?'#d9694f':ALTC[x.l];
+  h+='<p class="ctlLabel">O que os alunos marcaram</p><p class="muted tight">Toque numa barra para ver os nomes.</p><div class="qops">'+linhas.map(x=>{const k=tem_g&&x.l===o.key,pc=pct(x.n,n),ab=view.qw&&view.qw[i+':'+x.l],cor=k?'#2e9e57':x.l==='br'?ALTBR:x.l==='inv'?ALTINV:tem_g?'#d64545':ALTC[x.l];
     return '<div class="qop'+(k?' certa':'')+'"><button type="button" data-act="qwho" data-q="'+i+'" data-l="'+x.l+'" aria-expanded="'+!!ab+'" aria-label="'+x.nm+': '+x.n+' alunos, '+pc+'%"><span class="qlt" style="background:'+cor+'">'+x.t+'</span><span class="qmid"><span class="qtg">'+(k?'<em class="ok">✓ gabarito</em>':'')+(top&&x.n===top&&x.l.length===1?'<em>mais marcada</em>':'')+(x.l.length>1?'<em>'+x.nm+'</em>':'')+'</span><span class="qbar"><i style="width:'+pc+'%;background:'+cor+'"></i></span></span><span class="qpc"><b>'+pc+'%</b><small>'+x.n+'</small></span></button>'
       +(ab?'<div class="qnomes">'+(x.w.length?x.w.map((a,j)=>nmA(x.id[j],a,t.id)).join(''):'<span class="muted">Ninguém.</span>')+'</div>':'')+'</div>';}).join('')+'</div>';
   if(tem_g){const erradas=L.filter(l=>l!==o.key&&o.cnt[l]).sort((a,b)=>o.cnt[b]-o.cnt[a]),d=erradas[0];
@@ -3633,7 +3642,7 @@ function vAnQ(){const av=avalById(view.id);if(!av)return topbar('Por questão','
       // empatados na nota dividem as vagas por igual: ninguém fica de fora e a ordem da lista não interfere
       let pos=0;while(pos<al.length){let f=pos;while(f<al.length&&al[f].s===al[pos].s)f++;const cima=Math.max(0,Math.min(f,meia)-pos)/(f-pos);for(let k=pos;k<f;k++)al[k].c=cima;pos=f;}
       const G=[['Metade com mais acertos na prova',x=>x.c],['Metade com menos acertos na prova',x=>1-x.c]];
-      h+='<p class="ctlLabel">Comparando duas metades da turma</p><div class="qmet">'+G.map(g=>{let ok=0,tot=0;al.forEach(x=>{const w=g[1](x);tot+=w;if(qHit(av,i,(av.res[x.a.id].resp||[])[i]||''))ok+=w;});const pc=Math.round(ok/tot*100+1e-9);return '<div><span>'+g[0]+'</span><span class="qbar"><i style="width:'+pc+'%;background:'+BANDG[bandOf(pc,100)]+'"></i></span><b>'+pc+'%</b></div>';}).join('')+'<p class="muted tight">Ordem pela nota na prova inteira. Todos entram na conta; quem empata na nota do meio conta em parte nas duas metades.</p></div>';}}
+      h+='<p class="ctlLabel">Comparando duas metades da turma</p><div class="qmet">'+G.map(g=>{let ok=0,tot=0;al.forEach(x=>{const w=g[1](x);tot+=w;if(qHit(av,i,(av.res[x.a.id].resp||[])[i]||''))ok+=w;});const pc=Math.round(ok/tot*100+1e-9);return '<div><span>'+g[0]+'</span><span class="qbar"><i style="width:'+pc+'%;background:#2e9e57"></i></span><b>'+pc+'%</b></div>';}).join('')+'<p class="muted tight">Ordem pela nota na prova inteira. Todos entram na conta; quem empata na nota do meio conta em parte nas duas metades.</p></div>';}}
   return h+nav_;}
 Object.assign(acts,{qGo(el){const av=avalById(view.id);if(!av)return;view.qi=Math.max(0,Math.min(av.nq-1,(view.qi||0)+ +el.dataset.n));view.qw=null;const y=window.scrollY;render();window.scrollTo(0,el.closest('.qnav')&&y<300?y:0);}});
 
@@ -3681,15 +3690,16 @@ const hsl=(h,s,l)=>{s/=100;l/=100;const f=n=>{const k=(n+h/30)%12,v=l-s*Math.min
 const ED_CORES=[['#ffffff','#e6e6e6','#cccccc','#b0b0b0','#949494','#787878','#5c5c5c','#404040','#242424','#000000']].concat([[0,85],[22,92],[45,95],[75,70],[135,65],[178,75],[205,85],[228,80],[265,70],[325,75],[22,45]].map(c=>[92,84,74,64,55,48,40,33,25,17].map(l=>hsl(c[0],c[1],l))));
 let edAlvo='cor',edSel=null;
 function edBar(){const bt=(c,lb,al)=>'<button type="button" data-ed="'+c+'" aria-label="'+al+'" title="'+al+'">'+lb+'</button>';
-  return '<div class="edTools"><div class="gBar" role="toolbar" aria-label="Formatação">'+bt('bold','<b>N</b>','Negrito')+bt('italic','<i>I</i>','Itálico')+bt('underline','<u>S</u>','Sublinhado')+bt('strikeThrough','<s>T</s>','Riscado')+bt('h3','Título','Título')+bt('insertUnorderedList','• Lista','Tópicos')+bt('insertOrderedList','1. Lista','Lista numerada')+bt('mark','<mark>Marcar</mark>','Marca-texto')+'<button type="button" data-cores="1" aria-label="Cores" aria-expanded="false"><i class="edRoda"></i> Cor</button>'+bt('undo','↶','Desfazer')+bt('redo','↷','Refazer')+'</div>'
-   +'<div class="edCores" hidden><div class="seg" role="group" aria-label="Onde aplicar a cor">'+[['cor','Cor da letra'],['fundo','Cor de fundo']].map(o=>'<button type="button" data-alvo="'+o[0]+'"'+(edAlvo===o[0]?' class="on"':'')+'>'+o[1]+'</button>').join('')+'</div><div class="edGrade">'+ED_CORES.map(r=>r.map(c=>'<button type="button" data-cor="'+c+'" aria-label="Cor '+c+'" style="background:'+c+'"></button>').join('')).join('')+'</div></div></div>';}
-const edBt=e=>e.target.closest&&e.target.closest('[data-cor],[data-cores],[data-alvo]');
+  return '<div class="edTools"><div class="edCores" hidden><div class="seg" role="group" aria-label="Onde aplicar a cor">'+[['cor','Cor da letra'],['fundo','Cor de fundo']].map(o=>'<button type="button" data-alvo="'+o[0]+'"'+(edAlvo===o[0]?' class="on"':'')+'>'+o[1]+'</button>').join('')+'</div><div class="edGrade">'+ED_CORES.map(r=>r.map(c=>'<button type="button" data-cor="'+c+'" aria-label="Cor '+c+'" style="background:'+c+'"></button>').join('')).join('')+'</div></div>'
+   +'<div class="gBar" role="toolbar" aria-label="Formatação">'+bt('bold','<b>N</b>','Negrito')+bt('italic','<i>I</i>','Itálico')+bt('underline','<u>S</u>','Sublinhado')+bt('strikeThrough','<s>T</s>','Riscado')+bt('h3','Título','Título')+bt('insertUnorderedList','• Lista','Tópicos')+bt('insertOrderedList','1. Lista','Lista numerada')+bt('mark','<mark>Marcar</mark>','Marca-texto')+'<button type="button" data-cores="1" aria-label="Cores" aria-expanded="false"><i class="edRoda"></i>Cor</button><button type="button" data-fs="-1" aria-label="Diminuir a fonte">A−</button><button type="button" data-fs="1" aria-label="Aumentar a fonte">A+</button>'+bt('undo','↶','Desfazer')+bt('redo','↷','Refazer')+'</div></div>';}
+const edBt=e=>e.target.closest&&e.target.closest('[data-cor],[data-cores],[data-alvo],[data-fs]');
 ['pointerdown','mousedown'].forEach(n=>document.addEventListener(n,e=>{if(edBt(e))e.preventDefault();}));
 document.addEventListener('selectionchange',()=>{const ed=document.querySelector('.gEd'),s=window.getSelection();if(ed&&s.rangeCount&&ed.contains(s.anchorNode)&&ed.contains(s.focusNode))edSel=s.getRangeAt(0).cloneRange();});
 document.addEventListener('click',e=>{const b=edBt(e);if(!b)return;const box=b.closest('.edTools'),ed=document.querySelector('.gEd');if(!box||!ed)return;const pn=box.querySelector('.edCores');
   if(b.dataset.cores){pn.hidden=!pn.hidden;b.setAttribute('aria-expanded',!pn.hidden);b.classList.toggle('on',!pn.hidden);return;}
   if(b.dataset.alvo){edAlvo=b.dataset.alvo;pn.querySelectorAll('[data-alvo]').forEach(x=>x.classList.toggle('on',x===b));return;}
   const s=window.getSelection();if(!(s.rangeCount&&ed.contains(s.anchorNode))){ed.focus();let r=edSel;if(!r||!ed.contains(r.startContainer)){r=document.createRange();r.selectNodeContents(ed);r.collapse(false);}s.removeAllRanges();s.addRange(r);}
+  if(b.dataset.fs){edFonte(ed,+b.dataset.fs);return;}
   const sem=s.isCollapsed;document.execCommand('styleWithCSS',false,true);document.execCommand(edAlvo==='fundo'?'hiliteColor':'foreColor',false,b.dataset.cor);document.execCommand('styleWithCSS',false,false);
   pn.hidden=true;const bc=box.querySelector('[data-cores]');bc.classList.remove('on');bc.setAttribute('aria-expanded','false');if(sem)toast('Cor escolhida: o que você digitar agora sai nela');gEdMudou(ed);});
 const gHex=c=>{if(!c)return '';const m=String(c).match(/^rgba?\((\d+), ?(\d+), ?(\d+)(?:, ?([\d.]+))?\)$/);if(m){if(m[4]==='0')return '';return '#'+[1,2,3].map(i=>Math.min(255,+m[i]).toString(16).padStart(2,'0')).join('');}return /^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():'';};
@@ -3698,8 +3708,24 @@ function gSan(h){const walk=n=>{let o='';n.childNodes.forEach(c=>{if(c.nodeType=
       if(sp){if(/bold|[6-9]00/.test(st.fontWeight))inner='<b>'+inner+'</b>';if(st.fontStyle==='italic')inner='<i>'+inner+'</i>';if(/underline/.test(st.textDecoration))inner='<u>'+inner+'</u>';if(/line-through/.test(st.textDecoration))inner='<s>'+inner+'</s>';}
       if(tg!=='br'){const cor=gHex(st.color)||(c.tagName==='FONT'?gHex(c.getAttribute('color')):''),bg=tg==='mark'?'':gHex(st.backgroundColor);
         if(bg==='#ffe27a')inner='<mark>'+inner+'</mark>';
-        const css=(cor?'color:'+cor+';':'')+(bg&&bg!=='#ffe27a'?'background-color:'+bg+';':'');if(css&&inner)inner='<span style="'+css+'">'+inner+'</span>';}
+        const fs=(c.tagName==='FONT'&&FS[c.getAttribute('size')])||FS[FSK[st.fontSize]]||(Object.values(FS).includes(st.fontSize)?st.fontSize:'');
+        const css=(fs?'font-size:'+fs+';':'')+(cor?'color:'+cor+';':'')+(bg&&bg!=='#ffe27a'?'background-color:'+bg+';':'');if(css&&inner)inner='<span style="'+css+'">'+inner+'</span>';}
       o+=tg==='br'?'<br>':tg?'<'+tg+'>'+inner+'</'+tg+'>':inner;});return o;};return walk(gDoc(h));}
+
+const FS={2:'0.85rem',3:'1rem',4:'1.2rem',5:'1.5rem',6:'1.9rem',7:'2.4rem'},FSK={small:2,medium:3,large:4,'x-large':5,'xx-large':6,'xxx-large':7};
+let edPend=null;
+function edFonte(ed,d){const s=window.getSelection();let n=s.anchorNode;
+  if(n&&n.nodeType===1&&n.childNodes[s.anchorOffset])n=n.childNodes[s.anchorOffset];while(n&&n.nodeType===1&&n.firstChild)n=n.firstChild;const el=n&&n.nodeType!==1?n.parentNode:n;
+  const raiz=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,atual=parseFloat(getComputedStyle(el&&ed.contains(el)?el:ed).fontSize)/raiz;
+  let k=2;for(let i=3;i<=7;i++)if(Math.abs(parseFloat(FS[i])-atual)<Math.abs(parseFloat(FS[k])-atual))k=i;
+  if(s.isCollapsed&&edPend&&edPend.n===s.anchorNode&&edPend.o===s.anchorOffset)k=edPend.k;
+  const novo=Math.max(2,Math.min(7,k+d));if(novo===k){toast(d>0?'Já está no maior tamanho':'Já está no menor tamanho');return;}
+  document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,String(novo));
+  ed.querySelectorAll('font[size] [style]').forEach(x=>{x.style.fontSize='';});
+  edPend={n:s.anchorNode,o:s.anchorOffset,k:novo};if(s.isCollapsed)toast('Tamanho escolhido: o que você digitar agora sai nele');gEdMudou(ed);}
+// o editor acompanha o teclado do iPhone, para os botões ficarem sempre à vista
+function edVV(){const v=window.visualViewport;if(!v)return;document.querySelectorAll('.edOver').forEach(o=>{o.style.top=v.offsetTop+'px';o.style.height=v.height+'px';o.style.bottom='auto';});}
+if(window.visualViewport){visualViewport.addEventListener('resize',edVV);visualViewport.addEventListener('scroll',edVV);}
 
 // ---------- planejamento ----------
 const DSEM=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
@@ -3720,22 +3746,47 @@ function vGPd(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.dat
    +(r.p?'<button class="btn2" data-act="gCopyP">'+ico('copy')+'Copiar o planejado para o diário</button>':'');}
 function vGEd(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,k=view.k==='d'?'d':'p',dr=gPlDr(t,d),list=dr[k+'a'],anim=!view.abriu;view.abriu=1;
   return vGPd()+'<div class="edOver'+(anim?' anim':'')+'" role="dialog" aria-modal="true" aria-label="Editor"><div class="edSheet '+(k==='p'?'azul':'verde')+'">'
-   +'<div class="edHd"><button type="button" class="edX" data-act="gBack" data-to="gPd" data-id="'+t.id+'">'+ico('chevL',20)+'Fechar</button><div><b>'+(k==='p'?'Planejamento':'Diário da aula')+'</b><span>'+esc(t.nome)+' · '+gDt(d)+'</span></div></div>'
-   +edBar()
+   +'<div class="edHd"><button type="button" class="edX" data-act="gBack" data-to="gPd" data-id="'+t.id+'">'+ico('chevL',20)+'Fechar</button><div><b>'+(k==='p'?'Planejamento':'Diário da aula')+'</b><span>'+esc(t.nome)+' · '+gDt(d)+'</span></div>'
+   +'<button type="button" id="edOk" class="edOk'+(gDirty()?'':' dim')+'" data-act="gSaveDr" aria-label="Salvar">'+ico('check',26)+'</button></div><div class="edBody">'
    +'<div class="gRich gEd" contenteditable="true" role="textbox" aria-multiline="true" data-k="'+k+'" data-ph="'+(k==='p'?'Objetivos, atividades, materiais…':'O que foi feito na aula…')+'">'+dr[k+'h']+'</div>'
    +gAnxHtml(list,k)+'<label class="btn2">'+ico('upload')+'Anexar arquivo (PDF, Word, imagem…)<input class="hid" type="file" id="gfile_'+k+'" data-g="file" data-k="'+k+'" multiple></label>'
-   +'<p class="muted tight">Anexos ficam só neste aparelho e não entram no arquivo de backup.</p>'+gSaveBar()+'</div></div>';}
+   +'<p class="muted tight">Anexos ficam só neste aparelho e não entram no arquivo de backup.</p></div>'+edBar()+'</div></div>';}
 // conteúdo da aula dentro da chamada: abre por cima, sem sair da chamada
 function chConteudo(t,d){const r=gPlanRec(t,d)||{},tx=r.d?gRich(r,'d'):'';
   return '<div class="plBx verde"><div class="plBh"><span>'+ico('book',22)+'</span><b>Conteúdo dado na aula (diário)</b></div>'+(tx?'<div class="gRich">'+tx+'</div>':'<p class="muted">O que foi trabalhado.</p>')+'<button type="button" class="'+(tx?'btn2':'btn')+'" data-act="chConteudo">'+ico(tx?'pencil':'plus')+(tx?'Editar conteúdo':'Escrever conteúdo')+'</button></div><p class="muted tight">Fica salvo mesmo sem chamada no app.</p>';}
 Object.assign(acts,{chConteudo(){const t=gTurma(view.id),d=view.date,r=gPlanRec(t,d)||{},antes=r.d?gRich(r,'d'):'';
   const w=document.createElement('div');w.className='edOver anim';w.setAttribute('role','dialog');
-  w.innerHTML='<div class="edSheet verde"><div class="edHd"><button type="button" class="edX" data-w="x">'+ico('chevL',20)+'Fechar</button><div><b>Conteúdo da aula</b><span>'+esc(t.nome)+' · '+gDt(d)+'</span></div></div>'+edBar()+'<div class="gRich gEd" contenteditable="true" role="textbox" aria-multiline="true" data-k="d" data-ph="O que foi trabalhado na aula…">'+antes+'</div><button type="button" class="btn" data-w="ok">'+ico('check')+'Salvar conteúdo</button></div>';
-  document.body.appendChild(w);const ed=w.querySelector('.gEd'),ini=gSan(ed.innerHTML);
+  w.innerHTML='<div class="edSheet verde"><div class="edHd"><button type="button" class="edX" data-w="x">'+ico('chevL',20)+'Fechar</button><div><b>Conteúdo da aula</b><span>'+esc(t.nome)+' · '+gDt(d)+'</span></div><button type="button" class="edOk" data-w="ok" aria-label="Salvar conteúdo">'+ico('check',26)+'</button></div><div class="edBody"><div class="gRich gEd" contenteditable="true" role="textbox" aria-multiline="true" data-k="d" data-ph="O que foi trabalhado na aula…">'+antes+'</div></div>'+edBar()+'</div>';
+  document.body.appendChild(w);edVV();const ed=w.querySelector('.gEd'),ini=gSan(ed.innerHTML);
   w.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const h=gSan(ed.innerHTML);
     if(b.dataset.w==='x'){if(h===ini)w.remove();else confirmBox('Fechar sem salvar o que você escreveu?','Fechar sem salvar',()=>w.remove());return;}
     let tx=gTxt(h);if(!tx.trim())tx='';if(tx||t.plan[d]){const rec=gPlanRec(t,d,true);rec.d=tx;rec.dh=tx?h:'';save();}
     if(gDr&&gDr.kind==='ch'&&gDr.d===d)gDr.diario=tx;w.remove();const y=window.scrollY;render();window.scrollTo(0,y);toast('Conteúdo salvo ✓');});}});
+
+function vGAu(){const t=gTurma(view.id);if(!t)return gMissing();const d=view.date,lt=gLetivo(t,d),r=t.cham[d],pr=t.plan[d],c=gCorT(t),cl=unido()&&t.vid,hs=t.horario.filter(x=>x.dia===gDow(d)).sort((a,b)=>a.ini.localeCompare(b.ini));
+  const rw=(act,ic,tt,sub,id)=>'<button type="button" class="tmR" data-act="'+act+'" data-id="'+(id||t.id)+'" data-d="'+d+'"><span class="tmI">'+ico(ic,28)+'</span><span class="tmT"><b>'+tt+'</b><small>'+sub+'</small></span><span class="tmC">'+ico('chevR',20)+'</span></button>';
+  const hd=x=>'<div class="tmH"><span>'+x+'</span></div>';
+  const cs=!lt?'dia não letivo':r?(r.sis?'lançada no sistema ✓':'<span class="gWarn">feita aqui, falta lançar no sistema</span>'):(gDue(t,d)?'<span class="gWarn">ainda não lançada</span>':'ainda não feita');
+  const pl=pr&&(pr.p||pr.pa.length)?esc((pr.p||'anexo').slice(0,40)):'nada planejado',di=pr&&(pr.d||pr.da.length)?'diário preenchido':'diário vazio';
+  return '<div class="pageHead"><button class="back" data-act="gBackPop">'+ico('chevL',20)+'Voltar</button><h1>Aula</h1></div><div class="gHero" style="background:'+c+';color:'+gInk(c)+'"><h2>'+esc(t.nome)+'</h2><p>'+G_DIAS[gDow(d)]+', '+fmtDate(d)+(hs.length?' · '+hs.map(x=>esc(x.ini)+(x.fim?'–'+esc(x.fim):'')).join(', '):'')+'</p><p>'+(t.escola?esc(t.escola)+' · ':'')+esc(t.disc||'sem disciplina')+'</p></div><div class="tmCard">'
+   +hd('Nesta aula')+rw('gGoCh','check','Chamada',cs)+rw('gGoPd','book','Planejamento e diário',pl+' · '+di)+rw('gGoH','clock','Horário',t.horario.length+' aula(s) por semana')
+   +hd('Notas e análise')+rw('gGoN2','chart','Notas','4 bimestres')+rw('gGoB2','file','Boletim','turma ou aluno')+(cl?rw('anTurma','chart','Análise','dos cartões',t.vid):'')+rw('gGoF2','alert','Faltas','alerta de 25%')
+   +hd('Turma')+rw('gGoAl2','users','Alunos','nomes e aniversários')+rw('gGoMapa','grid','Mapa da sala','lugares e chamada')+(cl?rw('genTurma','printer','Gerar cartões','um por aluno',t.vid):'')+rw('gGoC','settings','Configurações','da turma')+'</div>';}
+
+// ---------- zoom nos gráficos ----------
+const ZMN=[.5,.65,.8,1,1.25,1.6,2,2.5],ZM={},ZMSEL='svg.ln,svg.pie,svg.dotp,.fxb,#cmpSc,#compCar,.hmwrap';
+let zmObs=null;
+const zmChave=i=>[view.name,view.part||'',view.id||'',i].join(':');
+function zmAplica(w){const v=w.querySelector('.zmV'),i=w.querySelector('.zmI'),z=ZM[w.dataset.k]||1,W=v.clientWidth;w.querySelector('.zmB span').textContent=Math.round(z*100)+'%';
+  w.querySelector('[data-z="-1"]').disabled=z<=ZMN[0];w.querySelector('[data-z="1"]').disabled=z>=ZMN[ZMN.length-1];
+  if(z===1||!W){i.style.width=i.style.transform='';v.style.height='';w.classList.remove('z');return;}
+  w.classList.add('z');const larga=!!i.querySelector(':scope>.hmwrap,:scope>#cmpSc');i.style.width=(larga?W/z:W)+'px';
+  const x=!larga&&z<1&&i.scrollWidth<=W+1?W*(1-z)/2:0;i.style.transform='translateX('+x+'px) scale('+z+')';v.style.height=Math.ceil(i.offsetHeight*z)+'px';}
+function zmMonta(){if(zmObs)zmObs.disconnect();zmObs=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const w=e.target.closest('.zm');if(w&&ZM[w.dataset.k])requestAnimationFrame(()=>zmAplica(w));})):null;
+  let n=0;document.querySelectorAll('#app :is('+ZMSEL+')').forEach(el=>{if(el.parentNode.closest(':is('+ZMSEL+'),.zm'))return;const w=document.createElement('div');w.className='zm';w.dataset.k=zmChave(n++);
+    w.innerHTML='<div class="zmB"><button type="button" data-z="-1" aria-label="Afastar o gráfico">−</button><span>100%</span><button type="button" data-z="1" aria-label="Aproximar o gráfico">+</button></div><div class="zmV"><div class="zmI"></div></div>';
+    el.before(w);w.querySelector('.zmI').appendChild(el);if(zmObs){zmObs.observe(w.querySelector('.zmV'));zmObs.observe(w.querySelector('.zmI'));}zmAplica(w);});}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.zmB [data-z]');if(!b)return;e.stopPropagation();const w=b.closest('.zm'),k=w.dataset.k,i=ZMN.indexOf(ZM[k]||1);ZM[k]=ZMN[Math.max(0,Math.min(ZMN.length-1,i+ +b.dataset.z))];zmAplica(w);},true);
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
