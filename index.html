@@ -853,6 +853,30 @@ button.gBx{background:#3d4350!important;border-color:#4a505c!important}
 button.gBx small,button.gBx .dc{color:#c9ced8!important}
 button.gLv.lvh{border-color:#4a505c!important;color:#2b2f38!important}button.gLv.lvh small{color:#3d4350!important}
 }
+/* v49: menu da turma compacto */
+.tmCard{border:1px solid var(--ln)!important;border-radius:1.2rem!important;padding-bottom:.15rem!important}
+.tmCard .tmR{gap:.8rem!important;min-height:3.15rem!important;padding:.42rem .1rem!important}
+.tmCard .tmT b{font-size:.93rem!important;line-height:1.25}
+.tmCard .tmT small{font-size:.77rem!important;line-height:1.25}
+.tmCard .tmI{width:1.6rem!important}
+.tmCard .tmI svg{width:1.45rem!important;height:1.45rem!important}
+.tmCard .tmC,.tmCard .tmC .ico{color:#24539c!important}
+.tmCard .tmC svg{width:1.05rem!important;height:1.05rem!important}
+/* v49: destaques em azul iOS no tema escuro */
+@media screen and (prefers-color-scheme:dark){
+html body .tmCard{background:#1f232c!important}
+html body .tmCard .tmC,html body .tmCard .tmC .ico{color:#3b82f6!important}
+html body .gHero,html body .plHero{background:linear-gradient(135deg,#3b82f6,#2a5fd0)!important;border-color:#3b82f6!important;color:#fff!important}
+html body .gHero h2,html body .plHero h2,html body .gHero b,html body .gHero p,html body .plHero p{color:#fff!important}
+html body .edSheet:not(.verde) .edHd{background:linear-gradient(135deg,#3b82f6,#2a5fd0)!important;color:#fff!important}
+html body .plBx:not(.verde){border-top-color:#3b82f6!important}
+html body .plBx:not(.verde) .plBh span,html body .plDt.hj,html body .plTx em.p{background:#3b82f6!important;border-color:#3b82f6!important;color:#fff!important}
+html body .plDt.hj small{color:#fff!important}
+html body .qnav .qnBt,html body .seg button.on,html body .ch.on,html body .sQ,html body .gBar button.on,html body .gDay.on,html body .calEd .gDay.on,html body .dcode,html body .dtag{background:linear-gradient(135deg,#3b82f6,#2a5fd0)!important;border-color:#3b82f6!important;color:#fff!important}
+html body .ondR u,html body .dots i.on{background:#3b82f6!important}
+html body .cmpKey{border-color:#3b82f6!important}
+html body .cmpKey::after{background:#3b82f6!important}
+}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1313,7 +1337,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Abas, filtro e azul · 28/12 (v48)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Menu compacto e filtro · 28/12 (v49)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -3035,11 +3059,13 @@ function vCmp(){
   if(!all.length)return h+'<div class="empty">'+ico('chart',40)+'<p>Corrija cartões de pelo menos uma avaliação para comparar.</p></div>';
   const turmas=[...new Map(all.map(d=>[d.t.id,d.t.nome]))];
   if(CMP.turma===null||(CMP.turma&&!turmas.some(x=>x[0]===CMP.turma))){CMP.turma=all[all.length-1].t.id;CMP.ids=null;}
-  const pool=all.filter(d=>!CMP.turma||d.t.id===CMP.turma);
+  const pool0=all.filter(d=>!CMP.turma||d.t.id===CMP.turma),pool=pool0.filter(d=>noPeriodo(d.av)),filtrado=pool.length<pool0.length||!!(bimF||periodo.de||periodo.ate||evExcl.size);
   if(CMP.ids)CMP.ids=new Set(pool.filter(d=>CMP.ids.has(d.av.id)).map(d=>d.av.id));
-  if(!CMP.ids||!CMP.ids.size)CMP.ids=new Set(pool.slice(-4).map(d=>d.av.id));
+  if(!CMP.ids||!CMP.ids.size)CMP.ids=new Set((filtrado?pool:pool.slice(-4)).map(d=>d.av.id));
   const L=pool.filter(d=>CMP.ids.has(d.av.id));
   h+='<label class="fsel">Turma<select id="cmpT"><option value="">Todas as turmas</option>'+turmas.map(x=>'<option value="'+x[0]+'"'+(CMP.turma===x[0]?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select></label>';
+  h+=ctlBar0('cmp',pool.length,pool0.length);
+  if(!pool.length)return h+'<div class="empty"><p>Nenhuma avaliação neste filtro.</p></div>';
   h+='<div class="cmpChips" role="group" aria-label="Avaliações comparadas">'+pool.map(d=>'<button data-act="cmpAv" data-id="'+d.av.id+'"'+(CMP.ids.has(d.av.id)?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+(CMP.ids.has(d.av.id)?ico('check',14):'')+esc(d.av.nome)+(CMP.turma?'':' · '+esc(d.t.nome))+'</button>').join('')+'</div>';
   const n=L.length,per=n<=4?n:(n%4===0?4:3),cnt=(d,k)=>d.al.filter(x=>x.k===k).length,max=Math.max(1,...L.map(d=>Math.max(...CMPK.map(k=>cnt(d,k)))));
   if(CMP.sel&&!CMP.ids.has(CMP.sel.id))CMP.sel=null;
@@ -3993,23 +4019,23 @@ ctlBar0=function(kind,nIn,nAll){if(nIn===undefined)return '';
   const ativo=periodo.de||periodo.ate||evExcl.size||bimF,per=bimF?bimTit():(periodo.de||periodo.ate)?'Por datas':'Ano todo';
   return '<button type="button" class="filBt'+(ativo?' on':'')+'" data-act="filAbre">'+ico('filtro',22)+'<span><b>Filtrar avaliações</b><small>'+per+' · '+nIn+' de '+nAll+' avaliações</small></span>'+ico('chevR',18)+'</button>';};
 ICO.filtro='<path d="M4 6h16M7 12h10M10 18h4"/>';
-acts.filAbre=function(){const tid=view.id,todas=DB.avaliacoes.filter(a=>a.turmaId===tid).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));
+acts.filAbre=function(){const cmp=view.name==='cmp',tid=cmp?CMP.turma:view.id,todas=DB.avaliacoes.filter(a=>cmp?(!tid||a.turmaId===tid)&&!!cmpData(a):a.turmaId===tid).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));
   let busca='';const m=modal('');const box=m.querySelector('.box');box.classList.add('filBox');
   const noPer=a=>{const k=evExcl;evExcl=new Set();try{return noPeriodo(a);}finally{evExcl=k;}};
   const vis=()=>todas.filter(a=>noPer(a)&&a.nome.toLocaleLowerCase('pt-BR').includes(busca));
   const data=d=>d?(+d.slice(8,10))+'/'+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+d.slice(5,7)-1]:'';
   box.innerHTML='<div class="filTop"><h2>Filtrar avaliações</h2><button type="button" class="sm" data-f="ok">Fechar</button></div><div class="filChips">'
-    +[['','Ano todo'],['1','1º bimestre'],['2','2º bimestre'],['3','3º bimestre'],['4','4º bimestre'],['S1','1º semestre'],['S2','2º semestre']].map(o=>'<button type="button" data-p="'+o[0]+'">'+o[1]+'</button>').join('')
+    +[['','Ano todo'],['1','1º bimestre'],['2','2º bimestre'],['3','3º bimestre'],['4','4º bimestre'],['S1','1º semestre'],['S2','2º semestre'],['0','Sem bimestre']].map(o=>'<button type="button" data-p="'+o[0]+'">'+o[1]+'</button>').join('')
     +'</div><details class="filDatas"'+(periodo.de||periodo.ate?' open':'')+'><summary>Filtrar por datas</summary><div class="two"><label>de<input type="date" data-d="de" value="'+esc(periodo.de)+'"></label><label>até<input type="date" data-d="ate" value="'+esc(periodo.ate)+'"></label></div></details>'
     +'<input type="search" class="filBusca" placeholder="Buscar avaliação…" aria-label="Buscar avaliação"><div class="filDois"><button type="button" class="btn2" data-f="marca">Marcar visíveis</button><button type="button" class="btn2" data-f="desmarca">Desmarcar visíveis</button></div><div class="filLista"></div><div class="filRes"></div><button type="button" class="btn" data-f="ok">Ver análise</button>';
   const pinta=()=>{box.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===bimF));
     const L=vis();box.querySelector('.filLista').innerHTML=L.length?L.map(a=>'<label><input type="checkbox" data-e="'+a.id+'"'+(evExcl.has(a.id)?'':' checked')+'><span>'+esc(a.nome)+'</span><small>'+data(a.data)+'</small></label>').join(''):'<p class="muted">Nenhuma avaliação neste filtro.</p>';
     resumo();};
-  const resumo=()=>{const n=todas.filter(a=>noPer(a)&&!evExcl.has(a.id)).length,sb=bimF?todas.filter(a=>!a.bim).length:0;
+  const resumo=()=>{const n=todas.filter(a=>noPer(a)&&!evExcl.has(a.id)).length,sb=bimF&&bimF!=='0'?todas.filter(a=>!a.bim).length:0;
     box.querySelector('.filRes').innerHTML='<b>'+n+' de '+todas.length+' avaliações</b> entrarão na análise.<br>Período: '+(bimF?bimTit():(periodo.de||periodo.ate)?(periodo.de?fmtDate(periodo.de):'início')+' a '+(periodo.ate?fmtDate(periodo.ate):'hoje'):'ano todo')+'.'+(sb?'<br><span class="muted">'+sb+' sem bimestre definido ficam fora deste período.</span>':'');};
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.p!==undefined){bimF=b.dataset.p;if(!bimF){periodo={de:'',ate:''};box.querySelectorAll('[data-d]').forEach(x=>x.value='');}pinta();}
-    else if(b.dataset.f==='ok'){m.remove();view.dopen=null;render();}
+    else if(b.dataset.f==='ok'){m.remove();view.dopen=null;if(cmp){CMP.ids=null;CMP.sel=null;}render();}
     else if(b.dataset.f){vis().forEach(a=>b.dataset.f==='marca'?evExcl.delete(a.id):evExcl.add(a.id));pinta();}});
   box.addEventListener('change',e=>{const i=e.target;if(i.dataset.e){i.checked?evExcl.delete(i.dataset.e):evExcl.add(i.dataset.e);resumo();}else if(i.dataset.d){periodo[i.dataset.d]=i.value;pinta();}});
   box.addEventListener('input',e=>{if(e.target.classList.contains('filBusca')){busca=e.target.value.trim().toLocaleLowerCase('pt-BR');pinta();}});
