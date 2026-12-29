@@ -926,6 +926,11 @@ html body .bqPri .ico{color:#fff!important}
 .bqBx::after{content:'';position:absolute;inset:-8px}
 .bqBx u{z-index:2}
 .dPr{display:flex;align-items:center;gap:.4rem;background:var(--sel);color:var(--fg);border:0;border-radius:99px;padding:.3rem .75rem;font:inherit;font-size:.8rem;font-weight:600;margin:.1rem 0 .5rem .6rem}
+.bqLetras{display:flex;align-items:center;gap:.35rem;margin:0 0 .5rem}
+.bqLetras span{font-size:.78rem;color:var(--fg);margin-right:.2rem}
+.bqLetras button{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--fg);font:inherit;font-weight:700}
+.bqLetras button.on{background:#0a2a52;border-color:#0a2a52;color:#fff}
+@media screen and (prefers-color-scheme:dark){.bqLetras button.on{background:#3b82f6;border-color:#3b82f6}}
 @media print{
 .pvPag{width:190mm;margin:0 auto;padding-top:8mm;page-break-after:always;break-after:page;color:#000}
 .pvPag:last-child{page-break-after:auto;break-after:auto}
@@ -1408,7 +1413,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Banco de questões · 29/12 (v53)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Alternativas · 29/12 (v54)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -3589,7 +3594,7 @@ async function pdfQuestoes(buf){
   pages.forEach(p=>{p.cv.width=p.cv.height=1;});try{doc.destroy();}catch(e){}
   return imgs;}
 function pdfSecao(av){const n=(av.qimg||[]).length;
-  return '<p class="secH">Prova em PDF</p><section><p class="muted tight">'+(n?n+' de '+av.nq+' questões salvas. O botão “Ver questão” aparece nas análises.':'Adicione o PDF da prova. Cada questão deve começar com o número e um ponto (1. 2. 3.).')+'</p>'
+  return '<p class="secH">Prova em PDF</p><section><p class="muted tight">'+(n?n+' de '+av.nq+' questões salvas. O botão “Ver questão” aparece nas análises.':'Adicione o PDF da prova. Cada questão deve começar com 1. 1) 1- ou Questão 1.')+'</p>'
     +(n?'<div class="vqList">'+av.qimg.map(k=>'<button type="button" class="vq" data-act="verQ" data-av="'+av.id+'" data-q="'+(k-1)+'">Q'+k+'</button>').join('')+'</div>':'')
     +'<label class="btn2">'+ico('upload')+(n?'Trocar o PDF':'Adicionar prova em PDF')+'<input class="hid" type="file" accept="application/pdf,.pdf" data-pdfq="'+av.id+'"></label>'
     +(n?'<button class="btn2 danger" data-act="pdfqDel" data-av="'+av.id+'">'+ico('trash')+'Remover as questões</button>':'')+'<p class="muted tight">As imagens entram no backup em arquivo, mas não no backup copiado como texto.</p></section>';}
@@ -3597,7 +3602,7 @@ async function pdfImportar(avId,file){const av=avalById(avId);if(!av||!file)retu
   const wait=modal('<h2>Lendo a prova…</h2><p class="muted">Pode levar alguns segundos.</p>');let imgs;
   try{imgs=await pdfQuestoes(await file.arrayBuffer());}catch(e){console.error(e);wait.remove();infoBox('<p>'+(e.message==='paginas'?'O PDF tem mais de 30 páginas.':'Não consegui ler este PDF neste aparelho.')+'</p>');return;}
   wait.remove();const achadas=Object.keys(imgs).map(Number).sort((a,b)=>a-b),uso=achadas.filter(k=>k<=av.nq);
-  if(!uso.length){infoBox('<p>Não encontrei questões numeradas (1. 2. 3.). PDF escaneado ou em foto não funciona.</p>');return;}
+  if(!uso.length){infoBox('<p>Não encontrei questões numeradas. PDF escaneado ou em foto não funciona.</p>');return;}
   const falta=Array.from({length:av.nq},(_,i)=>i+1).filter(k=>!imgs[k]),sobra=achadas.length-uso.length;
   const m=modal('<h2>'+uso.length+' questões encontradas</h2>'+(falta.length?'<p class="bad">Não encontrei: '+falta.join(', ')+'.</p>':'')+(sobra?'<p class="bad">A avaliação tem '+av.nq+' questões; '+sobra+' a mais no PDF ficam de fora.</p>':'')+'<p class="muted">Confira os recortes antes de salvar.</p><div class="vqPrev">'+uso.map(k=>'<p><b>Questão '+k+'</b></p><img alt="Questão '+k+'" src="'+imgs[k]+'">').join('')+'</div><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
   m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok'){m.remove();return;}
@@ -4200,7 +4205,7 @@ function bqRecorte(pages,seg){
   return{u:out.toDataURL('image/jpeg',.85),cv:out,partes};}
 function bqMeta(pages,q,m,r){const P=bqPix(r.cv),meta={},W=r.cv.width,H=r.cv.height;
   const map=(p,x,y)=>{const o=r.partes.find(o=>o.s.p===p&&y>=o.s.y&&y<o.s.y+o.s.h&&x>=o.s.x-4&&x<o.s.x+o.s.w);return o?{x:x+o.dx,y:y+o.dy}:null;};
-  const a=map(m.p,m.x,m.y);if(a){const t=bqToken(P,a.x-4,a.y-m.h*.95,a.y+m.h*.2,m.h,true);if(t)meta.num=bqRel(t,W,H);}
+  const a=map(m.p,m.x,m.y);if(a){const t=bqNumPdf(P,a.x-4,Object.assign({},m,{y:a.y}));if(t){meta.num=bqRel(t,W,H);if(m.est==='q')meta.num.q=1;}}
   const A=[];let lado=false;
   q.seg.forEach(s=>pages[s.p].linhas.forEach(l=>{if(l.y<s.y||l.y>=s.y+s.h||l.x<s.x-4||l.x>=s.x+s.w)return;const mm=l.s.match(/^\s*(\(?)\s*([A-Ea-e])\s*(\)|\.(?=\s|$))/);if(!mm)return;
     if(/\S\s+\(?[B-Eb-e]\)(\s|$)/.test(l.s))lado=true;const c=map(s.p,l.x,l.y);if(c)A.push({L:mm[2].toUpperCase(),low:mm[2]===mm[2].toLowerCase(),a:mm[1],f:mm[3],x:c.x,y:c.y,h:l.h});}));
@@ -4226,37 +4231,109 @@ pdfQuestoes=async function(buf){
   pages.forEach(p=>{p.cv.width=p.cv.height=1;});try{doc.destroy();}catch(e){}
   return imgs;};
 
+const BQ_EST=[['q',/^\s*quest[ãa]o\s*(?:n[º°o]\.?\s*)?0*(\d{1,3})(?!\d)/i],['.',/^\s*(\d{1,3})\s?\.(?!\d)/],[')',/^\s*(\d{1,3})\)(?=\s|$|\D)/],['-',/^\s*(\d{1,3})\s?[-–—](?=\s+[^\d\s]|\s*$)/]];
+function bqSequencia(pages,re,est){const C=[];pages.forEach((pg,p)=>pg.linhas.forEach(l=>{const m=l.s.match(re);if(m)C.push({n:+m[1],p,x:l.x,y:l.y,h:l.h,est,s:l.s});}));
+  const W=pages[0].w,xs=C.map(c=>c.x).sort((a,b)=>a-b),cols=[];xs.forEach(x=>{const g=cols[cols.length-1];if(g&&x-g.max<W*.12){g.max=x;g.n++;}else cols.push({x,max:x,n:1});});
+  const fortes=cols.filter(g=>g.n>1||cols.length<3),col=c=>{let k=0;fortes.forEach((g,i)=>{if(c.x>=g.x-W*.02)k=i;});return k;};
+  C.forEach(c=>c.c=col(c));
+  const dentro=C.filter(c=>fortes[c.c]&&Math.abs(c.x-fortes[c.c].x)<W*.035).sort((a,b)=>a.p-b.p||a.c-b.c||a.y-b.y);
+  const M=[];let prox=1;for(let i=0;i<dentro.length;i++){const c=dentro[i];if(c.n===prox){M.push(c);prox++;}else if(c.n>prox&&c.n<=prox+2&&!dentro.some((d,j)=>j>i&&d.n===prox)){M.push(c);prox=c.n+1;}}
+  return{M,cols:fortes.map(g=>g.x)};}
+pdfMarcas=function(pages){let best=null;for(const[est,re] of BQ_EST){const r=bqSequencia(pages,re,est);if(est==='q'&&r.M.length>1)return r;if(!best||r.M.length>best.M.length)best=r;}return best;};
+// cobre o número conforme o jeito que ele foi escrito
+function bqNumPdf(P,x,m){const yt=m.y-m.h*.95,yb=m.y+m.h*.2;if(m.est==='.'||!m.est)return bqToken(P,x,yt,yb,m.h,true);
+  const palavras=m.est==='q'?2:(m.est==='-'&&/^\s*\d+\s+[-–—]/.test(m.s))?2:1;
+  const tem=c=>{for(let y=Math.max(0,yt|0);y<Math.min(P.h,yb);y++)if(P.ink(c,y))return true;return false;};
+  let i=Math.max(0,Math.round(x));while(i<P.w&&!tem(i))i++;const x0=i;let fim=i,w=0;
+  while(i<P.w&&w<palavras){let g=0;while(i<P.w&&g<=m.h*.22){if(tem(i)){fim=i;g=0;}else g++;i++;}w++;while(w<palavras&&i<P.w&&!tem(i))i++;}
+  return fim>x0?{x:x0-3,y:Math.round(yt)-2,w:fim-x0+7,h:Math.round(yb-yt)+3}:null;}
+
 // ----- compor a questão: máscaras, alternativas e número novo -----
 async function bqBase(e,u){const im=await bqLoad(u),cv=bqCanvas(im.naturalWidth,im.naturalHeight),g=cv.getContext('2d');g.drawImage(im,0,0);
   g.fillStyle='#fff';(e.boxes||[]).forEach(b=>{const r=bqAbs(b,cv.width,cv.height);g.fillRect(r.x,r.y,r.w,r.h);});return cv;}
-function bqBlocos(e,cv){const P=bqPix(cv),A=e.alts.map(a=>bqAbs(a,cv.width,cv.height));
-  const cortes=A.map(a=>{let y=Math.max(0,a.y);const min=Math.max(0,a.y-a.h);while(y>min&&bqRow(P,y,0,cv.width))y--;return y;});
-  const B=A.map((a,i)=>{let y0=cortes[i],y1=i+1<A.length?cortes[i+1]:cv.height;while(y0<y1&&!bqRow(P,y0,0,cv.width))y0++;while(y1>y0&&!bqRow(P,y1-1,0,cv.width))y1--;return{y0,y1,m:a};});
-  return{P,A,B,c0:cortes[0]};}
+// ----- alternativas: a letra fica parada, só o conteúdo muda de lugar -----
+// peças de tinta ligadas entre si (letras, parênteses, figuras)
+function bqPecas(P){const W=P.w,H=P.h,M=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(P.ink(x,y))M[y*W+x]=1;
+  const R=[];for(let k=0;k<M.length;k++){if(M[k]!==1)continue;const st=[k],px=[];M[k]=2;let x0=W,x1=0,y0=H,y1=0;
+    while(st.length){const q=st.pop(),x=q%W,y=(q-x)/W;px.push(q);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const a=x+dx,b=y+dy;if(a<0||b<0||a>=W||b>=H)continue;const z=b*W+a;if(M[z]===1){M[z]=2;st.push(z);}}}
+    R.push({x0,x1,y0,y1,w:x1-x0+1,h:y1-y0+1,px,W});}
+  return R;}
+// ")" ou "(": alto, fino e curvo
+function bqParen(c,dir){if(c.h<13||c.h>70||c.w>c.h*.45||c.h<c.w*2.2)return false;let m=0,nm=0,e=0,ne=0;
+  for(const q of c.px){const x=q%c.W,y=(q-x)/c.W,f=(y-c.y0)/c.h;if(f>.36&&f<.64){m+=x;nm++;}else if(f<.16||f>.84){e+=x;ne++;}}
+  return nm>0&&ne>0&&(m/nm-e/ne)*dir>=Math.max(1.2,c.w*.28);}
+// acha as letras pela imagem (para questões lidas antes, sem a posição guardada)
+function bqAutoAlts(cv,nopt,daAval){const C=bqPecas(bqPix(cv)).filter(c=>c.h>1);
+  const vizinho=(a,b)=>Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)>0;
+  const esq=(c,gap)=>C.filter(o=>o!==c&&vizinho(o,c)&&o.x1<=c.x0+2&&c.x0-o.x1<=gap&&o.x0<c.x0);
+  const marca=(L,h)=>{const x0=Math.min(...L.map(c=>c.x0)),x1=Math.max(...L.map(c=>c.x1)),y0=Math.min(...L.map(c=>c.y0)),y1=Math.max(...L.map(c=>c.y1));return{x:x0-3,y:y0-3,w:x1-x0+7,h:y1-y0+7,th:h};};
+  const comParen=[];for(const p of C){if(!bqParen(p,1))continue;const h=p.h;
+    const l=esq(p,h*.45).filter(o=>o.h>=h*.35&&o.h<=h*1.1&&o.w<=h*1.05).sort((a,b)=>b.x1-a.x1)[0];if(!l)continue;
+    const L=[p,l,...C.filter(o=>o!==l&&o.x0>=l.x0-2&&o.x1<=l.x1+2&&o.y1<l.y1&&o.y0>=p.y0-2&&o.h<h*.4)];
+    let fora=esq(l,h*.65).filter(o=>!L.includes(o)&&o.h>2);const ab=fora.find(o=>bqParen(o,-1));if(ab){L.push(ab);fora=esq(ab,h*.65).filter(o=>o.h>2&&!L.includes(o));}
+    if(!fora.length)comParen.push(marca(L,h));}
+  const comPonto=[],emCirc=[];
+  for(const d of C){if(d.w>7||d.h>7||d.h<2)continue;
+    const l=esq(d,8).filter(o=>o.h>=11&&o.h<=45&&o.w<=o.h*1.3&&Math.abs(o.y1-d.y1)<=3).sort((a,b)=>b.x1-a.x1)[0];
+    if(l&&!esq(l,l.h*1.4).filter(o=>o.h>2).length&&!C.some(o=>o!==d&&vizinho(o,d)&&o.x0>d.x1&&o.x0-d.x1<5))comPonto.push(marca([l,d],l.h*1.2));}
+  for(const a of C){if(a.h<18||a.h>52||Math.abs(a.w-a.h)>a.h*.18||a.px.length>a.w*a.h*.45)continue;
+    if(C.some(o=>o!==a&&o.x0>a.x0+2&&o.x1<a.x1-2&&o.y0>a.y0+2&&o.y1<a.y1-2&&o.h>a.h*.3))emCirc.push(marca([a],a.h));}
+  for(const L of [comParen,emCirc,comPonto]){
+    if(L.length<4)continue;const hs=L.map(m=>m.th).sort((a,b)=>a-b),mh=hs[hs.length>>1];
+    const F=L.filter(m=>Math.abs(m.th-mh)<=mh*.28).sort((a,b)=>Math.abs(a.y-b.y)<mh*.8?a.x-b.x:a.y-b.y);
+    const tent=daAval&&(nopt===4||nopt===5)?[nopt]:[5,4];
+    for(const n of tent){if(F.length<n)continue;const S=F.slice(-n);
+      const coluna=S.every(m=>Math.abs(m.x-S[0].x)<12)&&S.every((m,i)=>!i||m.y-S[i-1].y>mh*.8),linha=S.every(m=>Math.abs(m.y-S[0].y)<mh*.6);
+      if(coluna||linha)return{alts:S};}
+    // em grade não dá para saber pela imagem se a ordem é por linha ou por coluna
+    if(F.length>=4){const S=F.slice(-4);if(new Set(S.map(m=>Math.round(m.x/20))).size===2&&Math.abs(S[0].y-S[1].y)<mh*.8&&Math.abs(S[2].y-S[3].y)<mh*.8)return{grade:1};}}
+  return null;}
+function bqAchaAlts(e,cv){if(e.man||(e.alts&&e.alts.length>=4&&!e.auto))return'';
+  const r=bqAutoAlts(cv,e.nopt,!!e.avId);
+  if(r&&r.alts){e.alts=r.alts.map(t=>bqRel(t,cv.width,cv.height));e.auto=1;return'';}
+  delete e.alts;return r&&r.grade?'As alternativas estão em duas colunas e não sei a ordem delas. Marque na mão, de A até D.':'Não identifiquei as letras das alternativas nesta imagem.';}
+function bqLayout(e,cv){const W=cv.width,H=cv.height,P=bqPix(cv),A=e.alts.map(a=>bqAbs(a,W,H));
+  const mh=A.map(a=>a.h).sort((x,y)=>x-y)[(A.length-1)>>1],rows=[];
+  A.map((a,i)=>i).sort((a,b)=>A[a].y-A[b].y).forEach(i=>{const r=rows.find(r=>Math.abs(A[r.i[0]].y-A[i].y)<mh*.8);r?r.i.push(i):rows.push({i:[i]});});
+  rows.forEach(r=>{r.i.sort((a,b)=>A[a].x-A[b].x);r.y=Math.min(...r.i.map(i=>A[i].y));r.b=Math.max(...r.i.map(i=>A[i].y+A[i].h));});
+  rows.forEach((r,k)=>{if(!k){let y=Math.max(0,r.y);const min=Math.max(0,r.y-mh),lim=A[r.i[0]].x+A[r.i[0]].w;while(y>min&&bqRow(P,y,0,W))y--;
+    // figura alta ao lado da letra: sobe mais, desde que não haja texto do enunciado na margem
+    while(y>0&&bqRow(P,y,0,W)&&!bqRow(P,y,0,lim))y--;r.t=y;return;}
+    // corte entre uma linha de alternativas e a outra: o maior espaço em branco
+    let best=null,ini=-1;const a=rows[k-1].b-4,b=r.y+3;for(let y=a;y<=b;y++){const br=y<b&&!bqRow(P,y,0,W);if(br&&ini<0)ini=y;if(!br&&ini>=0){if(!best||y-ini>=best[1]-best[0])best=[ini,y];ini=-1;}}
+    r.t=best?(best[0]+best[1])>>1:r.y-1;rows[k-1].f=r.t;});
+  const ul=rows[rows.length-1];ul.f=H;let resto=null;
+  {const F=bqFaixas(P,ul.b,H);let fim=ul.b;for(const f of F){if(f[0]-fim>mh*2.6){resto=[f[0],H];ul.f=fim+2;break;}fim=Math.max(fim,f[1]);}}
+  const cel=[];rows.forEach(r=>r.i.forEach((i,c)=>{const m=A[i],x0=c?m.x:0,x1=c+1<r.i.length?A[r.i[c+1]].x:W,hh=Math.max(1,r.f-r.t),l=bqCanvas(x1-x0,hh),g=l.getContext('2d');
+    g.drawImage(cv,x0,r.t,x1-x0,hh,0,0,x1-x0,hh);g.fillStyle='#fff';g.fillRect(m.x-x0,m.y-r.t,m.w-1,m.h);
+    const b=inkBox(l);cel[i]={m,x1,ultima:c+1===r.i.length,l,b:b&&{sx:b.x0,sy:b.y0,w:b.x1-b.x0+1,h:b.y1-b.y0+1,ox:b.x0+x0-m.x,oy:b.y0+r.t-m.y}};}));
+  return{P,A,mh,rows,cel,resto};}
 // motivo para não embaralhar sozinho (ou '')
-function bqProblema(e,cv){if(e.man)return'';if(e.lado)return'As alternativas estão lado a lado, em colunas.';if(!e.alts||e.alts.length<2)return'Não identifiquei as letras das alternativas nesta imagem.';
-  const{P,A,B}=bqBlocos(e,cv),mh=A.map(a=>a.h).sort((x,y)=>x-y)[A.length>>1];
-  for(let i=1;i<A.length;i++)if(A[i].y-A[i-1].y<mh*.8)return'As alternativas estão lado a lado ou fora de ordem.';
-  for(const b of B){const f=bqFaixas(P,b.y0,b.y1);if(f.some(r=>r[1]-r[0]>mh*3.2))return'Há figura ou tabela dentro das alternativas.';
-    for(let i=1;i<f.length;i++)if(f[i][0]-f[i-1][1]>mh*2.6)return'Há outro conteúdo entre ou depois das alternativas.';}
-  return'';}
-function bqLetra(e,j){const f=e.fmt||['',0,')'];return f[0]+(f[1]?BQL[j].toLowerCase():BQL[j])+f[2];}
-function bqTrocar(e,cv,perm){const{B,c0}=bqBlocos(e,cv),gaps=B.slice(1).map((b,i)=>b.y0-B[i].y1).sort((a,b)=>a-b),gap=Math.max(4,gaps[gaps.length>>1]||10);
-  const hm=e.alts.map(a=>a.h*e.ih).sort((a,b)=>a-b)[(e.alts.length-1)>>1];
-  const out=bqCanvas(cv.width,c0+10+B.reduce((a,b)=>a+b.y1-b.y0+gap,0)+12),g=out.getContext('2d');
-  if(c0)g.drawImage(cv,0,0,cv.width,c0,0,0,cv.width,c0);let y=Math.max(c0,B[0].y0);
-  perm.forEach((s,j)=>{const b=B[s],h=b.y1-b.y0;g.drawImage(cv,0,b.y0,cv.width,h,0,y,cv.width,h);
-    const m=b.m,my=y+m.y-b.y0;g.fillStyle='#fff';g.fillRect(m.x,my,m.w,m.h);g.fillStyle='#000';g.textBaseline='alphabetic';
-    const fs=Math.round(Math.max(14,(hm-6)/.94));g.font=fs+'px Arial,Helvetica,sans-serif';g.fillText(bqLetra(e,j),m.x+3,my+3+fs*.73,m.w);y+=h+gap;});
+function bqProblema(e,cv){const sem=bqAchaAlts(e,cv);if(sem)return sem;if(!e.alts||e.alts.length<2)return'Não identifiquei as letras das alternativas nesta imagem.';
+  const L=bqLayout(e,cv);if(L.cel.some(c=>!c||!c.b))return'Não identifiquei o conteúdo de uma das alternativas.';return'';}
+function bqTrocar(e,cv,perm){bqAchaAlts(e,cv);if(!e.alts)return null;const L=bqLayout(e,cv),{rows,cel,resto}=L,W=cv.width;if(cel.some(c=>!c||!c.b))return null;
+  const gaps=rows.slice(1).map((r,k)=>{const a=rows[k];return r.y-Math.max(...a.i.map(i=>cel[i].m.y+Math.max(cel[i].m.h,cel[i].b.oy+cel[i].b.h)));}).sort((a,b)=>a-b),gap=Math.max(4,gaps.length?gaps[gaps.length>>1]:8);
+  const plano=[];let y=rows[0].t+2;
+  for(const r of rows){let top=0,bot=0;const P=[];
+    for(const i of r.i){const d=cel[i],o=cel[perm[i]].b,x=d.m.x+o.ox,av=(d.ultima?W:d.x1-4)-x,k=Math.min(1,av/o.w);if(k<.55)return null;
+      top=Math.min(top,o.oy*k);bot=Math.max(bot,d.m.h,(o.oy+o.h)*k);P.push({i,o,x,k,src:cel[perm[i]].l});}
+    plano.push({y:Math.round(y-top),P});y+=bot-top+gap;}
+  const hr=resto?resto[1]-resto[0]:0,out=bqCanvas(W,Math.ceil(y+(resto?hr+gap:0)+8)),g=out.getContext('2d');
+  if(rows[0].t)g.drawImage(cv,0,0,W,rows[0].t,0,0,W,rows[0].t);
+  for(const r of plano)for(const p of r.P){const m=cel[p.i].m;g.globalCompositeOperation='darken';
+    g.drawImage(p.src,p.o.sx,p.o.sy,p.o.w,p.o.h,p.x,r.y+Math.round(p.o.oy*p.k),p.o.w*p.k,p.o.h*p.k);
+    g.drawImage(cv,m.x,m.y,m.w-1,m.h,m.x,r.y,m.w-1,m.h);g.globalCompositeOperation='source-over';}
+  if(resto)g.drawImage(cv,0,resto[0],W,hr,0,Math.ceil(y),W,hr);
   return out;}
-function bqNumero(e,cv,n){const b=(e.boxes||[]).find(x=>x.n),txt=n+'.';let r=b?bqAbs(b,e.w,e.ih):null;
+function bqNumero(e,cv,n){const b=(e.boxes||[]).find(x=>x.n),txt=b&&b.q?'Questão '+n:n+'.';let r=b?bqAbs(b,e.w,e.ih):null;
   const P=b?null:bqPix(cv),f=b?null:bqFaixas(P,0,Math.min(cv.height,200))[0];
-  const alt=r?r.h-6:f?Math.min(20,f[1]-f[0]):18,fs=Math.round(Math.max(16,alt/.72));
+  const alt=r?Math.min(r.h-6,24):f?Math.min(20,f[1]-f[0]):18,fs=Math.round(Math.max(16,alt/.72));
   const t=cv.getContext('2d');t.font='bold '+fs+'px Arial,Helvetica,sans-serif';const tw=Math.ceil(t.measureText(txt).width);
   const right=r?r.x+r.w-3:0,pad=Math.max(0,tw+4-right+(r?0:8)),out=bqCanvas(cv.width+pad,cv.height),g=out.getContext('2d');
   g.drawImage(cv,pad,0);g.fillStyle='#000';g.font=t.font;g.textAlign='right';g.textBaseline='alphabetic';
   g.fillText(txt,r?pad+right:pad,r?r.y+r.h-3:f?f[0]+fs*.74:fs);return out;}
-async function bqCompor(e,n,perm){const u=await bqImg(e.id);if(!u)return null;let cv=await bqBase(e,u);if(perm)cv=bqTrocar(e,cv,perm);if(n)cv=bqNumero(e,cv,n);return cv.toDataURL('image/jpeg',.9);}
+async function bqCompor(e,n,perm){const u=await bqImg(e.id);if(!u)return null;let cv=await bqBase(e,u);if(perm){cv=bqTrocar(e,cv,perm);if(!cv)return null;}if(n)cv=bqNumero(e,cv,n);return cv.toDataURL('image/jpeg',.9);}
 
 // ----- entrada no banco -----
 async function bqNova(u,meta,info){const h=bqHash(u);if(bqAll().some(b=>b.h===h||(info.avId&&b.avId===info.avId&&b.num===info.num)))return'dup';
@@ -4345,7 +4422,7 @@ function bqMascara(e,depois){bqImg(e.id).then(u=>{if(!u){infoBox('<p>A imagem n�
     if(a==='rem'){B.splice(sel,1);sel=0;draw();return;}
     m.remove();if(a==='ok'){e.boxes=B;save();if(depois)depois();else render();toast('Máscara salva');}});});}
 function bqCortes(e,depois){bqImg(e.id).then(async u=>{if(!u)return;const cv=await bqBase(e,u),P=bqPix(cv);let n=e.nopt===4?4:5,T=[];
-  const m=modal('<h2>Cortes na mão</h2><p class="muted tight" id="bqIns"></p><div class="two"><label>Alternativas<select data-n><option'+(n===4?' selected':'')+'>4</option><option'+(n===5?' selected':'')+'>5</option></select></label><label>Formato<select data-f><option value="|0|)">A)</option><option value="|1|)">a)</option><option value="(|0|)">(A)</option><option value="|0|.">A.</option></select></label></div><div class="bqScroll"><div class="bqEd"><img alt="" src="'+cv.toDataURL('image/jpeg',.9)+'"></div></div><button class="btn2 slim" data-x="undo">Desfazer o último toque</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Usar estes cortes</button></div>');
+  const m=modal('<h2>Marcar as letras</h2><p class="muted tight" id="bqIns"></p><label>Alternativas<select data-n><option'+(n===4?' selected':'')+'>4</option><option'+(n===5?' selected':'')+'>5</option></select></label><div class="bqScroll"><div class="bqEd"><img alt="" src="'+cv.toDataURL('image/jpeg',.9)+'"></div></div><button class="btn2 slim" data-x="undo">Desfazer o último toque</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Usar estas marcas</button></div>');
   const ed=m.querySelector('.bqEd');
   const draw=()=>{ed.querySelectorAll('.bqBx').forEach(x=>x.remove());T.forEach((t,i)=>{const b=bqRel(t,cv.width,cv.height);ed.insertAdjacentHTML('beforeend','<div class="bqBx on" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%"><em>'+BQL[i]+'</em></div>');});
     m.querySelector('#bqIns').textContent=T.length<n?'Toque em cima da letra da alternativa '+BQL[T.length]+'.':'Pronto. Confira as marcas.';m.querySelector('[data-x="ok"]').disabled=T.length!==n;};draw();
@@ -4353,24 +4430,28 @@ function bqCortes(e,depois){bqImg(e.id).then(async u=>{if(!u)return;const cv=awa
     const F=bqFaixas(P,0,cv.height);let f=null,d=30;F.forEach(q=>{const z=y<q[0]?q[0]-y:y>q[1]?y-q[1]:0;if(z<d){d=z;f=q;}});if(!f){toast('Toque mais perto da letra');return;}
     const bh=Math.min(f[1]-f[0],40),h=bh*1.15;let x0=x,g=0,i=x;const tem=c=>{for(let yy=f[0];yy<f[1];yy++)if(c>=0&&c<cv.width&&P.ink(c,yy))return true;return false;};
     while(i>0&&g<=h*.27){if(tem(i)){x0=i;g=0;}else g++;i--;}
-    const t=bqToken(P,x0-2,f[0],f[1],h,false);if(!t||(T.length&&t.y<=T[T.length-1].y+T[T.length-1].h*.5)){toast('Toque na letra, de cima para baixo');return;}if(T.length){const lm=Math.min(...T.map(z=>z.w));if(t.w>lm*1.2)t.w=lm+1;}T.push(t);draw();});
+    const t=bqToken(P,x0-2,f[0],f[1],h,false);if(!t||T.some(z=>Math.abs(z.x-t.x)<z.w&&Math.abs(z.y-t.y)<z.h*.6)){toast('Toque na próxima letra');return;}if(T.length){const lm=Math.min(...T.map(z=>z.w));if(t.w>lm*1.2)t.w=lm+1;}T.push(t);draw();});
   m.addEventListener('change',ev=>{if(ev.target.dataset.n!==undefined){n=+ev.target.value;T=T.slice(0,n);draw();}});
   m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;if(a==='undo'){T.pop();draw();return;}
-    if(a==='ok'){if(T.length!==n)return;const f=m.querySelector('[data-f]').value.split('|');e.alts=T.map(t=>bqRel(t,cv.width,cv.height));e.fmt=[f[0],+f[1],f[2]];e.man=1;delete e.lado;e.nopt=n;save();m.remove();depois&&depois();return;}m.remove();});});}
+    if(a==='ok'){if(T.length!==n)return;e.alts=T.map(t=>bqRel(t,cv.width,cv.height));e.man=1;delete e.auto;delete e.lado;e.nopt=n;save();m.remove();depois&&depois();return;}m.remove();});});}
 
 // ----- embaralhar -----
-async function bqEmbaralhar(i){const s=provaSel()[i],e=bqGet(s.id),u=await bqImg(e.id);if(!u){infoBox('<p>A imagem não está neste aparelho.</p>');return;}
-  const cv=await bqBase(e,u),prob=bqProblema(e,cv),ref=()=>bqEmbaralhar(i);
-  if(prob){const m=modal('<h2>Não dá para embaralhar sozinho</h2><p>'+esc(prob)+' A ordem original foi mantida.</p><button class="btn2" data-x="m">Ajustar cortes na mão</button><p class="muted tight">Os cortes na mão servem para alternativas uma embaixo da outra.</p><div class="btns"><button class="btn" data-x="ok">Manter a ordem original</button></div>');
-    m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;m.remove();if(x.dataset.x==='m')bqCortes(e,ref);});return;}
-  const n=e.alts.length;if(!e.key||BQL.indexOf(e.key)>=n){infoBox('<p>Defina o gabarito desta questão antes de embaralhar (no banco, em Editar).</p>');return;}
-  let perm,ant=(s.perm||[...Array(n).keys()]).join('');
-  do{perm=[...Array(n).keys()];for(let k=n-1;k;k--){const j=Math.random()*(k+1)|0;[perm[k],perm[j]]=[perm[j],perm[k]];}}while(perm.join('')===ant||perm.every((v,k)=>v===k));
-  const url=await bqCompor(e,i+1,perm),novo=BQL[perm.indexOf(BQL.indexOf(e.key))];
-  const m=modal('<h2>Prévia da questão '+(i+1)+'</h2><p class="muted tight">Gabarito: '+e.key+' → <b>'+novo+'</b>. Aceite só se estiver limpa.</p><div class="vqImg bqZ"><img alt="Prévia" src="'+url+'"></div><button class="btn2" data-x="de">'+ico('swap',18)+'Embaralhar de novo</button><button class="btn2" data-x="m">Ajustar cortes na mão</button><button class="btn2" data-x="orig">Voltar à ordem original</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Aceitar</button></div>');
-  s.tmp=perm;
+async function bqEmbaralhar(i,alvo){const s=provaSel()[i],e=bqGet(s.id),u=await bqImg(e.id);if(!u){infoBox('<p>A imagem não está neste aparelho.</p>');return;}
+  const cv=await bqBase(e,u),prob=bqProblema(e,cv),ref=()=>bqEmbaralhar(i,alvo);
+  const nao=txt=>{const m=modal('<h2>Não dá para embaralhar sozinho</h2><p>'+esc(txt)+' A ordem original foi mantida.</p><button class="btn2" data-x="m">Marcar as letras na mão</button><div class="btns"><button class="btn" data-x="ok">Manter a ordem original</button></div>');
+    m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;m.remove();if(x.dataset.x==='m')bqCortes(e,ref);});};
+  if(prob){nao(prob);return;}
+  const n=e.alts.length,k0=BQL.indexOf(e.key);if(!e.key||k0>=n){infoBox('<p>Defina o gabarito desta questão antes de embaralhar (no banco, em Editar).</p>');return;}
+  if(alvo!=null&&alvo>=n){toast('Essa questão vai até '+BQL[n-1]);return;}
+  // perm[j] = qual conteúdo original aparece na letra j
+  const ant=(s.perm||[...Array(n).keys()]).join('');let perm,t=0;
+  do{perm=[...Array(n).keys()];for(let k=n-1;k;k--){const j=Math.random()*(k+1)|0;[perm[k],perm[j]]=[perm[j],perm[k]];}
+    if(alvo!=null){const p=perm.indexOf(k0);[perm[p],perm[alvo]]=[perm[alvo],perm[p]];}}while(++t<60&&(perm.join('')===ant||(alvo==null&&perm.every((v,k)=>v===k))));
+  const url=await bqCompor(e,i+1,perm);if(!url){nao('O conteúdo de uma alternativa não cabe no lugar de outra.');return;}
+  const novo=BQL[perm.indexOf(k0)];
+  const m=modal('<h2>Prévia da questão '+(i+1)+'</h2><p class="muted tight">Gabarito: '+e.key+' → <b>'+novo+'</b>. Aceite só se estiver limpa.</p><div class="vqImg bqZ"><img alt="Prévia" src="'+url+'"></div><button class="btn2" data-x="de">'+ico('swap',18)+'Embaralhar de novo</button><button class="btn2" data-x="m">Marcar as letras na mão</button><button class="btn2" data-x="orig">Voltar à ordem original</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Aceitar</button></div>');
   m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x){if(ev.target.tagName==='IMG')ev.target.parentNode.classList.toggle('z2');return;}const a=x.dataset.x;m.remove();
-    if(a==='ok'){s.perm=perm;}if(a==='orig')delete s.perm;delete s.tmp;save();if(a==='de')bqEmbaralhar(i);else if(a==='m')bqCortes(e,ref);else render();});}
+    if(a==='ok'){s.perm=perm;}if(a==='orig')delete s.perm;save();if(a==='de')ref();else if(a==='m')bqCortes(e,ref);else bqY();});}
 const bqKeyDe=s=>{const e=bqGet(s.id);return s.perm&&e.key?BQL[s.perm.indexOf(BQL.indexOf(e.key))]:(e.key||'');};
 
 // ----- montar prova -----
@@ -4379,7 +4460,7 @@ function vBqP(){const S=provaSel();if(!DB.turmas.some(t=>t.id===PV.turma))PV.tur
   let h=topbar('Montar prova','bq');if(!S.length)return h+'<div class="empty"><p>Nenhuma questão escolhida. Volte ao banco e toque em “Adicionar à prova”.</p></div>';
   h+='<p class="secH">'+S.length+(S.length>1?' questões escolhidas':' questão escolhida')+'</p>';
   S.forEach((s,i)=>{const e=bqGet(s.id),k=bqKeyDe(s);
-    h+='<div class="bqCard"><div class="bqCaps">'+bqCap('nº '+(i+1))+bqCap(esc(e.desc||'sem descritor'))+bqCap('gabarito '+(k||'–'),k?'':'#d64545')+(s.perm?bqCap('embaralhada'):'')+((e.boxes||[]).some(x=>x.n)?'':bqCap('confira o número','#f2b01e'))+'</div>'
+    h+='<div class="bqCard"><div class="bqCaps">'+bqCap('nº '+(i+1))+bqCap(esc(e.desc||'sem descritor'))+bqCap('gabarito '+(k||'–'),k?'':'#d64545')+(s.perm?bqCap('embaralhada'):'')+((e.boxes||[]).some(x=>x.n)?'':bqCap('confira o número','#f2b01e'))+'</div><div class="bqLetras"><span>Letra correta</span>'+BQL.slice(0,e.alts?e.alts.length:(e.nopt===4?4:5)).split('').map((l,j)=>'<button type="button" data-act="bqLetraOk" data-i="'+i+'" data-l="'+j+'"'+(l===k?' class="on"':'')+'>'+l+'</button>').join('')+'</div>'
      +'<button type="button" class="bqImgB" data-act="bqZoomP" data-i="'+i+'"><img data-prova="'+i+'" alt="Questão '+(i+1)+'"></button>'
      +'<div class="bqAcs"><button type="button" data-act="bqUp" data-i="'+i+'"'+(i?'':' disabled')+'><span class="bqUp">'+ico('chevD',18)+'</span>Subir</button><button type="button" data-act="bqDn" data-i="'+i+'"'+(i<S.length-1?'':' disabled')+'>'+ico('chevD',18)+'Descer</button><button type="button" data-act="bqSh" data-i="'+i+'">'+ico('swap',18)+'Embaralhar</button><button type="button" data-act="bqTira" data-i="'+i+'">'+ico('x',18)+'Tirar</button></div></div>';});
   h+='<p class="secH">Dados da prova</p><section>'+(DB.turmas.length?'<label>Nome da escola<input data-pv="escola" type="text" value="'+esc(DB.escola||'')+'"></label><label>Nome da prova<input data-pv="nome" type="text" value="'+esc(PV.nome)+'" placeholder="Ex.: Simulado 1 - Prova A"></label><label>Turma<select data-pv="turma">'+DB.turmas.map(t=>'<option value="'+t.id+'"'+(PV.turma===t.id?' selected':'')+'>'+esc(t.nome)+'</option>').join('')+'</select></label><label>Data<input data-pv="data" type="date" value="'+esc(PV.data)+'"></label><button class="btn bqPri" data-act="bqCriar">'+ico('check')+'Criar a prova</button><p class="muted tight">Ela entra em Avaliações com gabarito e descritores. Depois você imprime e gera os cartões.</p>':'<p>Cadastre uma turma antes de criar a prova.</p>')+'</section><button class="btn2" data-act="bqLimpar">'+ico('trash')+'Esvaziar a seleção</button>';
@@ -4452,11 +4533,14 @@ Object.assign(acts,{
   bqDn(el){const S=provaSel(),i=+el.dataset.i;if(i<S.length-1){[S[i+1],S[i]]=[S[i],S[i+1]];save();bqY();}},
   bqTira(el){provaSel().splice(+el.dataset.i,1);save();bqY();},
   bqSh(el){bqEmbaralhar(+el.dataset.i);},
+  bqLetraOk(el){const i=+el.dataset.i,j=+el.dataset.l;if(BQL[j]!==bqKeyDe(provaSel()[i]))bqEmbaralhar(i,j);},
   bqLimpar(){confirmBox('Tirar todas as questões da seleção? Elas continuam no banco.','Esvaziar',()=>{DB.provaSel=[];save();render();});},
   bqMask(el){bqMascara(bqGet(el.dataset.id),bqY);},
   bqEdit(el){const e=bqGet(el.dataset.id);
     const m=modal('<h2>Editar questão</h2>'+bqOptDesc()+'<label>Descritor<input data-d list="bqDl" autocapitalize="characters" value="'+esc(e.desc||'')+'"></label><label>Gabarito'+bqSelKey(e.key,e.alts?e.alts.length:(e.nopt||5),'data-g')+'</label><p class="muted tight">Muda só no banco. A avaliação de origem fica como está.</p><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
-    m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='ok'){e.desc=normDesc(m.querySelector('[data-d]').value);e.key=m.querySelector('[data-g]').value;save();bqY();}m.remove();});},
+    m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok'){m.remove();return;}const nd=normDesc(m.querySelector('[data-d]').value),nk=m.querySelector('[data-g]').value;
+      const grava=()=>{e.desc=nd;if(nk!==e.key){e.key=nk;provaSel().forEach(s=>{if(s.id===e.id)delete s.perm;});}save();m.remove();bqY();};
+      if(e.key&&nk!==e.key)confirmBox('Mudar o gabarito de '+e.key+' para '+(nk||'nenhum')+'? O print não muda: use só para corrigir um gabarito errado.','Mudar',grava);else grava();});},
   bqDel(el){const id=el.dataset.id;confirmBox('Excluir esta questão do banco? A avaliação de origem não muda.','Excluir',async()=>{DB.banco=bqAll().filter(b=>b.id!==id);save();delete BQC[id];try{await bqdbDo('readwrite',s=>s.delete(id));}catch(e){}bqY();});},
   bqPrint(el){bqImprimir(avalById(el.dataset.av));},
   bqGab(el){bqGabarito(avalById(el.dataset.av));},
