@@ -894,6 +894,53 @@ html body #app .tmCard .tmC,html body #app .tmCard .tmC .ico{color:#9aa3b2!impor
 svg.ico:has(>path[d="m9 18 6-6-6-6"]){color:var(--mut)!important}
 .gBigT svg.ico:has(>path[d="m9 18 6-6-6-6"]),.btn svg.ico:has(>path[d="m9 18 6-6-6-6"]),.qnBt svg.ico:has(>path[d]),button.on svg.ico:has(>path[d="m9 18 6-6-6-6"]){color:#fff!important}
 @media screen and (prefers-color-scheme:dark){svg.ico:has(>path[d="m9 18 6-6-6-6"]){color:#9aa3b2!important}.gBigT svg.ico:has(>path[d="m9 18 6-6-6-6"]),.btn svg.ico:has(>path[d="m9 18 6-6-6-6"]),.qnBt svg.ico:has(>path[d]),button.on svg.ico:has(>path[d="m9 18 6-6-6-6"]){color:#fff!important}}
+/* v53: banco de questões, prova e prints */
+.bqCard{background:var(--card);border:1px solid var(--cardln);border-radius:16px;padding:.7rem;margin:0 0 .7rem}
+.bqImgB{display:block;width:100%;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:4px;min-height:5rem;max-height:13rem;overflow:hidden;text-align:left}
+.bqImgB img{display:block;width:100%;height:auto}
+.bqImgB .muted{display:block;padding:1.4rem .6rem;color:#5a6b7f}
+.bqCaps{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
+.bqCap{display:inline-flex;align-items:center;gap:.35rem;background:var(--sel);color:var(--fg);border-radius:99px;padding:.2rem .6rem;font-size:.78rem;font-weight:600}
+.bqCap i{width:.5rem;height:.5rem;border-radius:50%;flex:none}
+.bqAcs{display:flex;gap:.35rem}
+.bqAcs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2rem;background:none;border:0;color:var(--fg);font:inherit;font-size:.72rem;padding:.35rem .1rem}
+.bqAcs button:disabled{opacity:.3}
+.bqAcs .ico,.dPr .ico{color:#0a64d8}
+@media screen and (prefers-color-scheme:dark){.bqAcs .ico,.dPr .ico{color:#9aa3b2}}
+.bqUp .ico{transform:rotate(180deg);display:block}
+#bqBusca{width:100%;margin:.2rem 0 .4rem}
+.bqBar{position:sticky;bottom:calc(4.8rem + env(safe-area-inset-bottom));z-index:5}
+html body .bqPri,html body .btn.bqPri,html body .bqBar .btn{background:#0a2a52!important;border-color:#0a2a52!important;color:#fff!important}
+html body .bqPri .ico{color:#fff!important}
+@media screen and (prefers-color-scheme:dark){html body .bqPri,html body .btn.bqPri,html body .bqBar .btn{background:#3b82f6!important;border-color:#3b82f6!important}}
+.bqZ{overflow:auto;max-height:62vh;background:#fff}
+.bqZ img{display:block;width:100%}
+.bqZ.z2 img{width:200%;max-width:none}
+.bqScroll{max-height:46vh;overflow:auto;background:#fff;border:1px solid var(--ln);border-radius:10px;margin-bottom:.5rem}
+.bqEd{position:relative;width:100%;line-height:0}
+.bqEd img{width:100%;display:block}
+.bqBx{position:absolute;border:2px dashed #3b82f6;background:#fff;touch-action:none;box-sizing:border-box}
+.bqBx.on{border-style:solid;background:rgba(255,255,255,.75)}
+.bqBx em{position:absolute;left:-2px;top:-14px;font:700 11px/1 sans-serif;color:#3b82f6}
+.bqBx u{position:absolute;right:-12px;bottom:-12px;width:24px;height:24px;border-radius:50%;background:#3b82f6;opacity:.85}
+.bqBx::after{content:'';position:absolute;inset:-8px}
+.bqBx u{z-index:2}
+.dPr{display:flex;align-items:center;gap:.4rem;background:var(--sel);color:var(--fg);border:0;border-radius:99px;padding:.3rem .75rem;font:inherit;font-size:.8rem;font-weight:600;margin:.1rem 0 .5rem .6rem}
+@media print{
+.pvPag{width:190mm;margin:0 auto;padding-top:8mm;page-break-after:always;break-after:page;color:#000}
+.pvPag:last-child{page-break-after:auto;break-after:auto}
+.pvCab{height:32mm;border-bottom:.5mm solid #000;margin-bottom:4mm;overflow:hidden;font-family:Arial,sans-serif}
+.pvCab h2{font-size:13pt;text-align:center;margin:0 0 1mm;color:#000}
+.pvCab h3{font-size:11pt;text-align:center;margin:0 0 4mm;color:#000}
+.pvCab p{display:inline-block;font-size:10.5pt;margin:0 6mm 0 0;color:#000}
+.pvCab p span{display:inline-block;width:105mm;border-bottom:.3mm solid #000}
+.pvCols.d{display:flex;justify-content:space-between;align-items:flex-start}
+.pvCols.d>div{width:92mm}
+.pvCols img{display:block;margin:0 0 4mm}
+.pvGab,.pvGab *{color:#000!important}
+.pvGab table{border-collapse:collapse;width:100%}
+.pvGab td,.pvGab th{border:1px solid #000;padding:1.2mm 3mm;text-align:left;font-size:10pt}
+}
 
 html[data-graf]{--t0:#16181d;--t1:#20232a;--t2:#30343e;--t3:#2b2f38;--t4:#232833}
 </style></head><body>
@@ -1289,7 +1336,7 @@ function bannerBackup(){
     if(days===null)h+='<div class="alert">'+ico('alert')+'<span>Você ainda não fez backup.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';
     else if(days>=(DB.bkDias||7))h+='<div class="alert">'+ico('alert')+'<span>Último backup há '+days+' dias. Faça outro.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';}
   return h;}
-function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'gestao',turma:'gestao',gen:'mais',mais:'mais',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gNA:'gestao',cmp:'analises',gU:'gestao',gEd:'gestao',avisos:'avisos',gA:'gestao',gB:'gestao',gAu:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao',gTs:'gestao',gPx:'gestao',anQ:'analises',gAn:'gestao',gMapa:'gestao'}[name]||'inicio';}
+function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'gestao',turma:'gestao',gen:'mais',mais:'mais',bq:'mais',bqP:'mais',anPr:'analises',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gNA:'gestao',cmp:'analises',gU:'gestao',gEd:'gestao',avisos:'avisos',gA:'gestao',gB:'gestao',gAu:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao',gTs:'gestao',gPx:'gestao',anQ:'analises',gAn:'gestao',gMapa:'gestao'}[name]||'inicio';}
 function tabbarHtml(){
   const cur=tabOf(view.name);
   return '<nav class="tabbar" aria-label="Abas principais">'
@@ -1355,12 +1402,13 @@ function vMais(){
   let h='<h1>Mais</h1><p class="sub">Ferramentas, backup e aparência</p>'+bannerBackup()
    +'<p class="secH">Ferramentas</p><section>'
    +'<div class="item" data-act="gen"><span class="leadIco">'+ico('printer')+'</span><div style="flex:1"><b>Gerar cartões-resposta</b><div class="muted">de 1 a 60 questões</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
+   +'<div class="item" data-act="bqOpen"><span class="leadIco">'+ico('book')+'</span><div style="flex:1"><b>Banco de questões</b><div class="muted">guardar questões e montar prova</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
    +'<div class="item" data-act="openAn"><span class="leadIco">'+ico('chart')+'</span><div style="flex:1"><b>Análises</b><div class="muted">turmas, alunos, descritores, evolução</div></div><span class="chev">'+ico('chevR',20)+'</span></div></section>'
    +'<p class="secH">Backup dos dados</p><section><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Grafite nos gráficos · 28/12 (v52)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Banco de questões · 29/12 (v53)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -2071,6 +2119,7 @@ function vAnT(){
   vis.forEach(d=>{const op=view.dopen===d.nome;
     const p=pct(d.ok,d.tot),c=bandGrad(d.ok,d.tot),hit=p>=meta;const cl=mo?(hit?'ok':'bad'):'';
     h+='<div class="dcard'+(op?' open':'')+'"><div class="dhead" data-act="ddet" data-d="'+esc(d.nome)+'" role="button" aria-expanded="'+(op?'true':'false')+'"><span class="dcode">'+esc(d.nome)+'</span><span class="dmid">'+dnmHtml(d.nome)+'<span class="dtrack"><span class="dfill" style="width:'+p+'%;background:'+c+'"></span>'+(mo?'<i class="metatk" style="left:'+meta+'%"></i>':'')+'</span></span><span class="dfrac">'+fmtN(d.ok)+'/'+d.tot+' · <b class="'+cl+'">'+p+'%</b>'+(mo?' <span class="'+cl+'">'+(hit?'✓':'✗')+'</span>':'')+'</span></div>';
+    h+='<button type="button" class="dPr" data-act="dprints" data-d="'+esc(d.nome)+'">'+ico('image',16)+'Ver questões</button>';
     if(op)h+=descDetail(A,d,full);
     h+='</div>';});
   if(Dl.length>5&&ds==='menor')h+='<button class="btn2 slim" data-act="dall">'+(view.dall?'Mostrar só os 5 mais fracos':'Ver todos os '+Dl.length+' descritores')+'</button>';
@@ -2281,7 +2330,7 @@ function avalEditImpact(a,nq,nopt,key,desc,ex){ex=ex||{};
       else if(nopt<a.nopt&&v.split('').some(l=>'ABCDE'.indexOf(l)>=nopt)){discardEntries++;discardAlunos.add(id);}});}
   return{structural:changes.length>0,changes,nRes:ids.length,nOk,nFalt,
     discardEntries,discardAlunos:discardAlunos.size};}
-function render(){if(view.name!=='anT'&&view.name!=='anAluno')ANFOCO='';
+function render(){if(view.name!=='anT'&&view.name!=='anAluno'&&view.name!=='anPr')ANFOCO='';
   gRedir();const v=view,fn=Object.assign({},GV,{home:vHome,avaliacoes:vAvaliacoes,turmas:vTurmas,mais:vMais,turma:vTurma,aval:vAval,avalForm:vAvalForm,cap:vCap,sum:vSum,an:vAn,anT:vAnT,anPick:vAnPick,anAluno:vAnAluno,anQ:vAnQ,gen:vGen})[v.name];
   try{if(document.documentElement)document.documentElement.dataset.area=tabOf(v.name);}catch(e){}
   $('#app').innerHTML=anNav(v)+fn()+tabbarHtml();anNavPos();zmMonta();edVV();recolher(v);lgAplica();try{gAlertRender();}catch(e){}
@@ -2455,7 +2504,7 @@ const acts={
   qdet(el){const q=+el.dataset.q;view.qopen=view.qopen===q?null:q;render();},
   conf(el){const q=+el.dataset.q;cap.sets[q].done=true;(cap.manual=cap.manual||{})[q]={resp:cap.resp[q]};render();},
   saveCap(){doSave(true);},saveStay(){doSave(false);},
-  bkShare(){if(!QPRONTO&&DB.avaliacoes.some(a=>a.qimg)){toast('Preparando as questões. Toque de novo.');return;}
+  bkShare(){if((DB.banco||[]).length&&!BQ_PRONTO){bqCarga();toast('Preparando o banco. Toque de novo.');return;}if(!QPRONTO&&DB.avaliacoes.some(a=>a.qimg)){toast('Preparando as questões. Toque de novo.');return;}
     const name='backup-cartao-'+todayStr()+'.txt';const arq=backupArquivo(),text=backupText();
     const done=()=>{DB.lastBackup=Date.now();save();render();};
     sendFile(name,arq,'text/plain',true).then(r=>{
@@ -2473,7 +2522,7 @@ const acts={
   bkImport(){const m=modal('<h2>Restaurar backup</h2><p class="muted">Isto substitui os dados atuais deste aparelho.</p><label class="btn">'+ico('upload')+'Escolher arquivo de backup<input class="hid" id="bkf" type="file" accept=".json,application/json,text/plain"></label><label>Ou cole o texto do backup<textarea id="bkt" rows="4"></textarea></label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn2" data-x="go">Restaurar</button></div>');
     const apply=text=>{let o;
       try{o=JSON.parse(text);}catch(e){m.remove();infoBox('<p><b>Backup não restaurado.</b></p><p>O arquivo não pôde ser lido. Seus dados atuais não foram alterados.</p>');return;}
-      const quest=qLimpa(o&&o.questoes),nq=Object.keys(quest).length;if(o)delete o.questoes;
+      const quest=qLimpa(o&&o.questoes),nq=Object.keys(quest).length;const bimg=bqLimpa(o&&o.bancoImgs);if(o){delete o.questoes;delete o.bancoImgs;}
       const err=validateBackup(o);
       if(err){m.remove();infoBox('<p><b>Backup não restaurado.</b></p><p>Problema encontrado: '+esc(err)+'</p><p>Seus dados atuais não foram alterados.</p>');return;}
       m.remove();
@@ -2483,7 +2532,7 @@ const acts={
         const novo=Object.assign({v:2,turmas:[],avaliacoes:[],alunos:[],lastBackup:null,escola:''},migrate(o));delete novo.app;delete novo.exportadoEm;
         DB=novo;
         if(!save()){DB=JSON.parse(antes);infoBox('<p><b>Não foi possível gravar o backup neste aparelho.</b></p><p>Seus dados anteriores foram mantidos.</p>');return;}
-        nav('home');toast('Backup restaurado');qRestaura(quest);});};
+        nav('home');toast('Backup restaurado');qRestaura(quest);bqRestaura(bimg);});};
     m.addEventListener('click',e=>{const x=e.target.dataset.x;if(x==='no')m.remove();if(x==='go')apply(m.querySelector('#bkt').value);});
     m.addEventListener('change',e=>{if(e.target.id==='bkf'&&e.target.files[0]){const r=new FileReader();r.onload=()=>apply(String(r.result));r.readAsText(e.target.files[0]);}});}
 };
@@ -3552,8 +3601,8 @@ async function pdfImportar(avId,file){const av=avalById(avId);if(!av||!file)retu
   const falta=Array.from({length:av.nq},(_,i)=>i+1).filter(k=>!imgs[k]),sobra=achadas.length-uso.length;
   const m=modal('<h2>'+uso.length+' questões encontradas</h2>'+(falta.length?'<p class="bad">Não encontrei: '+falta.join(', ')+'.</p>':'')+(sobra?'<p class="bad">A avaliação tem '+av.nq+' questões; '+sobra+' a mais no PDF ficam de fora.</p>':'')+'<p class="muted">Confira os recortes antes de salvar.</p><div class="vqPrev">'+uso.map(k=>'<p><b>Questão '+k+'</b></p><img alt="Questão '+k+'" src="'+imgs[k]+'">').join('')+'</div><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
   m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok'){m.remove();return;}
-    const g={};uso.forEach(k=>g[k]=imgs[k]);
-    try{await qdbDo('readwrite',s=>s.put({nome:file.name,imgs:g},avId));QCACHE[avId]={nome:file.name,imgs:g};}catch(err){toast('Não consegui salvar. Verifique o espaço do aparelho.');return;}
+    const g={},mt={};uso.forEach(k=>{g[k]=imgs[k];if(PDFMETA[k])mt[k]=PDFMETA[k];});
+    try{await qdbDo('readwrite',s=>s.put({nome:file.name,imgs:g,meta:mt},avId));QCACHE[avId]={nome:file.name,imgs:g,meta:mt};}catch(err){toast('Não consegui salvar. Verifique o espaço do aparelho.');return;}
     m.remove();const a=avalById(avId);a.qimg=uso;save();render();toast('Questões salvas ✓');});}
 document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.pdfq){const f=i.files&&i.files[0];i.value='';if(f)pdfImportar(i.dataset.pdfq||view.id,f);}});
 Object.assign(acts,{
@@ -3566,8 +3615,8 @@ Object.assign(acts,{
 const QCACHE={};let QPRONTO=false;
 const qCarga=(async()=>{try{const db=await qdb();await new Promise((ok,no)=>{const t=db.transaction('q','readonly'),c=t.objectStore('q').openCursor();c.onsuccess=()=>{const x=c.result;if(x){if(!QCACHE[x.key])QCACHE[x.key]=x.value;x.continue();}};t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});QPRONTO=true;}catch(e){console.error(e);}})();
 function qDoBackup(){const o={};DB.avaliacoes.forEach(a=>{if(a.qimg&&a.qimg.length&&QCACHE[a.id])o[a.id]=QCACHE[a.id];});return o;}
-function backupArquivo(){const o=JSON.parse(backupText()),q=qDoBackup();if(Object.keys(q).length)o.questoes=q;return JSON.stringify(o);}
-function qLimpa(q){const o={};Object.keys(q&&typeof q==='object'?q:{}).forEach(id=>{const d=q[id];if(!d||!d.imgs)return;const g={};Object.keys(d.imgs).forEach(k=>{if(/^\d+$/.test(k)&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d.imgs[k]))g[k]=d.imgs[k];});if(Object.keys(g).length)o[id]={nome:String(d.nome||''),imgs:g};});return o;}
+function backupArquivo(){const o=JSON.parse(backupText()),q=qDoBackup();if(Object.keys(q).length)o.questoes=q;const b=bqDoBackup();if(Object.keys(b).length)o.bancoImgs=b;return JSON.stringify(o);}
+function qLimpa(q){const o={};Object.keys(q&&typeof q==='object'?q:{}).forEach(id=>{const d=q[id];if(!d||!d.imgs)return;const g={};Object.keys(d.imgs).forEach(k=>{if(/^\d+$/.test(k)&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d.imgs[k]))g[k]=d.imgs[k];});if(Object.keys(g).length){o[id]={nome:String(d.nome||''),imgs:g};if(d.meta&&typeof d.meta==='object')o[id].meta=d.meta;}});return o;}
 async function qRestaura(q){const ids=Object.keys(q);if(!ids.length)return;
   try{await qdbDo('readwrite',s=>{ids.forEach(id=>s.put(q[id],id));});ids.forEach(id=>QCACHE[id]=q[id]);toast('Backup restaurado com as questões ✓');}
   catch(e){console.error(e);infoBox('<p><b>Os dados foram restaurados, mas as imagens das questões não.</b></p><p>Verifique o espaço do aparelho e restaure o arquivo de novo.</p>');}}
@@ -4081,6 +4130,341 @@ acts.ondTab=function(el){view.ondTab=el.dataset.id;render();};
  function ver(){ag=0;const a=document.getElementById('app');if(!a)return;const g=tabOf(view.name)==='analises'||view.name==='sum'||!!a.querySelector(SEL);
   document.documentElement.toggleAttribute('data-graf',g);const m=document.querySelector('meta[name=theme-color][media]');if(m&&/^#1[46]/.test(m.content))m.content=g?'#14151a':'#14151a';}
  const a=document.getElementById('app');if(a){new MutationObserver(()=>{if(!ag)ag=requestAnimationFrame(ver);}).observe(a,{childList:true,subtree:true});ver();}})();
+
+// ---- v53: banco de questões, montar prova, prints por descritor ----
+let BQDB=null,BQ_PRONTO=false,bqProm=null,bqObs=null,PDFMETA={};
+const BQC={},BQF={t:'',d:'',p:'',u:''},BQL='ABCDE';
+function bqdb(){return BQDB||(BQDB=new Promise((ok,no)=>{const r=indexedDB.open('cartao_banco',1);r.onupgradeneeded=()=>r.result.createObjectStore('q');r.onsuccess=()=>ok(r.result);r.onerror=()=>{BQDB=null;no(r.error);};}));}
+async function bqdbDo(modo,fn){const db=await bqdb();return new Promise((ok,no)=>{const t=db.transaction('q',modo),r=fn(t.objectStore('q'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error);});}
+const bqAll=()=>Array.isArray(DB.banco)?DB.banco:(DB.banco=[]);
+const bqGet=id=>bqAll().find(b=>b.id===id);
+const provaSel=()=>{if(!Array.isArray(DB.provaSel))DB.provaSel=[];DB.provaSel=DB.provaSel.filter(s=>bqGet(s.id));return DB.provaSel;};
+async function bqImg(id){if(BQC[id])return BQC[id];try{const v=await bqdbDo('readonly',s=>s.get(id));if(v)BQC[id]=v;return v||null;}catch(e){return null;}}
+function bqCarga(){return bqProm||(bqProm=(async()=>{for(const b of bqAll())await bqImg(b.id);BQ_PRONTO=true;})().catch(e=>{console.error(e);bqProm=null;}));}
+const bqOkImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(u);
+function bqDoBackup(){const o={};bqAll().forEach(b=>{if(BQC[b.id])o[b.id]=BQC[b.id];});return o;}
+function bqLimpa(o){const r={};Object.keys(o&&typeof o==='object'?o:{}).forEach(k=>{if(/^[a-z0-9]+$/i.test(k)&&bqOkImg(o[k]))r[k]=o[k];});return r;}
+async function bqRestaura(o){const ids=Object.keys(o);if(!ids.length)return;try{await bqdbDo('readwrite',s=>{ids.forEach(i=>s.put(o[i],i));});ids.forEach(i=>BQC[i]=o[i]);}catch(e){infoBox('<p><b>As imagens do banco de questões não foram restauradas.</b></p><p>Verifique o espaço do aparelho e restaure o arquivo de novo.</p>');}}
+function bqHash(s){let h=0;for(let i=0;i<s.length;i+=7)h=(h*31+s.charCodeAt(i))|0;return s.length+':'+h;}
+
+// uso e acerto: guardados por avaliação, para não se perderem se a avaliação for excluída
+function bqSync(){const L=DB.banco;if(!Array.isArray(L)||!L.length)return;const existe=new Set(DB.avaliacoes.map(a=>a.id));
+  for(const b of L){const u=b.usos||(b.usos={});
+    for(const av of DB.avaliacoes){let qi=Array.isArray(av.bq)?av.bq.indexOf(b.id):-1;if(qi<0&&av.id===b.avId&&b.num)qi=b.num-1;if(qi<0||qi>=av.nq)continue;
+      let ok=0,tot=0;if(!(av.anul&&av.anul[qi])&&av.key&&av.key[qi])for(const k in av.res){const r=av.res[k];if(r.st!=='ok')continue;tot++;if((r.resp||[])[qi]===av.key[qi])ok++;}
+      u[av.id]={ok,tot};}
+    for(const k in u)if(!existe.has(k)&&!u[k].tot)delete u[k];}}
+const _bqSave=save;save=function(){try{bqSync();}catch(e){console.error(e);}return _bqSave.apply(this,arguments);};
+const bqUsos=b=>Object.keys(b.usos||{}).length;
+function bqPct(b){let o=0,t=0;for(const k in b.usos){o+=b.usos[k].ok;t+=b.usos[k].tot;}return t?Math.round(o/t*100):null;}
+const bqCor=(p)=>p==null?'var(--ln)':BANDG[bandOf(p,100)];
+const bqCap=(txt,cor)=>'<span class="bqCap">'+(cor?'<i style="background:'+cor+'"></i>':'')+txt+'</span>';
+
+// ----- pixels -----
+function bqLoad(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u;});}
+function bqCanvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);return c;}
+function bqPix(cv){const w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data;return{w,h,ink(x,y){const k=(y*w+x)*4;return d[k]+d[k+1]+d[k+2]<600;}};}
+const bqRow=(P,y,x0,x1)=>{for(let x=x0|0;x<x1;x++)if(P.ink(x,y))return true;return false;};
+// trechos verticais com tinta
+function bqFaixas(P,y0,y1){const R=[];let s=-1;for(let y=y0;y<y1;y++){const t=bqRow(P,y,0,P.w);if(t&&s<0)s=y;if(!t&&s>=0){R.push([s,y]);s=-1;}}if(s>=0)R.push([s,y1]);return R;}
+// acha o primeiro "bloquinho" da linha (número "3." ou letra "a)")
+function bqToken(P,xi,yt,yb,h,num){yt=Math.max(0,Math.round(yt));yb=Math.min(P.h,Math.round(yb));
+  const col=x=>{let a=-1,b=-1;for(let y=yt;y<yb;y++)if(P.ink(x,y)){if(a<0)a=y;b=y;}return a<0?null:[a,b];};
+  let x=Math.max(0,Math.round(xi));const lim=Math.min(P.w,x+h*3);while(x<lim&&!col(x))x++;if(x>=lim)return null;
+  // fica só com a linha da própria letra (sem encostar na de cima ou na de baixo)
+  {const R=[];let ini=-1;for(let y=yt;y<=yb;y++){const t=y<yb&&bqRow(P,y,x,Math.min(P.w,x+Math.round(h)));if(t&&ini<0)ini=y;if(!t&&ini>=0){R.push([ini,y]);ini=-1;}}
+   const r=R.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];if(r){yt=r[0];yb=r[1];}}
+  const x0=x;let fim=x,top=1e9,bot=0,base=0,ponto=false;
+  while(x<P.w){let a=1e9,b=0,s=x;while(x<P.w){const c=col(x);if(!c)break;a=Math.min(a,c[0]);b=Math.max(b,c[1]);x++;}
+    fim=x;top=Math.min(top,a);bot=Math.max(bot,b);
+    if(num&&base&&b-a<h*.32&&x-s<h*.35&&a>base-h*.32){ponto=true;break;}
+    base=Math.max(base,b);let g=0;while(x+g<P.w&&!col(x+g))g++;if(g>h*(num?.45:.27)||x+g>=P.w)break;x+=g;if(x-x0>h*3)break;}
+  if(fim-x0>h*3||(num&&!ponto))return null;
+  // completa o desenho: parênteses e hastes que passam um pouco da faixa
+  while(bot+1<P.h&&bot-top<h*1.25&&bqRow(P,bot+1,x0,fim))bot++;
+  while(top>0&&bot-top<h*1.25&&bqRow(P,top-1,x0,fim))top--;
+  return{x:Math.max(0,x0-3),y:Math.max(0,top-3),w:fim-x0+6,h:bot-top+7};}
+const bqRel=(r,w,h)=>({x:r.x/w,y:r.y/h,w:r.w/w,h:r.h/h});
+const bqAbs=(r,w,h)=>({x:Math.round(r.x*w),y:Math.round(r.y*h),w:Math.round(r.w*w),h:Math.round(r.h*h)});
+// número sem informação do PDF: olha a primeira linha da imagem
+function bqAutoNum(P){const f=bqFaixas(P,0,Math.min(P.h,200))[0];if(!f||f[1]-f[0]>60||f[1]-f[0]<8)return null;const bh=f[1]-f[0];
+  let x=0;while(x<P.w){let t=false;for(let y=f[0];y<f[1];y++)if(P.ink(x,y)){t=true;break;}if(t)break;x++;}
+  return x>P.w*.15?null:bqToken(P,x,f[0],f[1],bh*1.15,true);}
+
+// ----- leitura do PDF: guarda onde ficaram o número e as letras -----
+function bqRecorte(pages,seg){
+  const partes=seg.map(s=>{const c=bqCanvas(Math.round(s.w),Math.round(s.h));c.getContext('2d').drawImage(pages[s.p].cv,s.x,s.y,s.w,s.h,0,0,c.width,c.height);const b=inkBox(c);return b&&{c,b,s};}).filter(Boolean);
+  if(!partes.length)return null;
+  const pad=12,x0=Math.min(...partes.map(o=>o.b.x0)),x1=Math.max(...partes.map(o=>o.b.x1)),out=bqCanvas(x1-x0+1+pad*2,partes.reduce((a,o)=>a+o.b.y1-o.b.y0+1+pad,pad)),g=out.getContext('2d');
+  let y=pad;partes.forEach(o=>{const h=o.b.y1-o.b.y0+1;g.drawImage(o.c,x0,o.b.y0,x1-x0+1,h,pad,y,x1-x0+1,h);o.dx=pad-x0-o.s.x;o.dy=y-o.b.y0-o.s.y;y+=h+pad;});
+  return{u:out.toDataURL('image/jpeg',.85),cv:out,partes};}
+function bqMeta(pages,q,m,r){const P=bqPix(r.cv),meta={},W=r.cv.width,H=r.cv.height;
+  const map=(p,x,y)=>{const o=r.partes.find(o=>o.s.p===p&&y>=o.s.y&&y<o.s.y+o.s.h&&x>=o.s.x-4&&x<o.s.x+o.s.w);return o?{x:x+o.dx,y:y+o.dy}:null;};
+  const a=map(m.p,m.x,m.y);if(a){const t=bqToken(P,a.x-4,a.y-m.h*.95,a.y+m.h*.2,m.h,true);if(t)meta.num=bqRel(t,W,H);}
+  const A=[];let lado=false;
+  q.seg.forEach(s=>pages[s.p].linhas.forEach(l=>{if(l.y<s.y||l.y>=s.y+s.h||l.x<s.x-4||l.x>=s.x+s.w)return;const mm=l.s.match(/^\s*(\(?)\s*([A-Ea-e])\s*(\)|\.(?=\s|$))/);if(!mm)return;
+    if(/\S\s+\(?[B-Eb-e]\)(\s|$)/.test(l.s))lado=true;const c=map(s.p,l.x,l.y);if(c)A.push({L:mm[2].toUpperCase(),low:mm[2]===mm[2].toLowerCase(),a:mm[1],f:mm[3],x:c.x,y:c.y,h:l.h});}));
+  let i=A.length-1;while(i>=0&&A[i].L!=='A')i--;
+  if(i>=0){const S=A.slice(i).sort((a,b)=>a.L.localeCompare(b.L));if(S.length>=4&&S.every((z,k)=>z.L===BQL[k])){
+    if(S.some((z,k)=>k&&Math.abs(z.y-S[k-1].y)<z.h*.8))lado=true;
+    const T=S.map(z=>bqToken(P,z.x-4,z.y-z.h*1.05,z.y+z.h*.4,z.h,false));
+    if(T.every(Boolean)){const lm=T.map(t=>t.w).sort((a,b)=>a-b)[(T.length-1)>>1];T.forEach(t=>{if(t.w>lm*1.2)t.w=lm+1;});meta.alts=T.map(t=>bqRel(t,W,H));meta.fmt=[S[0].a,S[0].low?1:0,S[0].f];}}}
+  if(lado)meta.lado=1;return meta;}
+// cabeçalho, rodapé e número de página: apaga linhas das margens antes de recortar
+function bqLimpaMargens(pages){const chave=l=>l.s.replace(/\d+/g,'#').trim().toLowerCase(),cont=new Map();
+  pages.forEach((pg,p)=>pg.linhas.forEach(l=>{if(l.y<pg.h*.08||l.y>pg.h*.92){const k=chave(l);(cont.get(k)||cont.set(k,new Set()).get(k)).add(p);}}));
+  pages.forEach(pg=>{const g=pg.cv.getContext('2d');g.fillStyle='#fff';pg.linhas=pg.linhas.filter(l=>{const margem=l.y<pg.h*.08||l.y>pg.h*.92;
+    if(!margem||/^\s*(\(?[a-eA-E][\)\.]|\d{1,3}\s?\.(?!\d))/.test(l.s))return true;
+    const rep=(cont.get(chave(l))||{size:0}).size>1&&l.s.length>2,pag=l.y>pg.h*.92&&/^\s*(p[áa]g(ina|\.)?\s*)?\d{1,3}(\s*(\/|de)\s*\d{1,3})?\s*$/i.test(l.s);
+    if(!rep&&!pag)return true;g.fillRect(l.x-4,l.y-l.h*1.05,l.fim-l.x+8,l.h*1.4);return false;});});}
+pdfQuestoes=async function(buf){
+  const lib=pdfjsLoad(),doc=await lib.getDocument({data:new Uint8Array(buf),useSystemFonts:true,isEvalSupported:false}).promise;
+  if(doc.numPages>30)throw new Error('paginas');
+  const pages=[];for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1400/v1.width}),cv=bqCanvas(Math.round(v1.width*vp.scale),Math.round(v1.height*vp.scale)),g=cv.getContext('2d');await pg.render({canvasContext:g,viewport:vp}).promise;pages.push({cv,w:cv.width,h:cv.height,linhas:pdfLinhas((await pg.getTextContent()).items,vp)});}
+  const {M,cols}=pdfMarcas(pages),imgs={};PDFMETA={};bqLimpaMargens(pages);
+  if(M.length)pdfTrechos(pages,M,cols).forEach((q,i)=>{const r=bqRecorte(pages,q.seg);if(!r)return;imgs[q.n]=r.u;try{PDFMETA[q.n]=bqMeta(pages,q,M[i],r);}catch(e){console.error(e);}});
+  pages.forEach(p=>{p.cv.width=p.cv.height=1;});try{doc.destroy();}catch(e){}
+  return imgs;};
+
+// ----- compor a questão: máscaras, alternativas e número novo -----
+async function bqBase(e,u){const im=await bqLoad(u),cv=bqCanvas(im.naturalWidth,im.naturalHeight),g=cv.getContext('2d');g.drawImage(im,0,0);
+  g.fillStyle='#fff';(e.boxes||[]).forEach(b=>{const r=bqAbs(b,cv.width,cv.height);g.fillRect(r.x,r.y,r.w,r.h);});return cv;}
+function bqBlocos(e,cv){const P=bqPix(cv),A=e.alts.map(a=>bqAbs(a,cv.width,cv.height));
+  const cortes=A.map(a=>{let y=Math.max(0,a.y);const min=Math.max(0,a.y-a.h);while(y>min&&bqRow(P,y,0,cv.width))y--;return y;});
+  const B=A.map((a,i)=>{let y0=cortes[i],y1=i+1<A.length?cortes[i+1]:cv.height;while(y0<y1&&!bqRow(P,y0,0,cv.width))y0++;while(y1>y0&&!bqRow(P,y1-1,0,cv.width))y1--;return{y0,y1,m:a};});
+  return{P,A,B,c0:cortes[0]};}
+// motivo para não embaralhar sozinho (ou '')
+function bqProblema(e,cv){if(e.man)return'';if(e.lado)return'As alternativas estão lado a lado, em colunas.';if(!e.alts||e.alts.length<2)return'Não identifiquei as letras das alternativas nesta imagem.';
+  const{P,A,B}=bqBlocos(e,cv),mh=A.map(a=>a.h).sort((x,y)=>x-y)[A.length>>1];
+  for(let i=1;i<A.length;i++)if(A[i].y-A[i-1].y<mh*.8)return'As alternativas estão lado a lado ou fora de ordem.';
+  for(const b of B){const f=bqFaixas(P,b.y0,b.y1);if(f.some(r=>r[1]-r[0]>mh*3.2))return'Há figura ou tabela dentro das alternativas.';
+    for(let i=1;i<f.length;i++)if(f[i][0]-f[i-1][1]>mh*2.6)return'Há outro conteúdo entre ou depois das alternativas.';}
+  return'';}
+function bqLetra(e,j){const f=e.fmt||['',0,')'];return f[0]+(f[1]?BQL[j].toLowerCase():BQL[j])+f[2];}
+function bqTrocar(e,cv,perm){const{B,c0}=bqBlocos(e,cv),gaps=B.slice(1).map((b,i)=>b.y0-B[i].y1).sort((a,b)=>a-b),gap=Math.max(4,gaps[gaps.length>>1]||10);
+  const hm=e.alts.map(a=>a.h*e.ih).sort((a,b)=>a-b)[(e.alts.length-1)>>1];
+  const out=bqCanvas(cv.width,c0+10+B.reduce((a,b)=>a+b.y1-b.y0+gap,0)+12),g=out.getContext('2d');
+  if(c0)g.drawImage(cv,0,0,cv.width,c0,0,0,cv.width,c0);let y=Math.max(c0,B[0].y0);
+  perm.forEach((s,j)=>{const b=B[s],h=b.y1-b.y0;g.drawImage(cv,0,b.y0,cv.width,h,0,y,cv.width,h);
+    const m=b.m,my=y+m.y-b.y0;g.fillStyle='#fff';g.fillRect(m.x,my,m.w,m.h);g.fillStyle='#000';g.textBaseline='alphabetic';
+    const fs=Math.round(Math.max(14,(hm-6)/.94));g.font=fs+'px Arial,Helvetica,sans-serif';g.fillText(bqLetra(e,j),m.x+3,my+3+fs*.73,m.w);y+=h+gap;});
+  return out;}
+function bqNumero(e,cv,n){const b=(e.boxes||[]).find(x=>x.n),txt=n+'.';let r=b?bqAbs(b,e.w,e.ih):null;
+  const P=b?null:bqPix(cv),f=b?null:bqFaixas(P,0,Math.min(cv.height,200))[0];
+  const alt=r?r.h-6:f?Math.min(20,f[1]-f[0]):18,fs=Math.round(Math.max(16,alt/.72));
+  const t=cv.getContext('2d');t.font='bold '+fs+'px Arial,Helvetica,sans-serif';const tw=Math.ceil(t.measureText(txt).width);
+  const right=r?r.x+r.w-3:0,pad=Math.max(0,tw+4-right+(r?0:8)),out=bqCanvas(cv.width+pad,cv.height),g=out.getContext('2d');
+  g.drawImage(cv,pad,0);g.fillStyle='#000';g.font=t.font;g.textAlign='right';g.textBaseline='alphabetic';
+  g.fillText(txt,r?pad+right:pad,r?r.y+r.h-3:f?f[0]+fs*.74:fs);return out;}
+async function bqCompor(e,n,perm){const u=await bqImg(e.id);if(!u)return null;let cv=await bqBase(e,u);if(perm)cv=bqTrocar(e,cv,perm);if(n)cv=bqNumero(e,cv,n);return cv.toDataURL('image/jpeg',.9);}
+
+// ----- entrada no banco -----
+async function bqNova(u,meta,info){const h=bqHash(u);if(bqAll().some(b=>b.h===h||(info.avId&&b.avId===info.avId&&b.num===info.num)))return'dup';
+  const im=await bqLoad(u),cv=bqCanvas(im.naturalWidth,im.naturalHeight);cv.getContext('2d').drawImage(im,0,0);meta=meta||{};
+  let num=meta.num;if(!num){const t=bqAutoNum(bqPix(cv));if(t)num=bqRel(t,cv.width,cv.height);}
+  const e=Object.assign({id:uid(),h,w:cv.width,ih:cv.height,boxes:num?[Object.assign({n:1},num)]:[],criada:Date.now(),usos:{}},info);
+  if(meta.alts){e.alts=meta.alts;e.fmt=meta.fmt;}if(meta.lado)e.lado=1;
+  await bqdbDo('readwrite',s=>s.put(u,e.id));BQC[e.id]=u;bqAll().push(e);return e;}
+async function bqDeAval(av,qs){let n=0,dup=0,sem=0;let d=QCACHE[av.id];if(!d)try{d=await qdbDo('readonly',s=>s.get(av.id));}catch(e){}
+  const t=turmaById(av.turmaId);
+  for(const q of qs){const u=d&&d.imgs[q+1];if(!u){sem++;continue;}
+    if(av.bq&&bqGet(av.bq[q])){dup++;continue;}
+    try{const r=await bqNova(u,d.meta&&d.meta[q+1],{avId:av.id,avNome:av.nome,turma:t?t.nome:'',num:q+1,desc:normDesc(av.desc[q]),key:av.key[q]||'',nopt:av.nopt});r==='dup'?dup++:n++;}catch(e){console.error(e);infoBox('<p>Não consegui salvar no banco. Verifique o espaço do aparelho.</p>');break;}}
+  save();toast(n?n+(n>1?' questões foram':' questão foi')+' para o banco'+(dup?' · '+dup+' já estava(m) lá':''):dup?'Já está no banco':'Sem imagem neste aparelho');return n;}
+function bqEscolherAval(avId){const L=DB.avaliacoes.filter(a=>a.qimg&&a.qimg.length&&(!avId||a.id===avId));
+  if(!L.length){infoBox('<p>Nenhuma avaliação tem as questões em imagem. Abra uma avaliação e adicione a prova em PDF.</p>');return;}
+  const corpo=id=>{const a=avalById(id);return a.qimg.map(k=>{const ja=(a.bq&&bqGet(a.bq[k-1]))||bqAll().some(b=>b.avId===a.id&&b.num===k);return '<label class="ck"><input type="checkbox" data-q="'+(k-1)+'"'+(ja?' disabled':' checked')+'><span>Questão '+k+(a.desc[k-1]?' · '+esc(normDesc(a.desc[k-1])):'')+(ja?' · já está no banco':'')+'</span></label>';}).join('');};
+  const m=modal('<h2>Mandar para o banco</h2>'+(avId?'<p class="muted">'+esc(L[0].nome)+'</p>':'<label class="fsel">Avaliação <select id="bqAv">'+L.map(a=>{const t=turmaById(a.turmaId);return '<option value="'+a.id+'">'+esc(a.nome+(t?' · '+t.nome:''))+'</option>';}).join('')+'</select></label>')
+    +'<div class="bls" style="max-height:44vh;overflow:auto">'+corpo(L[0].id)+'</div><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Mandar</button></div>');
+  m.addEventListener('change',e=>{if(e.target.id==='bqAv')m.querySelector('.bls').innerHTML=corpo(e.target.value);});
+  m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok'){m.remove();return;}
+    const id=avId||m.querySelector('#bqAv').value,qs=[...m.querySelectorAll('input[data-q]:checked')].map(i=>+i.dataset.q);m.remove();if(qs.length){await bqDeAval(avalById(id),qs);render();}});}
+const bqOptDesc=()=>'<datalist id="bqDl">'+dlistAll().map(d=>'<option value="'+d+'">').join('')+'</datalist>';
+const bqSelKey=(cur,n,attr)=>'<select '+attr+'><option value="">–</option>'+BQL.slice(0,n).split('').map(l=>'<option'+(cur===l?' selected':'')+'>'+l+'</option>').join('')+'</select>';
+async function bqDePdf(file){const wait=modal('<h2>Lendo a prova…</h2><p class="muted">Pode levar alguns segundos.</p>');let imgs;
+  try{imgs=await pdfQuestoes(await file.arrayBuffer());}catch(e){console.error(e);wait.remove();infoBox('<p>'+(e.message==='paginas'?'O PDF tem mais de 30 páginas.':'Não consegui ler este PDF neste aparelho.')+'</p>');return;}
+  wait.remove();const K=Object.keys(imgs).map(Number).sort((a,b)=>a-b),meta=PDFMETA;
+  if(!K.length){infoBox('<p>Não encontrei questões numeradas (1. 2. 3.). PDF escaneado ou em foto não funciona.</p>');return;}
+  const nome=file.name.replace(/\.pdf$/i,'');
+  const m=modal('<h2>'+K.length+' questões encontradas</h2><p class="muted">Preencha descritor e gabarito agora ou depois. Desmarque o que não quer guardar.</p>'+bqOptDesc()+'<div class="vqPrev">'+K.map(k=>'<div data-k="'+k+'"><label class="ck"><input type="checkbox" checked data-c><b>Questão '+k+'</b></label><img alt="Questão '+k+'" src="'+imgs[k]+'"><div class="two"><label>Descritor<input data-d list="bqDl" autocapitalize="characters"></label><label>Gabarito'+bqSelKey('',meta[k]&&meta[k].alts?meta[k].alts.length:5,'data-g')+'</label></div></div>').join('')+'</div><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Guardar no banco</button></div>');
+  m.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok'){m.remove();return;}x.disabled=true;let n=0,dup=0;
+    for(const d of m.querySelectorAll('[data-k]')){if(!d.querySelector('[data-c]').checked)continue;const k=+d.dataset.k;
+      try{const r=await bqNova(imgs[k],meta[k],{avId:'',avNome:nome,turma:'',num:k,desc:normDesc(d.querySelector('[data-d]').value),key:d.querySelector('[data-g]').value,nopt:meta[k]&&meta[k].alts?meta[k].alts.length:5});r==='dup'?dup++:n++;}catch(err){infoBox('<p>Não consegui salvar. Verifique o espaço do aparelho.</p>');break;}}
+    save();m.remove();render();toast(n+' guardada(s)'+(dup?' · '+dup+' repetida(s)':''));});}
+document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.bqpdf){const f=i.files&&i.files[0];i.value='';if(f)bqDePdf(f);}
+  if(i&&i.dataset&&i.dataset.bqf){BQF[i.dataset.bqf]=i.value;bqLista(true);}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='bqBusca'){BQF.t=e.target.value;bqLista(true);}});
+
+// ----- telas do banco -----
+function bqFiltrar(){const t=BQF.t.trim().toLowerCase();return bqAll().filter(b=>{
+  if(BQF.d&&(b.desc||SEMD)!==BQF.d)return false;const p=bqPct(b),u=bqUsos(b);
+  if(BQF.p==='x'&&p!=null)return false;if(BQF.p==='b'&&!(p!=null&&p<50))return false;if(BQF.p==='m'&&!(p!=null&&p>=50&&p<70))return false;if(BQF.p==='a'&&!(p!=null&&p>=70))return false;
+  if(BQF.u==='0'&&u!==0)return false;if(BQF.u==='1'&&u!==1)return false;if(BQF.u==='2'&&u<2)return false;
+  return !t||((b.desc||'')+' '+b.avNome+' '+b.turma+' questão '+b.num).toLowerCase().includes(t);}).sort((a,b)=>b.criada-a.criada||a.num-b.num);}
+function bqCard(b){const p=bqPct(b),u=bqUsos(b),na=provaSel().filter(s=>s.id===b.id).length;
+  return '<div class="bqCard"><button type="button" class="bqImgB" data-act="bqZoom" data-id="'+b.id+'"><img data-bq="'+b.id+'" alt="Questão '+b.num+' de '+esc(b.avNome)+'"></button>'
+   +'<div class="bqCaps">'+bqCap(esc(b.desc||'sem descritor'))+bqCap('gabarito '+(b.key||'–'))+bqCap(p==null?'sem correção':p+'% de acerto',p==null?'':bqCor(p))+bqCap(u+(u===1?' uso':' usos'))+((b.boxes||[]).some(x=>x.n)?'':bqCap('confira o número','#f2b01e'))+'</div>'
+   +'<p class="muted tight">'+esc(b.avNome)+(b.turma?' · '+esc(b.turma):'')+' · nº '+b.num+'</p>'
+   +'<button type="button" class="btn2 slim" data-act="bqAdd" data-id="'+b.id+'">'+ico(na?'check':'plus',18)+(na?'Na prova':'Adicionar à prova')+'</button>'
+   +'<div class="bqAcs"><button type="button" data-act="bqEdit" data-id="'+b.id+'">'+ico('pencil',18)+'Editar</button><button type="button" data-act="bqMask" data-id="'+b.id+'">'+ico('eye',18)+'Ajustar máscara</button><button type="button" data-act="bqDel" data-id="'+b.id+'">'+ico('trash',18)+'Excluir</button></div></div>';}
+function vBq(){bqSync();const ds=[...new Set(bqAll().map(b=>b.desc||SEMD))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));if(BQF.d&&!ds.includes(BQF.d))BQF.d='';
+  const sel=(k,rot,op)=>'<label class="fsel">'+rot+' <select data-bqf="'+k+'">'+op.map(o=>'<option value="'+o[0]+'"'+(BQF[k]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>';
+  let h=topbar('Banco de questões','mais')+'<label class="btn bqPri">'+ico('upload')+'Adicionar de um PDF<input class="hid" type="file" accept="application/pdf,.pdf" data-bqpdf="1"></label><button class="btn2" data-act="bqDeAv">'+ico('file')+'Adicionar de uma avaliação</button>';
+  if(!bqAll().length)return h+'<div class="empty"><p>O banco está vazio. Adicione questões de um PDF ou de uma avaliação.</p></div>';
+  h+='<input id="bqBusca" type="text" enterkeyhint="search" placeholder="Buscar descritor ou avaliação" value="'+esc(BQF.t)+'">'+sel('d','Descritor',[['','Todos']].concat(ds.map(d=>[d,d])))
+   +sel('p','Acerto',[['','Qualquer'],['b','Abaixo de 50%'],['m','De 50% a 69%'],['a','70% ou mais'],['x','Sem correção']])+sel('u','Usos',[['','Qualquer'],['0','Nunca usada'],['1','Usada 1 vez'],['2','2 vezes ou mais']]);
+  const n=provaSel().length;
+  return h+'<p class="muted tight" id="bqTot"></p><div id="bqL"></div><div id="bqMais"></div><div id="bqBar">'+(n?bqBarra():'')+'</div>';}
+const bqBarra=()=>{const n=provaSel().length;return n?'<div class="bqBar"><button class="btn bqPri" data-act="bqIr">'+ico('file',18)+'Montar prova · '+n+(n>1?' questões':' questão')+'</button></div>':'';};
+let bqVis=[],bqN=0,bqSent=null;
+function bqLista(reset){const box=document.getElementById('bqL');if(!box)return;if(reset){bqVis=bqFiltrar();bqN=0;box.innerHTML='';document.getElementById('bqTot').textContent=bqVis.length+' de '+bqAll().length+' questões';}
+  const lote=bqVis.slice(bqN,bqN+15);bqN+=lote.length;box.insertAdjacentHTML('beforeend',lote.map(bqCard).join('')+(reset&&!bqVis.length?'<div class="empty"><p>Nenhuma questão com esses filtros.</p></div>':''));bqObserva(box);
+  if(bqSent)bqSent.disconnect();const s=document.getElementById('bqMais');if(s&&bqN<bqVis.length){bqSent=new IntersectionObserver(es=>{if(es[0].isIntersecting)bqLista(false);},{rootMargin:'600px'});bqSent.observe(s);}}
+// imagens só entram quando chegam perto da tela
+async function bqPinta(img){if(img.dataset.bq){const e=bqGet(img.dataset.bq);const u=e&&await bqCompor(e);if(u)img.src=u;else bqSem(img);}
+  else{const id=img.dataset.pav,q=+img.dataset.pq;let d=QCACHE[id];if(!d)try{d=await qdbDo('readonly',s=>s.get(id));}catch(e){}if(d&&d.imgs[q+1])img.src=d.imgs[q+1];else bqSem(img);}}
+const bqSem=img=>{img.parentNode.innerHTML='<span class="muted">Imagem não está neste aparelho.</span>';};
+function bqObserva(box){if(!bqObs)bqObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){bqObs.unobserve(x.target);bqPinta(x.target);}}),{rootMargin:'500px'});
+  box.querySelectorAll('img:not([src]):not([data-obs])').forEach(i=>{i.dataset.obs=1;bqObs.observe(i);});}
+function bqAmplia(src,titulo){const m=modal('<h2>'+esc(titulo)+'</h2><div class="vqImg bqZ"><img alt="'+esc(titulo)+'" src="'+src+'"></div><div class="btns"><button class="btn" data-x="ok">Fechar</button></div>');
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove();else if(e.target.tagName==='IMG')e.target.parentNode.classList.toggle('z2');});}
+
+// ----- ajustar máscara / cortes -----
+function bqMascara(e,depois){bqImg(e.id).then(u=>{if(!u){infoBox('<p>A imagem não está neste aparelho.</p>');return;}
+  let B=(e.boxes||[]).map(b=>Object.assign({},b)),sel=0;
+  const m=modal('<h2>Ajustar máscara</h2><p class="muted tight">Arraste a caixa para cobrir o que deve sumir. O canto de baixo muda o tamanho. A caixa 1 é onde entra o número novo.</p><div class="bqScroll"><div class="bqEd"><img alt="" src="'+u+'"></div></div><button class="btn2 slim" data-x="add">'+ico('plus',18)+'Outra caixa (cabeçalho, rodapé, página)</button><button class="btn2 slim" data-x="rem">'+ico('trash',18)+'Remover a caixa marcada</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
+  const ed=m.querySelector('.bqEd');
+  const draw=()=>{ed.querySelectorAll('.bqBx').forEach(x=>x.remove());B.forEach((b,i)=>ed.insertAdjacentHTML('beforeend','<div class="bqBx'+(i===sel?' on':'')+'" data-i="'+i+'" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%"><em>'+(b.n?'1':'')+'</em><u></u></div>'));};draw();
+  let drag=null;
+  ed.addEventListener('pointerdown',ev=>{const x=ev.target.closest('.bqBx');if(!x)return;ev.preventDefault();sel=+x.dataset.i;const r=ed.getBoundingClientRect();drag={i:sel,rz:ev.target.tagName==='U',x:ev.clientX,y:ev.clientY,W:r.width,H:r.height,b:Object.assign({},B[sel])};try{ed.setPointerCapture(ev.pointerId);}catch(z){}draw();});
+  ed.addEventListener('pointermove',ev=>{if(!drag)return;const dx=(ev.clientX-drag.x)/drag.W,dy=(ev.clientY-drag.y)/drag.H,b=B[drag.i],o=drag.b;
+    if(drag.rz){b.w=Math.max(.02,Math.min(1-o.x,o.w+dx));b.h=Math.max(.01,Math.min(1-o.y,o.h+dy));}else{b.x=Math.max(0,Math.min(1-o.w,o.x+dx));b.y=Math.max(0,Math.min(1-o.h,o.y+dy));}draw();});
+  ['pointerup','pointercancel'].forEach(t=>ed.addEventListener(t,()=>drag=null));
+  m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;
+    if(a==='add'){const n=!B.some(b=>b.n);B.push(Object.assign({x:.02,y:n?.02:.45,w:n?.07:.4,h:Math.min(.5,34/e.ih)},n?{n:1}:{}));sel=B.length-1;draw();return;}
+    if(a==='rem'){B.splice(sel,1);sel=0;draw();return;}
+    m.remove();if(a==='ok'){e.boxes=B;save();if(depois)depois();else render();toast('Máscara salva');}});});}
+function bqCortes(e,depois){bqImg(e.id).then(async u=>{if(!u)return;const cv=await bqBase(e,u),P=bqPix(cv);let n=e.nopt===4?4:5,T=[];
+  const m=modal('<h2>Cortes na mão</h2><p class="muted tight" id="bqIns"></p><div class="two"><label>Alternativas<select data-n><option'+(n===4?' selected':'')+'>4</option><option'+(n===5?' selected':'')+'>5</option></select></label><label>Formato<select data-f><option value="|0|)">A)</option><option value="|1|)">a)</option><option value="(|0|)">(A)</option><option value="|0|.">A.</option></select></label></div><div class="bqScroll"><div class="bqEd"><img alt="" src="'+cv.toDataURL('image/jpeg',.9)+'"></div></div><button class="btn2 slim" data-x="undo">Desfazer o último toque</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Usar estes cortes</button></div>');
+  const ed=m.querySelector('.bqEd');
+  const draw=()=>{ed.querySelectorAll('.bqBx').forEach(x=>x.remove());T.forEach((t,i)=>{const b=bqRel(t,cv.width,cv.height);ed.insertAdjacentHTML('beforeend','<div class="bqBx on" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%"><em>'+BQL[i]+'</em></div>');});
+    m.querySelector('#bqIns').textContent=T.length<n?'Toque em cima da letra da alternativa '+BQL[T.length]+'.':'Pronto. Confira as marcas.';m.querySelector('[data-x="ok"]').disabled=T.length!==n;};draw();
+  ed.addEventListener('click',ev=>{if(T.length>=n)return;const r=ed.getBoundingClientRect(),x=Math.round((ev.clientX-r.left)/r.width*cv.width),y=Math.round((ev.clientY-r.top)/r.height*cv.height);
+    const F=bqFaixas(P,0,cv.height);let f=null,d=30;F.forEach(q=>{const z=y<q[0]?q[0]-y:y>q[1]?y-q[1]:0;if(z<d){d=z;f=q;}});if(!f){toast('Toque mais perto da letra');return;}
+    const bh=Math.min(f[1]-f[0],40),h=bh*1.15;let x0=x,g=0,i=x;const tem=c=>{for(let yy=f[0];yy<f[1];yy++)if(c>=0&&c<cv.width&&P.ink(c,yy))return true;return false;};
+    while(i>0&&g<=h*.27){if(tem(i)){x0=i;g=0;}else g++;i--;}
+    const t=bqToken(P,x0-2,f[0],f[1],h,false);if(!t||(T.length&&t.y<=T[T.length-1].y+T[T.length-1].h*.5)){toast('Toque na letra, de cima para baixo');return;}if(T.length){const lm=Math.min(...T.map(z=>z.w));if(t.w>lm*1.2)t.w=lm+1;}T.push(t);draw();});
+  m.addEventListener('change',ev=>{if(ev.target.dataset.n!==undefined){n=+ev.target.value;T=T.slice(0,n);draw();}});
+  m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;if(a==='undo'){T.pop();draw();return;}
+    if(a==='ok'){if(T.length!==n)return;const f=m.querySelector('[data-f]').value.split('|');e.alts=T.map(t=>bqRel(t,cv.width,cv.height));e.fmt=[f[0],+f[1],f[2]];e.man=1;delete e.lado;e.nopt=n;save();m.remove();depois&&depois();return;}m.remove();});});}
+
+// ----- embaralhar -----
+async function bqEmbaralhar(i){const s=provaSel()[i],e=bqGet(s.id),u=await bqImg(e.id);if(!u){infoBox('<p>A imagem não está neste aparelho.</p>');return;}
+  const cv=await bqBase(e,u),prob=bqProblema(e,cv),ref=()=>bqEmbaralhar(i);
+  if(prob){const m=modal('<h2>Não dá para embaralhar sozinho</h2><p>'+esc(prob)+' A ordem original foi mantida.</p><button class="btn2" data-x="m">Ajustar cortes na mão</button><p class="muted tight">Os cortes na mão servem para alternativas uma embaixo da outra.</p><div class="btns"><button class="btn" data-x="ok">Manter a ordem original</button></div>');
+    m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;m.remove();if(x.dataset.x==='m')bqCortes(e,ref);});return;}
+  const n=e.alts.length;if(!e.key||BQL.indexOf(e.key)>=n){infoBox('<p>Defina o gabarito desta questão antes de embaralhar (no banco, em Editar).</p>');return;}
+  let perm,ant=(s.perm||[...Array(n).keys()]).join('');
+  do{perm=[...Array(n).keys()];for(let k=n-1;k;k--){const j=Math.random()*(k+1)|0;[perm[k],perm[j]]=[perm[j],perm[k]];}}while(perm.join('')===ant||perm.every((v,k)=>v===k));
+  const url=await bqCompor(e,i+1,perm),novo=BQL[perm.indexOf(BQL.indexOf(e.key))];
+  const m=modal('<h2>Prévia da questão '+(i+1)+'</h2><p class="muted tight">Gabarito: '+e.key+' → <b>'+novo+'</b>. Aceite só se estiver limpa.</p><div class="vqImg bqZ"><img alt="Prévia" src="'+url+'"></div><button class="btn2" data-x="de">'+ico('swap',18)+'Embaralhar de novo</button><button class="btn2" data-x="m">Ajustar cortes na mão</button><button class="btn2" data-x="orig">Voltar à ordem original</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Aceitar</button></div>');
+  s.tmp=perm;
+  m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x){if(ev.target.tagName==='IMG')ev.target.parentNode.classList.toggle('z2');return;}const a=x.dataset.x;m.remove();
+    if(a==='ok'){s.perm=perm;}if(a==='orig')delete s.perm;delete s.tmp;save();if(a==='de')bqEmbaralhar(i);else if(a==='m')bqCortes(e,ref);else render();});}
+const bqKeyDe=s=>{const e=bqGet(s.id);return s.perm&&e.key?BQL[s.perm.indexOf(BQL.indexOf(e.key))]:(e.key||'');};
+
+// ----- montar prova -----
+const PV={turma:'',nome:'',data:''};
+function vBqP(){const S=provaSel();if(!DB.turmas.some(t=>t.id===PV.turma))PV.turma=DB.turmas[0]?DB.turmas[0].id:'';if(!PV.data)PV.data=todayStr();
+  let h=topbar('Montar prova','bq');if(!S.length)return h+'<div class="empty"><p>Nenhuma questão escolhida. Volte ao banco e toque em “Adicionar à prova”.</p></div>';
+  h+='<p class="secH">'+S.length+(S.length>1?' questões escolhidas':' questão escolhida')+'</p>';
+  S.forEach((s,i)=>{const e=bqGet(s.id),k=bqKeyDe(s);
+    h+='<div class="bqCard"><div class="bqCaps">'+bqCap('nº '+(i+1))+bqCap(esc(e.desc||'sem descritor'))+bqCap('gabarito '+(k||'–'),k?'':'#d64545')+(s.perm?bqCap('embaralhada'):'')+((e.boxes||[]).some(x=>x.n)?'':bqCap('confira o número','#f2b01e'))+'</div>'
+     +'<button type="button" class="bqImgB" data-act="bqZoomP" data-i="'+i+'"><img data-prova="'+i+'" alt="Questão '+(i+1)+'"></button>'
+     +'<div class="bqAcs"><button type="button" data-act="bqUp" data-i="'+i+'"'+(i?'':' disabled')+'><span class="bqUp">'+ico('chevD',18)+'</span>Subir</button><button type="button" data-act="bqDn" data-i="'+i+'"'+(i<S.length-1?'':' disabled')+'>'+ico('chevD',18)+'Descer</button><button type="button" data-act="bqSh" data-i="'+i+'">'+ico('swap',18)+'Embaralhar</button><button type="button" data-act="bqTira" data-i="'+i+'">'+ico('x',18)+'Tirar</button></div></div>';});
+  h+='<p class="secH">Dados da prova</p><section>'+(DB.turmas.length?'<label>Nome da escola<input data-pv="escola" type="text" value="'+esc(DB.escola||'')+'"></label><label>Nome da prova<input data-pv="nome" type="text" value="'+esc(PV.nome)+'" placeholder="Ex.: Simulado 1 - Prova A"></label><label>Turma<select data-pv="turma">'+DB.turmas.map(t=>'<option value="'+t.id+'"'+(PV.turma===t.id?' selected':'')+'>'+esc(t.nome)+'</option>').join('')+'</select></label><label>Data<input data-pv="data" type="date" value="'+esc(PV.data)+'"></label><button class="btn bqPri" data-act="bqCriar">'+ico('check')+'Criar a prova</button><p class="muted tight">Ela entra em Avaliações com gabarito e descritores. Depois você imprime e gera os cartões.</p>':'<p>Cadastre uma turma antes de criar a prova.</p>')+'</section><button class="btn2" data-act="bqLimpar">'+ico('trash')+'Esvaziar a seleção</button>';
+  return h;}
+document.addEventListener('input',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.pv;if(!k)return;if(k==='escola'){DB.escola=e.target.value;save();}else PV[k]=e.target.value;});
+document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.pv;if(k&&k!=='escola')PV[k]=e.target.value;});
+async function bqCriar(){const S=provaSel();if(!PV.nome.trim()){toast('Dê um nome à prova');return;}if(S.length>60){infoBox('<p>O cartão-resposta vai até 60 questões.</p>');return;}
+  const sem=S.map((s,i)=>bqKeyDe(s)?0:i+1).filter(Boolean);if(sem.length){infoBox('<p>Falta o gabarito da(s) questão(ões) '+sem.join(', ')+'. Preencha no banco, em Editar.</p>');return;}
+  const E=S.map(s=>bqGet(s.id)),wait=modal('<h2>Montando a prova…</h2>'),imgs={};
+  try{for(let i=0;i<S.length;i++){const u=await bqCompor(E[i],i+1,S[i].perm);if(!u)throw new Error(String(i+1));imgs[i+1]=u;}
+    const id=uid(),reg={nome:PV.nome.trim(),imgs};await qdbDo('readwrite',s=>s.put(reg,id));QCACHE[id]=reg;
+    const nopt=Math.max(4,...E.map((e,i)=>Math.max(e.alts?e.alts.length:(e.nopt||5),BQL.indexOf(bqKeyDe(S[i]))+1)));
+    DB.avaliacoes.push({id,turmaId:PV.turma,nome:PV.nome.trim(),data:PV.data,nq:S.length,nopt,key:S.map(bqKeyDe),desc:E.map(e=>e.desc||''),pesos:[],anul:[],escala:10,res:{},qimg:S.map((s,i)=>i+1),bq:E.map(e=>e.id),montada:1});
+    if(!save()){DB.avaliacoes.pop();throw new Error('save');}wait.remove();PV.nome='';nav('aval',{id});toast('Prova criada ✓');}
+  catch(err){console.error(err);wait.remove();infoBox('<p><b>Não consegui criar a prova.</b></p><p>Verifique se as imagens estão neste aparelho e se há espaço.</p>');}}
+
+// ----- imprimir prova e gabarito -----
+async function bqImprimir(av){let d=QCACHE[av.id];if(!d)try{d=await qdbDo('readonly',s=>s.get(av.id));}catch(e){}
+  if(!d){infoBox('<p>As imagens desta prova não estão neste aparelho.</p>');return;}
+  const L=[];for(let k=1;k<=av.nq;k++)if(d.imgs[k]){const im=await bqLoad(d.imgs[k]);L.push({u:d.imgs[k],w:im.naturalWidth/6.67,h:im.naturalHeight/6.67});}
+  const t=turmaById(av.turmaId),duas=L.filter(q=>q.w<=100).length>=L.length*.8,cw=duas?92:186,H=262,H1=H-36;
+  const pags=[];let pg=null,col=0,y=0;const nova=()=>{pg=[[],[]];pags.push(pg);col=0;y=0;};nova();
+  L.forEach(q=>{let k=Math.min(1,cw/q.w),h=q.h*k;const max=pags.length===1?H1:H;if(h>max){k*=max/h;h=max;}
+    if(y+h>(pags.length===1?H1:H)){if(duas&&col===0){col=1;y=0;}else{nova();const m2=H;if(h>m2){k*=m2/h;h=m2;}}}
+    pg[col].push('<img src="'+q.u+'" style="width:'+(q.w*k).toFixed(1)+'mm">');y+=h+4;});
+  const cab='<div class="pvCab">'+(DB.escola?'<h2>'+esc(DB.escola)+'</h2>':'')+'<h3>'+esc(av.nome)+(t?' · '+esc(t.nome):'')+'</h3><p>Nome: <span></span></p><p>Data: ____/____/______</p></div>';
+  const area=document.getElementById('printArea');
+  area.innerHTML=pags.map((p,i)=>'<div class="pvPag">'+(i?'':cab)+'<div class="pvCols'+(duas?' d':'')+'"><div>'+p[0].join('')+'</div>'+(duas?'<div>'+p[1].join('')+'</div>':'')+'</div></div>').join('');
+  await Promise.all([...area.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));setTimeout(()=>window.print(),80);}
+function bqGabarito(av){const t=turmaById(av.turmaId);
+  document.getElementById('printArea').innerHTML='<div class="bolPage pvGab"><h2>Gabarito (professor)</h2><p>'+esc(av.nome)+(t?' · '+esc(t.nome):'')+'</p><table><tr><th>Questão</th><th>Gabarito</th><th>Descritor</th></tr>'+av.key.slice(0,av.nq).map((k,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(k||'–')+'</b></td><td>'+esc(av.desc[i]||'')+'</td></tr>').join('')+'</table></div>';
+  setTimeout(()=>window.print(),50);}
+const _bqPdfSec=pdfSecao;pdfSecao=function(av){if(!(av.qimg||[]).length)return _bqPdfSec(av);let h=av.montada?'':_bqPdfSec(av);
+  h+='<p class="secH">'+(av.montada?'Prova montada':'Banco de questões')+'</p><section>';
+  if(av.montada)h+='<button class="btn bqPri" data-act="bqPrint" data-av="'+av.id+'">'+ico('printer')+'Imprimir a prova</button><button class="btn2" data-act="bqGab" data-av="'+av.id+'">'+ico('check')+'Imprimir o gabarito (separado)</button><button class="btn2" data-act="bqCartoes" data-av="'+av.id+'">'+ico('grid')+'Gerar os cartões-resposta</button>';
+  return h+'<button class="btn2" data-act="bqDeAv" data-av="'+av.id+'">'+ico('upload')+'Mandar questões para o banco</button>'+(av.montada?'<div class="vqList">'+av.qimg.map(k=>'<button type="button" class="vq" data-act="verQ" data-av="'+av.id+'" data-q="'+(k-1)+'">Q'+k+'</button>').join('')+'</div>':'')+'</section>';};
+
+// ----- prints por descritor -----
+function bqPrints(t,d){const A=anData(t),L=[];A.evs.forEach(av=>{for(let q=0;q<av.nq;q++)if((normDesc(av.desc[q])||SEMD)===d&&temQ(av,q))L.push([av,q]);});return L.reverse();}
+let prVis=[],prN=0;
+function vAnPr(){const t=turmaById(view.id);if(!t)return topbar('Questões','an');prVis=bqPrints(t,view.d);
+  const f=(periodo.de||periodo.ate||bimF||evExcl.size||ANFOCO);
+  return topbar(view.d+' · questões','anT')+'<p class="muted tight">'+esc(t.nome)+' · '+(prVis.length===1?'1 questão':prVis.length+' questões')+(f?' · com os filtros da análise':'')+'</p>'
+   +(prVis.length?'<div id="bqPr"></div><div id="bqMais"></div>':'<div class="empty"><p><b>Nenhum print para '+esc(view.d)+'.</b></p><p>As avaliações '+(f?'deste filtro':'desta turma')+' não têm a prova em PDF com questões desse descritor. Para aparecer aqui, abra a avaliação e adicione o PDF.</p></div>');}
+function prCard([av,q]){const t=turmaById(av.turmaId);let ok=0,tot=0;for(const k in av.res){const r=av.res[k];if(r.st!=='ok')continue;tot++;if(qHit(av,q,(r.resp||[])[q]||''))ok++;}
+  const an=av.anul&&av.anul[q],p=tot&&!an&&av.key[q]?pct(ok,tot):null,ja=(av.bq&&bqGet(av.bq[q]))||bqAll().some(b=>b.avId===av.id&&b.num===q+1);
+  return '<div class="bqCard"><button type="button" class="bqImgB" data-act="bqZoomA" data-av="'+av.id+'" data-q="'+q+'"><img data-pav="'+av.id+'" data-pq="'+q+'" alt="Questão '+(q+1)+'"></button>'
+   +'<p class="muted tight">'+esc(av.nome)+(t?' · '+esc(t.nome):'')+' · '+fmtDate(av.data)+'</p><div class="bqCaps">'+bqCap('nº '+(q+1))+bqCap('gabarito '+esc(av.key[q]||'–'))+bqCap(an?'anulada':p==null?'sem correção':p+'% de acerto',p==null?'':bqCor(p))+'</div>'
+   +'<button type="button" class="btn2 slim" data-act="bqSend" data-av="'+av.id+'" data-q="'+q+'">'+ico(ja?'check':'upload',18)+(ja?'Já está no banco':'Mandar para o banco')+'</button></div>';}
+function prLista(){const box=document.getElementById('bqPr');if(!box)return;const lote=prVis.slice(prN,prN+12);prN+=lote.length;box.insertAdjacentHTML('beforeend',lote.map(prCard).join(''));bqObserva(box);
+  if(bqSent)bqSent.disconnect();const s=document.getElementById('bqMais');if(s&&prN<prVis.length){bqSent=new IntersectionObserver(es=>{if(es[0].isIntersecting)prLista();},{rootMargin:'600px'});bqSent.observe(s);}}
+
+function bqMonta(){if(view.name==='mais')bqCarga();
+  if(view.name==='bq')bqLista(true);
+  if(view.name==='anPr'){prN=0;prLista();}
+  if(view.name==='bqP'){const S=provaSel();document.querySelectorAll('img[data-prova]').forEach(async img=>{const i=+img.dataset.prova,e=bqGet(S[i].id),u=await bqCompor(e,i+1,S[i].perm);if(u)img.src=u;else bqSem(img);});}}
+const _bqRender=render;render=function(){_bqRender.apply(this,arguments);try{bqMonta();}catch(e){console.error(e);}};
+const bqY=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+Object.assign(GV,{bq:vBq,bqP:vBqP,anPr:vAnPr});
+Object.assign(acts,{
+  bqOpen(){nav('bq');},bqIr(){nav('bqP');},bqCriar(){bqCriar();},
+  bqDeAv(el){bqEscolherAval(el.dataset.av||'');},
+  async bqZoom(el){const e=bqGet(el.dataset.id),u=await bqCompor(e);if(u)bqAmplia(u,'Questão do banco');},
+  async bqZoomP(el){const i=+el.dataset.i,s=provaSel()[i],u=await bqCompor(bqGet(s.id),i+1,s.perm);if(u)bqAmplia(u,'Questão '+(i+1));},
+  bqZoomA(el){const img=el.querySelector('img');if(img&&img.src)bqAmplia(img.src,'Questão '+(+el.dataset.q+1));},
+  bqAdd(el){const S=provaSel(),e=bqGet(el.dataset.id);
+    if(S.some(s=>s.id===e.id||bqGet(s.id).h===e.h)){confirmBox('Essa questão já está na prova.','Adicionar de novo',()=>{S.push({id:e.id});save();bqBot(el,e.id);});return;}
+    S.push({id:e.id});save();bqBot(el,e.id);},
+  bqUp(el){const S=provaSel(),i=+el.dataset.i;if(i){[S[i-1],S[i]]=[S[i],S[i-1]];save();bqY();}},
+  bqDn(el){const S=provaSel(),i=+el.dataset.i;if(i<S.length-1){[S[i+1],S[i]]=[S[i],S[i+1]];save();bqY();}},
+  bqTira(el){provaSel().splice(+el.dataset.i,1);save();bqY();},
+  bqSh(el){bqEmbaralhar(+el.dataset.i);},
+  bqLimpar(){confirmBox('Tirar todas as questões da seleção? Elas continuam no banco.','Esvaziar',()=>{DB.provaSel=[];save();render();});},
+  bqMask(el){bqMascara(bqGet(el.dataset.id),bqY);},
+  bqEdit(el){const e=bqGet(el.dataset.id);
+    const m=modal('<h2>Editar questão</h2>'+bqOptDesc()+'<label>Descritor<input data-d list="bqDl" autocapitalize="characters" value="'+esc(e.desc||'')+'"></label><label>Gabarito'+bqSelKey(e.key,e.alts?e.alts.length:(e.nopt||5),'data-g')+'</label><p class="muted tight">Muda só no banco. A avaliação de origem fica como está.</p><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
+    m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='ok'){e.desc=normDesc(m.querySelector('[data-d]').value);e.key=m.querySelector('[data-g]').value;save();bqY();}m.remove();});},
+  bqDel(el){const id=el.dataset.id;confirmBox('Excluir esta questão do banco? A avaliação de origem não muda.','Excluir',async()=>{DB.banco=bqAll().filter(b=>b.id!==id);save();delete BQC[id];try{await bqdbDo('readwrite',s=>s.delete(id));}catch(e){}bqY();});},
+  bqPrint(el){bqImprimir(avalById(el.dataset.av));},
+  bqGab(el){bqGabarito(avalById(el.dataset.av));},
+  bqCartoes(el){const av=avalById(el.dataset.av),t=turmaById(av.turmaId);gen=genPadrao();Object.assign(gen,{avalId:av.id,turmaId:av.turmaId,modelo:av.nq,nqProva:String(av.nq),nopt:av.nopt,turmaTxt:t?t.nome:'',avalTxt:av.nome,data:av.data||gen.data});nav('gen');},
+  dprints(el){nav('anPr',{id:view.id,d:el.dataset.d});},
+  async bqSend(el){const av=avalById(el.dataset.av),q=+el.dataset.q;if(await bqDeAval(av,[q]))el.innerHTML=ico('check',18)+'Já está no banco';}
+});
+function bqBot(el,id){el.innerHTML=ico('check',18)+'Na prova';document.getElementById('bqBar').innerHTML=bqBarra();}
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
