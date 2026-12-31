@@ -1189,6 +1189,196 @@ html body .crTogs input[type=checkbox]{-webkit-appearance:checkbox;appearance:au
 .crFigC .seg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;margin:0 auto}
 .bqTelaC .vqImg{max-height:75vh}
 
+/* v62 */
+html body #app :is(.bqChipsR,.bqCont,.bqDock,.bqAct,.bqDl1,.bqItL,.bqAbas) button,html body #app button:is(.bqCel,.bqAdd2,.bqTxtB),html body .bqTela .bqAct button,html body .modal .bqDl1 button{box-sizing:border-box;width:auto;min-width:0;min-height:0;margin:0;box-shadow:none;font-family:inherit;letter-spacing:normal;text-transform:none}
+.bqProc{padding-left:.8rem}
+html body #app button.bqTxtB{flex:none;border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-size:.85rem;font-weight:700;padding:.55rem .9rem}
+.bqChipsR{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:0 -.85rem .5rem;padding:0 .85rem .1rem}
+.bqChipsR::-webkit-scrollbar{display:none}
+html body #app .bqChipsR button{flex:none;display:flex;align-items:center;gap:.3rem;min-height:2.3rem;padding:0 .75rem;border:1px solid var(--ln);border-radius:11px;background:var(--card);color:var(--fg);font-size:.84rem;font-weight:600;white-space:nowrap}
+.bqChipsR button span{max-width:11rem;overflow:hidden;text-overflow:ellipsis}
+.bqChipsR .ico{opacity:.65;margin:0!important;color:inherit!important}
+html body #app .bqChipsR button.on{background:#0a2a52;border-color:#0a2a52;color:#fff}
+html body #app .bqChipsR button.lim{border-color:transparent;background:none;text-decoration:underline}
+.bqCont{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:1.9rem;margin:0 .1rem .45rem;font-size:.82rem}
+.bqCont span{opacity:.7}
+html body #app .bqCont button{margin-left:auto;border:0;background:none;color:var(--fg);font-size:.86rem;font-weight:800;padding:.45rem .2rem}
+
+/* acerto, gabarito, origem */
+.bqP{display:flex;align-items:center;gap:.45rem;margin:.4rem 0 .35rem}
+.bqP u{flex:1;height:.34rem;border-radius:9px;background:var(--ln);overflow:hidden;text-decoration:none}
+.bqP u i{display:block;height:100%;border-radius:9px}
+.bqP b{flex:none;min-width:2.3rem;text-align:right;font-size:.8rem;font-variant-numeric:tabular-nums}
+.bqG{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;flex:none}
+.bqG i{display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;border-radius:50%;background:#0a2a52;color:#fff;font-style:normal;font-weight:800;font-size:.9rem}
+.bqG span{font-size:.72rem;opacity:.7;font-weight:600}
+.bqG.sem i{background:none;border:1.5px dashed var(--fg);color:var(--fg)}
+.bqO{display:inline-flex;align-items:center;gap:.3rem;min-width:0;font-size:.76rem}
+.bqO .ico{flex:none;margin:0!important;opacity:.65;color:var(--fg)!important}
+.bqO>span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bqI1{display:flex;align-items:center;gap:.4rem;min-width:0}
+.bqI1>b{font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bqI1>em{display:flex;flex:none}
+
+/* grade */
+#bqL.bqGr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:stretch}
+@media screen and (min-width:700px){#bqL.bqGr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (min-width:1100px){#bqL.bqGr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html body #app button.bqCel{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;height:auto;padding:0;overflow:hidden;border:1px solid var(--cardln);border-radius:16px;background:var(--card);color:var(--fg);text-align:left;font-weight:400;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+html body #app button.bqCel.sel{border-color:#3b82f6;box-shadow:0 0 0 2px #3b82f6}
+.bqPapel{display:block;height:8.4rem;overflow:hidden;background:#fff;padding:.4rem;border-bottom:1px solid var(--cardln)}
+.bqPapel img{display:block;width:100%;height:auto;pointer-events:none}
+.bqPapel .muted{display:block;font-size:.75rem;color:#5a6b7f}
+.bqInf{display:block;padding:.5rem .6rem .55rem}
+.bqMarca{position:absolute;top:.45rem;right:.45rem;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #0a2a52;background:#fff;display:flex;align-items:center;justify-content:center}
+.bqCel.sel .bqMarca{background:#0a2a52;border-color:#fff}
+.bqMarca .ico{color:#fff!important;margin:0!important}
+
+/* barra flutuante */
+.bqDock{position:fixed;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 1.2rem));box-sizing:border-box;bottom:calc(5.1rem + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:stretch;gap:.4rem;padding:.4rem;border:1px solid var(--ln);border-radius:18px;background:var(--card);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+html body #app .bqDock button{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.9rem;padding:0 .8rem;border:1px solid var(--ln);border-radius:13px;background:var(--card);color:var(--fg);font-size:.9rem;font-weight:800}
+html body #app .bqDock button.p{background:#0a2a52;border-color:#0a2a52;color:#fff}
+html body #app .bqDock button:disabled{opacity:.4}
+.bqDock .ico{margin:0!important;color:inherit!important}
+html body #app .bqDockS button,html body #app .bqDock button.s{flex:1}
+html body #app .bqDock button.s+button{flex:1}
+html body #app .bqDock button.bqDockT{flex:1;flex-direction:column;align-items:flex-start;gap:.1rem;border:0;text-align:left;line-height:1.25}
+.bqDockT b{font-size:.92rem}.bqDockT small{font-size:.74rem;font-weight:500;opacity:.7;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bqEsp2{height:5.4rem}
+
+/* escolher */
+#bqL.bqLs{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+@media screen and (min-width:800px){#bqL.bqLs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+#bqL>.empty{grid-column:1/-1}
+.bqEs{padding:.7rem;border:1px solid var(--cardln);border-radius:18px;background:var(--card)}
+.bqEs.na{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6}
+.bqEs .bqI1{margin-bottom:.45rem}
+.bqEs .bqImgB{max-height:12rem;margin:0}
+.bqDados{display:flex;flex-wrap:wrap;gap:.25rem .8rem;margin:0 0 .55rem}
+html body #app button.bqAdd2{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;min-height:2.6rem;border:1.5px solid var(--ln);border-radius:12px;background:var(--card);color:var(--fg);font-size:.9rem;font-weight:800}
+html body #app button.bqAdd2.bqNa{background:#0a2a52!important;border-color:#0a2a52!important;color:#fff!important}
+.bqAdd2 .ico{margin:0!important;color:inherit!important}
+
+/* minha prova */
+.bqRes{padding:.8rem;border:1px solid var(--cardln);border-radius:18px;background:var(--card);margin-bottom:.6rem}
+.bqNum{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.bqNum>div+div{border-left:1px solid var(--ln)}
+.bqNum b{display:block;font-size:1.5rem;line-height:1.15}.bqNum em{font-style:normal;font-size:.9rem;opacity:.6}.bqNum small{font-size:.7rem;opacity:.7}
+.bqDl1{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;margin:.65rem 0 0;font-size:.85rem}
+.bqDl1 small{width:100%;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.65}
+html body #app .bqDl1 button,html body .modal .bqDl1 button{width:auto;margin:0;min-height:2.1rem;padding:0 .7rem;border:1.5px dashed var(--fg);border-radius:10px;background:none;color:var(--fg);font-size:.84rem;font-weight:700;box-shadow:none}
+.bqRes>p.muted{margin:.55rem 0 0}
+.bqMin{display:flex;flex-direction:column;gap:.5rem}
+.bqIt{border:1px solid var(--cardln);border-radius:16px;background:var(--card);overflow:hidden}
+.bqIt.ab{border-color:#3b82f6}
+.bqIt.solta{position:relative;z-index:5;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.bqItL{display:flex;align-items:stretch}
+html body #app .bqItL button.bqItB{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:.55rem;padding:.5rem 0 .5rem .6rem;border:0;border-radius:0;background:none;color:var(--fg);text-align:left;font-weight:400}
+.bqN2{flex:none;width:1.4rem;font-size:1.1rem;text-align:center}
+.bqTh2{flex:none;width:6.4rem;height:3.9rem;overflow:hidden;border-radius:9px;background:#fff;border:1px solid var(--ln);padding:3px;box-sizing:border-box}
+.bqTh2 img{display:block;width:100%;height:auto}
+.bqItT{flex:1;min-width:0;line-height:1.3}
+.bqItT b,.bqItT small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bqItT small{font-size:.74rem;opacity:.75}.bqItT strong{font-weight:800}
+.bqPg{flex:none;display:flex;align-items:center;justify-content:center;width:3rem;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.bqPg .ico{opacity:.6}
+.bqItA{padding:.2rem .6rem .7rem;border-top:1px solid var(--ln)}
+.bqItA .bqImgB{max-height:20rem;margin:.6rem 0}
+html body #app .bqLetras button{width:2.3rem;height:2.3rem;min-height:0;margin:0;padding:0;box-shadow:none}
+
+/* grade de ações */
+.bqAct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.6rem 0 0}
+.bqAct>:first-child:nth-last-child(odd){grid-column:1/-1}
+html body #app .bqAct button,html body .bqTela .bqAct button{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;min-height:2.8rem;margin:0;padding:.3rem .5rem;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--fg);font:700 .85rem sans-serif;box-shadow:none}
+html body #app .bqAct button:disabled{opacity:.35}
+html body .bqTela .bqAct button.p{background:#0a2a52;border-color:#0a2a52;color:#fff}
+.bqAct .ico{margin:0!important;color:inherit!important}
+.bqGeral{margin-top:.9rem}
+
+/* ficha */
+.bqFicha{margin-top:.6rem;border:1px solid var(--cardln);border-radius:16px;background:var(--card);padding:0 .8rem}
+.bqF{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem 0}
+.bqF+.bqF{border-top:1px solid var(--ln)}
+.bqF>.ico{flex:none;margin:.15rem 0 0!important;opacity:.6}
+.bqF>span{flex:1;min-width:0;line-height:1.4}
+.bqF small{display:block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-bottom:.15rem}
+.bqLts{display:flex;gap:.45rem}
+.bqLts i,html body .crTela .bqLts button{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;min-height:0;margin:0;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:none;color:var(--fg);box-shadow:none;font-style:normal;font-weight:800;font-size:.95rem}
+.bqLts i.on,html body .crTela .bqLts button.on{background:#0a2a52;border-color:#0a2a52;color:#fff}
+.bqAviso{display:flex;gap:.5rem;align-items:flex-start;margin:.6rem 0 0;font-size:.82rem;line-height:1.4}
+.bqAviso .ico{flex:none;margin:0!important}
+
+/* criador em passos */
+.crPassos{flex:none;display:flex;background:var(--card);border-bottom:1px solid var(--ln);padding:0 .4rem}
+html body .crPassos button{flex:1;display:flex;align-items:center;justify-content:center;gap:.35rem;width:auto;min-width:0;min-height:2.7rem;margin:0;padding:0 .1rem;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--fg);box-shadow:none;font:700 .8rem sans-serif}
+.crPassos button i{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.4rem;height:1.4rem;border-radius:50%;border:1.5px solid var(--ln);font-style:normal;font-size:.75rem}
+.crPassos button i .ico{margin:0!important;color:inherit!important}
+.crPassos button.feito i{border-color:var(--fg)}
+html body .crPassos button.on{border-bottom-color:#3b82f6}
+html body .crPassos button.on i{background:#0a2a52;border-color:#0a2a52;color:#fff}
+.crGrande canvas{min-height:5rem}
+.crDica{font-size:.78rem;opacity:.65;margin-top:.45rem}
+html body .crTela button.crRef{display:flex;align-items:center;gap:.5rem;width:100%;box-sizing:border-box;min-height:0;margin:0;padding:.35rem .5rem .35rem .35rem;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--fg);box-shadow:none;text-align:left}
+.crRef>span{flex:1;min-width:0;max-height:3.6rem;overflow:hidden;border-radius:8px;background:#fff}
+.crRef canvas{display:block;margin:0!important;border:0!important;box-shadow:none!important}
+.crRef b{flex:none;font-size:.8rem}
+html body .crTela button.crFolha{display:block;width:100%;box-sizing:border-box;min-height:0;margin:0;padding:.6rem;border:1px solid var(--ln);border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.crFolha img{display:block;width:100%;height:auto}
+.crTela .bqFicha .crMeta{margin:0;padding:.6rem 0 .7rem;border-top:1px solid var(--ln)}
+.crFalta{display:flex;gap:.6rem;margin-top:.7rem;padding:.7rem .8rem;border:1.5px solid #d9901a;border-radius:14px;font-size:.85rem}
+.crFalta .ico{flex:none;margin:0!important}.crFalta p{margin:.2rem 0 0}
+.crPronta{display:flex;gap:.5rem;align-items:center;margin-top:.7rem;font-weight:800}
+.crPronta .ico{margin:0!important}
+html body .crTela button.crZera{display:block;width:auto;margin:.8rem auto 0;border:0;background:none;color:var(--fg);box-shadow:none;text-decoration:underline;font:600 .82rem sans-serif;opacity:.75}
+.crRodape{flex:none;display:flex;gap:.5rem;padding:.45rem .6rem calc(.45rem + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ln)}
+html body .crRodape button{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;width:auto;min-height:2.7rem;margin:0;border:1.5px solid var(--ln);border-radius:12px;background:var(--card);color:var(--fg);box-shadow:none;font:800 .92rem sans-serif}
+html body .crRodape button.pri{flex:2;background:#0a2a52;border-color:#0a2a52;color:#fff}
+.crRodape .ico{margin:0!important;color:inherit!important}
+.crDigitando .crRodape{display:none}
+.crPainel[hidden]{display:none}
+.crPainel{padding:.35rem .35rem .35rem}
+.crDigitando .crPainel{padding-bottom:.35rem}
+html body .crFer{gap:.25rem;margin-bottom:.3rem;overflow:visible}
+html body .crFer button{flex:none;display:flex;align-items:center;justify-content:center;min-width:2.3rem;padding:0 .35rem}
+html body .crFer button[hidden]{display:none}
+html body .crFer button[data-f="apest"]{font-size:.72rem;line-height:1.05;white-space:normal;max-width:4.6rem}
+html body .crFer button.larga{flex:1;min-width:0;justify-content:center;white-space:nowrap}
+.crFer .ico{margin:0!important;color:inherit!important}
+.crBaixo{display:flex;gap:.3rem;max-width:720px;margin:0 auto}
+.crBaixo .crAbas{flex:none;flex-direction:column;width:3.9rem;margin:0;gap:.2rem;overflow:visible}
+html body .crBaixo .crAbas button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:0;padding:0;border:0;border-radius:10px}
+.crAbas b{font-size:.85rem;line-height:1.15}.crAbas small{font-size:.6rem;font-weight:600}
+.crBaixo .crTeclas{flex:1;min-width:0;height:12.6rem}
+.crPainel.txt .crBaixo{flex-direction:column}
+.crPainel.txt .crBaixo .crAbas{flex-direction:row;width:auto}
+html body .crPainel.txt .crAbas button{min-height:2.3rem}
+.crPainel.txt .crTeclas{height:auto;flex:none}
+html body .crLin button{min-height:2.35rem;padding:0}
+html body .crLin button.troca{font-size:.8rem;font-weight:800}
+.crSub{font:800 .65rem sans-serif;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin:.3rem 0 .25rem}
+.crSub:first-child{margin-top:0}
+.crEst{grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr))}
+html body .crEst button{min-height:3.6rem}
+.crEst .ico{margin:auto!important}
+html body .crPainel button.crAbrir{display:none}
+.crPainel.fechado .crBaixo{display:none}
+html body .crPainel.fechado button.crAbrir{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:2.4rem}
+.crAbrir .ico{margin:0!important}
+@media screen and (prefers-color-scheme:dark){
+ .bqG i,.bqLts i.on,html body .crTela .bqLts button.on,.bqCel.sel .bqMarca,html body .crPassos button.on i{background:#3b82f6;border-color:#3b82f6;color:#fff}
+ .bqMarca{border-color:#3b82f6}
+ html body #app .bqChipsR button.on,html body #app .bqDock button.p,html body #app button.bqAdd2.bqNa,html body .bqTela .bqAct button.p,html body .crRodape button.pri{background:#3b82f6;border-color:#3b82f6;color:#fff}
+ html body #app button.bqAdd2.bqNa{background:#3b82f6!important;border-color:#3b82f6!important}
+ .bqG.sem i{background:none;border-color:var(--fg)}
+}
+@media print{.bqDock{display:none!important}}
+.crPainel.txt .crTeclas{width:100%;align-self:stretch}
+.crGrande canvas{min-height:5rem}
+html body .modal .bqRes+.btns button{width:100%;flex:1}
+.bqI1>b.sem{font-size:.74rem;opacity:.7;font-weight:700}
+.bqEs .bqImgB,.bqItA .bqImgB{max-height:none}
+html body #app .bqTopo .bqNovoB{font:inherit}
+
 html[data-graf]{--t0:#16181d;--t1:#20232a;--t2:#30343e;--t3:#2b2f38;--t4:#232833}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
@@ -1657,7 +1847,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Criador · 31/12 (v61)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Grade · 31/12 (v62)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -4646,10 +4836,11 @@ function bqSelecionar(qual,k){const F=bqF(qual),M=bqAvsMapa();let grupos=[];
   if(k==='avs'||k==='tudo'){const n=new Map();M.forEach(s=>s.forEach(x=>n.set(x,(n.get(x)||0)+1)));grupos=[['avs','',[...n].map(([v,q])=>[v,bqAvNome(v),(avalById(v)?fmtDate(avalById(v).data)+' · ':'')+q+(q>1?' questões':' questão'),(avalById(v)||{}).data||''])
     .sort((a,b)=>b[3].localeCompare(a[3]))]];}
   if(k==='ds'||k==='tudo'){const n=new Map();bqAll().forEach(b=>{const d=b.desc||SEMD;n.set(d,(n.get(d)||0)+1);});grupos.push(['ds','',[...n].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR',{numeric:true})).map(([d,q])=>[d,d,(bqRotD(d)?bqRotD(d)+' · ':'')+q+(q>1?' questões':' questão')])]);}
+  if(BQ1[k])grupos.push([k,'',BQ1[k][1].map(o=>[o[0],o[1],''])]);
   if(k==='mais'||k==='tudo')Object.keys(BQ1).forEach(g=>grupos.push([g,BQ1[g][0],BQ1[g][1].map(o=>[o[0],o[1],''])]));
   if(k==='tudo')grupos.forEach(g=>{if(g[0]==='avs')g[1]='Avaliações';if(g[0]==='ds')g[1]='Descritores';});
   const tem=(g,v)=>Array.isArray(F[g])?F[g].includes(v):F[g]===v;
-  const m=modal('<h2>'+(k==='avs'?'Avaliações':k==='ds'?'Descritores':k==='tudo'?'Filtros':'Mais filtros')+'</h2><p class="muted tight">'+(k==='mais'?'Uma opção em cada grupo.':k==='tudo'?'Avaliações e descritores: quantos quiser. O resto: uma opção.':'Marque quantas quiser.')+'</p><div class="bqOps">'+grupos.map(([g,t,L])=>(t?'<p class="ctlLabel">'+t+'</p>':'')+L.map(o=>'<label class="bqOp"><input type="checkbox" data-g="'+g+'" value="'+esc(o[0])+'"'+(tem(g,o[0])?' checked':'')+'><span><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></label>').join('')).join('')+'</div><div class="btns"><button class="btn2" data-x="limpa">Desmarcar</button><button class="btn" data-x="ok">Aplicar</button></div>');
+  const m=modal('<h2>'+(BQ1[k]?BQ1[k][0]:k==='avs'?'Avaliações':k==='ds'?'Descritores':k==='tudo'?'Filtros':'Mais filtros')+'</h2><p class="muted tight">'+(BQ1[k]?'Escolha uma opção.':k==='mais'?'Uma opção em cada grupo.':k==='tudo'?'Avaliações e descritores: quantos quiser. O resto: uma opção.':'Marque quantas quiser.')+'</p><div class="bqOps">'+grupos.map(([g,t,L])=>(t?'<p class="ctlLabel">'+t+'</p>':'')+L.map(o=>'<label class="bqOp"><input type="checkbox" data-g="'+g+'" value="'+esc(o[0])+'"'+(tem(g,o[0])?' checked':'')+'><span><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></label>').join('')).join('')+'</div><div class="btns"><button class="btn2" data-x="limpa">Desmarcar</button><button class="btn" data-x="ok">Aplicar</button></div>');
   m.addEventListener('change',e=>{const c=e.target;if(c.checked&&BQ1[c.dataset.g])m.querySelectorAll('input[data-g="'+c.dataset.g+'"]').forEach(o=>{if(o!==c)o.checked=false;});});
   m.addEventListener('click',e=>{if(e.target===m){m.remove();return;}const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='limpa'){m.querySelectorAll('input').forEach(i=>i.checked=false);return;}
     grupos.forEach(([g])=>{const v=[...m.querySelectorAll('input[data-g="'+g+'"]:checked')].map(i=>i.value);F[g]=Array.isArray(F[g])?v:(v[0]||'');});m.remove();bqY();});}
@@ -4838,7 +5029,7 @@ function bqMonta(){if(view.name==='mais')bqCarga();
   if(view.name==='bqLc')bqLcLista();
   if(view.name==='bq'||view.name==='bqM')bqLista(true);
   if(view.name==='anPr'){prN=0;prLista();}
-  if(view.name==='bqP'){const S=provaSel();document.querySelectorAll('img[data-prova]').forEach(async img=>{const i=+img.dataset.prova,e=bqGet(S[i].id),u=await bqCompor(e,i+1,S[i].perm);if(u)img.src=u;else bqSem(img);});}}
+  if(view.name==='bqP'){document.querySelectorAll('#app .bqTh2').forEach(bqObserva);const S=provaSel();document.querySelectorAll('img[data-prova]').forEach(async img=>{const i=+img.dataset.prova,e=bqGet(S[i].id),u=await bqCompor(e,i+1,S[i].perm);if(u)img.src=u;else bqSem(img);});}}
 const _bqRender=render;render=function(){_bqRender.apply(this,arguments);try{bqMonta();}catch(e){console.error(e);}};
 const bqY=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
 Object.assign(GV,{bq:vBq,bqM:vBqM,bqP:vBqP,anPr:vAnPr,bqCmp:vBqCmp,bqCmpP:vBqCmpP,bqLc:vBqLc,dados:vDados});
@@ -5069,7 +5260,7 @@ function bqOrdem(){const H=84;let S=provaSel().slice();const o=document.createEl
     if(a==='ok'){DB.provaSel=ord.map(r=>r._s);save();}o.remove();if(a==='ok')bqY();});}
 
 // ----- v55: dados e backup -----
-const VERSAO_APP='v61 · 31/12';
+const VERSAO_APP='v62 · 31/12';
 const KEY_ABRE='cartao_abertura_v1';
 const bqAberturas=()=>{try{const a=JSON.parse(localStorage.getItem(KEY_ABRE));return Array.isArray(a)?a.filter(x=>x>0):[];}catch(e){return[];}};
 window.addEventListener('load',()=>requestAnimationFrame(()=>setTimeout(()=>{try{const a=bqAberturas();a.push(Math.round(performance.now()));localStorage.setItem(KEY_ABRE,JSON.stringify(a.slice(-10)));}catch(e){}},0)));
@@ -5113,6 +5304,172 @@ Object.assign(acts,{bqCopiar(el){bqCopiar(bqGet(el.dataset.id));},
       const n=bqProvas(DB.provaBase).length;PV.nome=(avalById(DB.provaBase)||av).nome+' · Variação '+n;PV.turma=av.turmaId;PV.data=todayStr();save();nav('bqP');if(falta)infoBox('<p>'+falta+' questão(ões) desta prova não estão mais no banco e ficaram de fora.</p>');};
     if(provaSel().length&&provaSel().map(x=>x.id).sort().join()!==av.bq.slice().sort().join())confirmBox('Há '+provaSel().length+' questão(ões) escolhidas. Trocar pelas desta prova?','Trocar',vai);else vai();},
   dadosAbrir(){nav('dados');},dadosCopias(){bqCopias();}});
+
+// ================= v62: banco em grade, ficha da questão e montar prova =================
+Object.assign(ICO,{
+  tesoura:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  usos:'<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  nivel:'<path d="M5 20v-5M12 20V10M19 20V4"/>',alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+  chave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/>',pega:'<path d="M4 9h16M4 15h16"/>',
+  alerta1:'<path d="M12 3 2 21h20zM12 10v5M12 18h.01"/>',lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'});
+
+const bqOrigemT=b=>b.v?'Variação '+b.v:bqCriada(b)?'Criada no app':'Recortada';
+const bqOrigemI=b=>b.v?'copy':bqCriada(b)?'pencil':'tesoura';
+const bqOrigemH=(b,t)=>'<span class="bqO">'+ico(bqOrigemI(b),14)+'<span>'+(t||bqOrigemT(b))+'</span></span>';
+const bqGabH=k=>'<span class="bqG'+(k?'':' sem')+'"><i>'+(k||'?')+'</i><span>gabarito</span></span>';
+const bqBarP=p=>'<span class="bqP" role="img" aria-label="'+(p==null?'sem correção':p+'% de acerto')+'"><u>'+(p==null?'':'<i style="width:'+Math.max(3,p)+'%;background:'+bqCor(p)+'"></i>')+'</u><b>'+(p==null?'–':p+'%')+'</b></span>';
+const bqSemNum=b=>!(b.boxes||[]).some(x=>x.n);
+
+// ----- filtros em linha, comuns ao banco e à montagem -----
+const BQCH=[['avs','Avaliação'],['ds','Descritor'],['n','Nível'],['o','Origem'],['p','Acerto'],['u','Usos']];
+function bqChipsH(qual){const F=bqF(qual);
+  const val=k=>{const v=F[k];if(Array.isArray(v))return v.length?(v.length===1?(k==='avs'?bqAvNome(v[0]):v[0]):v.length+(k==='avs'?' avaliações':' descritores')):'';return v?(BQ1[k][1].find(o=>o[0]===v)||[])[1]:'';};
+  return '<div class="bqChipsR">'+(bqNFiltros(F)?'<button type="button" class="lim" data-act="bqTagX" data-q="'+qual+'" data-k="tudo">'+ico('x',14)+'Limpar</button>':'')
+    +BQCH.map(([k,r])=>{const v=val(k);return '<button type="button"'+(v?' class="on"':'')+' data-act="bqSel" data-q="'+qual+'" data-k="'+k+'"><span>'+esc(v||r)+'</span>'+ico('chevD',14)+'</button>';}).join('')+'</div>';}
+const bqBuscaH=qual=>'<div class="bqProc">'+ico('lupa',18)+'<input id="bqBusca" data-q="'+qual+'" type="text" enterkeyhint="search" placeholder="Buscar questão" value="'+esc(bqF(qual).t)+'"></div>';
+const bqTopoH=(tit,direita,abaixo)=>'<div class="bqTopo"><div class="bqTopoL"><button class="back" data-act="back" data-to="'+bqVoltaDe()+'" aria-label="Voltar">'+ico('chevL',22)+'</button><h1>'+tit+'</h1>'+(direita||'')+'</div>'+(abaixo||'')+'</div>';
+
+// ----- banco em grade -----
+let BQS=null; // ids selecionados; null = fora do modo de seleção
+function bqCelula(b){const p=bqPct(b),na=BQS&&BQS.has(b.id);
+  return '<button type="button" class="bqCel'+(na?' sel':'')+'" data-act="bqCel2" data-id="'+b.id+'" data-card="'+b.id+'" aria-pressed="'+!!na+'">'
+    +'<span class="bqPapel"><img data-bq="'+b.id+'" alt="Questão"></span>'
+    +'<span class="bqInf"><span class="bqI1">'+(b.desc?'<b>'+esc(b.desc)+'</b>':'<b class="sem">s/ descritor</b>')+(bqSemNum(b)?'<em aria-label="confira o número">'+ico('alerta1',15)+'</em>':'')+bqGabH(b.key)+'</span>'
+    +bqBarP(p)+bqOrigemH(b)+'</span>'+(BQS?'<span class="bqMarca">'+(na?ico('check',16):'')+'</span>':'')+'</button>';}
+vBq=function(){bqSync();const n=bqAll().length;
+  if(BQS)BQS.forEach(id=>{if(!bqGet(id))BQS.delete(id);});
+  let h=BQS?'<div class="bqTopo"><div class="bqTopoL"><button type="button" class="back" data-act="bqSelFim" aria-label="Sair da seleção">'+ico('x',20)+'</button><h1>'+BQS.size+(BQS.size===1?' selecionada':' selecionadas')+'</h1><button type="button" class="bqTxtB" data-act="bqSelTodas">Todas</button></div></div>'
+    :bqTopoH('Banco de questões','<button type="button" class="bqNovoB" data-act="bqNovo" aria-label="Adicionar questões">'+bqPlus+'</button>',n?bqBuscaH('b')+'<div class="bqAbas"><button type="button" class="on" aria-current="page">Questões</button><button type="button" data-act="bqLcAbre">Comparar</button></div>':'');
+  if(!n)return h+'<div class="empty"><p>O banco está vazio. Toque no + para criar uma questão ou trazer de um PDF ou de uma avaliação.</p></div>';
+  h+=bqChipsH('b')+'<div class="bqCont"><span id="bqTot"></span>'+(BQS?'':'<button type="button" data-act="bqSelIni">Selecionar</button>')+'</div><div id="bqL" class="bqGr"></div><div id="bqMais"></div>';
+  if(BQS)h+='<div class="bqEsp2"></div><div class="bqDock bqDockS"><button type="button" class="d" data-act="bqSelDel"'+(BQS.size?'':' disabled')+'>'+ico('trash',18)+'Excluir</button><button type="button" class="p" data-act="bqSelUsar"'+(BQS.size?'':' disabled')+'>'+ico('file',18)+'Usar na prova</button></div>';
+  return h;};
+function bqRepinta(){bqY();}
+// segurar o dedo numa questão começa a seleção
+let bqSeg=null;const bqSolta=()=>{if(bqSeg){clearTimeout(bqSeg.t);bqSeg=null;}};
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#app .bqCel');if(!c||BQS||view.name!=='bq')return;bqSolta();
+  bqSeg={x:e.clientX,y:e.clientY,t:setTimeout(()=>{bqSeg=null;BQS=new Set([c.dataset.id]);window.bqSegurou=Date.now();if(navigator.vibrate)navigator.vibrate(15);bqRepinta();},480)};},true);
+document.addEventListener('pointermove',e=>{if(bqSeg&&Math.hypot(e.clientX-bqSeg.x,e.clientY-bqSeg.y)>10)bqSolta();},true);
+['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,bqSolta,true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.bqCel'))e.preventDefault();});
+
+// ----- ficha da questão (tela cheia) -----
+bqDetalhe=async function(id){const b=bqGet(id);if(!b)return;bqSync();const velha=document.querySelector('.bqTela'),rola=velha&&velha.dataset.id===id?velha.querySelector('.bqTelaC').scrollTop:0;document.querySelectorAll('.bqTela').forEach(x=>x.remove());
+  const F=bqFam(b),L=bqAplic(b),p=bqPct(b),u=bqUsos(b),ok=L.reduce((a,x)=>a+Math.round(x.p*x.tot/100),0),tot=L.reduce((a,x)=>a+x.tot,0),m=document.createElement('div');m.className='bqTela';m.dataset.id=id;
+  const n=b.doc?b.doc.n:b.alts?b.alts.length:(b.nopt===4?4:5),na=provaSel().findIndex(x=>x.id===id);
+  const lin=(i,r,v)=>'<div class="bqF">'+ico(i,18)+'<span><small>'+r+'</small>'+v+'</span></div>';
+  const bt=(a,i,t,c)=>'<button type="button"'+(c?' class="'+c+'"':'')+' data-x="'+a+'">'+ico(i,19)+'<span>'+t+'</span></button>';
+  m.innerHTML='<div class="crTopo"><button type="button" data-x="ok">Fechar</button><b>Questão</b><button type="button" data-x="ed">Editar</button></div><div class="bqTelaC"><div class="vqImg bqZ"><img alt="Questão"></div><p class="muted tight">Afaste dois dedos para ampliar.</p>'
+   +'<div class="bqFicha"><div class="bqF">'+ico('chave',18)+'<span><small>Gabarito</small><span class="bqLts">'+BQL.slice(0,n).split('').map(l=>'<i'+(b.key===l?' class="on"':'')+'>'+l+'</i>').join('')+'</span></span></div>'
+   +lin('alvo','Descritor','<b>'+esc(b.desc||'sem descritor')+'</b>'+(bqRotD(b.desc||SEMD)?' '+esc(bqRotD(b.desc||SEMD)):''))
+   +lin(bqOrigemI(b),'Origem','<b>'+(bqCriada(b)?'Criada no app':'Recortada do PDF')+'</b> '+bqDeOnde(b).replace(/ · $/,'').replace(/^no app$/,''))
+   +lin('nivel','Nível','<b>'+(bqNivel(b)||'não definido')+'</b>')+'</div>'
+   +(bqSemNum(b)?'<p class="bqAviso">'+ico('alerta1',17)+'<span>Confira o número desta questão: ele não foi identificado e pode aparecer na prova. Use “Máscara”.</span></p>':'')
+   +'<div class="bqAct">'+bt('usar',na<0?'plus':'check',na<0?'Usar na prova':'Na prova (nº '+(na+1)+')','p')+bt('var','copy','Criar variação')+bt('cp','image','Copiar imagem')+(b.doc?'':bt('mk','eye','Máscara'))+(F.length>1||u>1?bt('cm','chart','Comparar'):'')+'</div>'
+   +'<p class="secH">Análises</p><div class="bqTiles4">'+[[p==null?'–':p+'%','acerto médio'],[u,u===1?'vez usada':'vezes usada'],[tot?ok+'/'+tot:'–','acertos'],[p==null?'–':bqDif(p),'na prática']].map(t=>'<div><b>'+t[0]+'</b><small>'+t[1]+'</small></div>').join('')+'</div>'
+   +(L.length?L.slice().reverse().map(x=>{const t=turmaById(x.av.turmaId);return '<div class="bqCard"><div class="bqApl"><div><b>'+esc(x.av.nome)+'</b><small>'+(t?esc(t.nome)+' · ':'')+fmtDate(x.av.data)+' · questão '+(x.q+1)+' · '+x.tot+(x.tot>1?' alunos':' aluno')+'</small></div></div>'+bqBarP(x.p)+'<p class="ctlLabel">O que marcaram (toque para ver os nomes)</p>'+bqBarras(x)+'</div>';}).join(''):'<div class="empty"><p>Ainda não foi aplicada ou corrigida. As análises aparecem depois da correção.</p></div>')
+   +(F.length>1?'<p class="secH">Original e variações</p>'+F.map(x=>{const q=bqPct(x);return '<button type="button" class="bqQl" data-v="'+x.id+'"><span>'+bqNomeV(x)+(x.id===b.id?' (esta)':'')+'</span><b>'+(q==null?'–':q+'%')+'</b></button>';}).join(''):'')+'</div>';
+  document.body.appendChild(m);document.documentElement.classList.add('crAberto');const corpo=m.querySelector('.bqTelaC'),sc=m.querySelector('.bqZ'),img=sc.querySelector('img');bqPinca(sc,img,5);corpo.scrollTop=rola;
+  const sai=()=>{m.remove();document.documentElement.classList.remove('crAberto');};
+  m.addEventListener('click',ev=>{const a=ev.target.closest('[data-act]');if(a&&acts[a.dataset.act]){sai();acts[a.dataset.act](a,ev);return;}
+    const v=ev.target.closest('[data-v]');if(v){bqDetalhe(v.dataset.v);return;}const x=ev.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;
+    if(k==='cp'){bqCopiar(b);return;}
+    if(k==='usar'){const i=provaSel().findIndex(s=>s.id===id);if(i>=0){provaSel().splice(i,1);save();sai();bqY();bqDetalhe(id);}else bqPoe(b,()=>{sai();bqY();bqDetalhe(id);});return;}
+    sai();if(k==='ed')bqEditar(b);else if(k==='var')bqVariar(b);else if(k==='mk')bqMascara(b,bqY);else if(k==='cm')nav('bqCmp',{id:b.fam||b.id});});
+  const u2=await bqCompor(b);if(u2){img.src=u2;img.onload=()=>{corpo.scrollTop=rola;};}else sc.innerHTML='<span class="muted">Imagem não está neste aparelho.</span>';};
+function bqPoe(e,depois){const poe=()=>{provaSel().push({id:e.id});save();depois&&depois();};
+  if(provaSel().some(x=>x.id===e.id))return;
+  if(provaSel().some(x=>bqGet(x.id).h===e.h))confirmBox('Uma questão igual a essa já está na prova.','Adicionar mesmo assim',poe);else poe();}
+
+// ----- montar prova: escolher e “minha prova” na mesma tela -----
+let BQAB=null;const BQY={bqM:0,bqP:0};
+function bqResumo(){const S=provaSel(),E=S.map(s=>bqGet(s.id)),ps=E.map(bqPct).filter(p=>p!=null);
+  const todos=[...new Set(bqAll().map(b=>b.desc).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})),tem={};
+  E.forEach(e=>{if(e.desc)tem[e.desc]=(tem[e.desc]||0)+1;});
+  return{n:S.length,media:ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):null,corr:ps.length,cob:todos.filter(d=>tem[d]),falta:todos.filter(d=>!tem[d]),tem,semD:E.filter(e=>!e.desc).length,
+    niv:['f','m','d'].map(k=>E.filter(e=>e.nivel===k).length)};}
+function bqResumoH(){const R=bqResumo();
+  return '<div class="bqRes"><div class="bqNum"><div><b>'+R.n+'</b><small>'+(R.n===1?'questão':'questões')+'</small></div><div><b>'+(R.media==null?'–':R.media+'%')+'</b><small>acerto esperado</small></div><div><b>'+R.cob.length+'<em>/'+(R.cob.length+R.falta.length)+'</em></b><small>descritores</small></div></div>'
+   +(R.media!=null&&R.corr<R.n?'<p class="muted tight">Acerto calculado com '+R.corr+' de '+R.n+' (as outras nunca foram corrigidas).</p>':'')
+   +(R.cob.length?'<p class="bqDl1"><small>Já cobertos</small>'+R.cob.map(d=>'<span><b>'+esc(d)+'</b>'+(R.tem[d]>1?' ×'+R.tem[d]:'')+'</span>').join('')+'</p>':'')
+   +(R.falta.length?'<p class="bqDl1 falta"><small>Faltam</small>'+R.falta.map(d=>'<button type="button" data-act="bqSoD" data-d="'+esc(d)+'">'+esc(d)+'</button>').join('')+'</p>':'')
+   +(R.niv.some(x=>x)?'<p class="muted tight">Nível: '+R.niv[0]+' fácil · '+R.niv[1]+' média · '+R.niv[2]+' difícil'+(R.n-R.niv[0]-R.niv[1]-R.niv[2]?' · '+(R.n-R.niv[0]-R.niv[1]-R.niv[2])+' sem nível':'')+'</p>':'')+'</div>';}
+function bqDockH(){const R=bqResumo();
+  return '<button type="button" class="bqDockT" data-act="bqCob" aria-expanded="false"><b>'+R.n+(R.n===1?' questão':' questões')+(R.media==null?'':' · '+R.media+'% esperado')+'</b><small>'+(R.n?(R.falta.length?'Faltam '+R.falta.slice(0,4).join(', ')+(R.falta.length>4?' e mais '+(R.falta.length-4):''):'Todos os descritores cobertos'):'Toque em Adicionar nas questões')+'</small></button>'
+   +'<button type="button" class="p" data-act="bqAba" data-id="bqP"'+(R.n?'':' disabled')+'>Ver prova'+ico('chevR',18)+'</button>';}
+function bqAddT(id){const i=provaSel().findIndex(x=>x.id===id);return i<0?ico('plus',18)+'Adicionar':ico('check',18)+'Nº '+(i+1)+' na prova';}
+function bqEscolha(b){const p=bqPct(b),u=bqUsos(b),na=provaSel().some(x=>x.id===b.id);
+  return '<div class="bqEs'+(na?' na':'')+'" data-card="'+b.id+'"><div class="bqI1"><b>'+esc(b.desc||'sem descritor')+'</b>'+bqGabH(b.key)+'</div>'
+    +'<button type="button" class="bqImgB" data-act="bqZoom" data-id="'+b.id+'"><img data-bq="'+b.id+'" width="'+(b.w||620)+'" height="'+(b.ih||300)+'" alt="Questão"></button>'
+    +bqBarP(p)+'<p class="bqDados">'+bqOrigemH(b)+'<span class="bqO">'+ico('usos',14)+'<span>'+(u?u+(u===1?' uso':' usos'):'nunca usada')+'</span></span>'+(bqNivel(b)?'<span class="bqO">'+ico('nivel',14)+'<span>'+bqNivel(b)+'</span></span>':'')+(bqSemNum(b)?'<span class="bqO">'+ico('alerta1',14)+'<span>confira o número</span></span>':'')+'</p>'
+    +'<button type="button" class="bqAdd2'+(na?' bqNa':'')+'" data-act="bqAdd" data-id="'+b.id+'" aria-pressed="'+na+'">'+bqAddT(b.id)+'</button></div>';}
+const bqCriarB=()=>'<button type="button" class="bqNovoB" data-act="bqCriarNa" aria-label="Criar questão e pôr na prova">'+bqPlus+'</button>';
+const bqSegH=aba=>'<div class="bqAbas"><button type="button"'+(aba==='bqM'?' class="on" aria-current="page"':'')+' data-act="bqAba" data-id="bqM">Escolher</button><button type="button"'+(aba==='bqP'?' class="on" aria-current="page"':'')+' data-act="bqAba" data-id="bqP">Minha prova · <span id="bqQt">'+provaSel().length+'</span></button></div>';
+vBqM=function(){bqSync();if(!bqAll().length)return bqTopoH('Montar prova')+'<div class="empty"><p>O banco está vazio. Guarde questões primeiro.</p></div><button class="btn bqPri" data-act="bqOpen">Abrir o banco de questões</button>';
+  return bqTopoH('Montar prova',bqCriarB(),bqBuscaH('m')+bqSegH('bqM'))+bqChipsH('m')+'<div class="bqCont"><span id="bqTot"></span></div><div id="bqL" class="bqLs"></div><div id="bqMais"></div><div class="bqEsp2"></div><div class="bqDock" id="bqDock">'+bqDockH()+'</div>';};
+vBqP=function(){bqSync();const S=provaSel();if(!DB.turmas.some(t=>t.id===PV.turma))PV.turma=DB.turmas[0]?DB.turmas[0].id:'';if(!PV.data)PV.data=todayStr();
+  let h=bqTopoH('Montar prova','',bqSegH('bqP'));
+  if(!S.length)return h+'<div class="empty"><p>Nenhuma questão na prova ainda.</p></div><button type="button" class="btn bqPri" data-act="bqAba" data-id="bqM">Escolher questões</button>';
+  h+=bqResumoH()+'<p class="muted tight">Toque numa questão para ver e ajustar. Arraste ≡ para mudar a ordem.</p><div class="bqMin">';
+  S.forEach((s,i)=>{const e=bqGet(s.id),k=bqKeyDe(s),ab=BQAB===s.id,n=e.doc?e.doc.n:e.alts?e.alts.length:(e.nopt===4?4:5);
+    h+='<div class="bqIt'+(ab?' ab':'')+'" data-id="'+s.id+'"><div class="bqItL"><button type="button" class="bqItB" data-act="bqAbre" data-id="'+s.id+'" aria-expanded="'+ab+'"><b class="bqN2">'+(i+1)+'</b><span class="bqTh2"><img data-bq="'+s.id+'" alt=""></span><span class="bqItT"><b>'+esc(e.desc||'sem descritor')+'</b><small>gabarito <strong>'+(k||'–')+'</strong> · '+(bqPct(e)==null?'sem correção':bqPct(e)+'%')+'</small><small>'+bqOrigemT(e)+(s.perm?' · embaralhada':'')+'</small></span></button><span class="bqPg" aria-label="Arrastar para mudar a ordem">'+ico('pega',22)+'</span></div>'
+     +(ab?'<div class="bqItA"><button type="button" class="bqImgB" data-act="bqZoomP" data-i="'+i+'"><img data-prova="'+i+'" alt="Questão '+(i+1)+'"></button><div class="bqLetras"><span>Letra correta</span>'+BQL.slice(0,n).split('').map((l,j)=>'<button type="button" data-act="bqLetraOk" data-i="'+i+'" data-l="'+j+'"'+(l===k?' class="on"':'')+'>'+l+'</button>').join('')+'</div>'
+       +'<div class="bqAct"><button type="button" data-act="bqSh" data-i="'+i+'">'+ico('swap',18)+'<span>Embaralhar</span></button><button type="button" data-act="bqVals" data-i="'+i+'">'+ico('pencil',18)+'<span>Trocar valores</span></button><button type="button" data-act="bqUp" data-i="'+i+'"'+(i?'':' disabled')+'><span class="bqUp">'+ico('chevD',18)+'</span><span>Subir</span></button><button type="button" data-act="bqDn" data-i="'+i+'"'+(i<S.length-1?'':' disabled')+'>'+ico('chevD',18)+'<span>Descer</span></button><button type="button" data-act="bqTira" data-i="'+i+'">'+ico('x',18)+'<span>Tirar da prova</span></button></div></div>':'')+'</div>';});
+  h+='</div><div class="bqAct bqGeral">'+(S.length>1?'<button type="button" data-act="bqMistura">'+ico('swap',18)+'<span>Embaralhar a ordem</span></button>':'')+'<button type="button" data-act="bqShTodas">'+ico('swap',18)+'<span>Embaralhar alternativas</span></button><button type="button" data-act="bqLimpar">'+ico('trash',18)+'<span>Esvaziar</span></button></div>';
+  return h+'<div class="bqEsp2"></div><div class="bqDock"><button type="button" class="s" data-act="bqAba" data-id="bqM">'+ico('plus',18)+'Mais questões</button><button type="button" class="p" data-act="bqFim">Finalizar'+ico('chevR',18)+'</button></div>';};
+bqBot=function(){document.querySelectorAll('#app .bqAdd2').forEach(el=>{const na=provaSel().some(x=>x.id===el.dataset.id);el.innerHTML=bqAddT(el.dataset.id);el.classList.toggle('bqNa',na);el.setAttribute('aria-pressed',na);el.closest('.bqEs').classList.toggle('na',na);});
+  const d=document.getElementById('bqDock');if(d)d.innerHTML=bqDockH();const q=document.getElementById('bqQt');if(q)q.textContent=provaSel().length;};
+
+function bqFinal(){if(!DB.turmas.length){infoBox('<p>Cadastre uma turma antes de criar a prova.</p>');return;}
+  const m=modal('<h2>Finalizar prova</h2><label>Nome da prova<input data-pv="nome" type="text" value="'+esc(PV.nome)+'" placeholder="Ex.: Simulado 1 - Prova A"></label><label>Turma<select data-pv="turma">'+DB.turmas.map(t=>'<option value="'+t.id+'"'+(PV.turma===t.id?' selected':'')+'>'+esc(t.nome)+'</option>').join('')+'</select></label><label>Data<input data-pv="data" type="date" value="'+esc(PV.data)+'"></label><label>Nome da escola<input data-pv="escola" type="text" value="'+esc(DB.escola||'')+'"></label><p class="muted tight">A prova entra em Avaliações com gabarito e descritores. Depois você imprime e gera os cartões.</p><div class="btns"><button class="btn2" data-x="no">Voltar</button><button class="btn bqPri" data-x="ok">Criar a prova</button></div>');
+  m.addEventListener('click',e=>{if(e.target===m){m.remove();return;}const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='no'){m.remove();return;}
+    if(!PV.nome.trim()){toast('Dê um nome à prova');m.querySelector('[data-pv="nome"]').focus();return;}m.remove();bqCriar();});}
+// novas ordens de alternativas para todas, sem mexer em provas já criadas
+async function bqShTodas(){const S=provaSel(),fora=[],wait=modal('<h2>Embaralhando…</h2>');let feitas=0;
+  try{for(let i=0;i<S.length;i++){const s=S[i],e=bqGet(s.id),u=await bqImg(e.id);let n=0;
+      if(u){if(e.doc)n=e.doc.n;else{const cv=await bqBase(e,u);if(!bqProblema(e,cv))n=e.alts.length;}}
+      const k0=BQL.indexOf(e.key);if(!n||!e.key||k0>=n){fora.push(i+1);continue;}
+      const ant=(s.perm||[...Array(n).keys()]).join('');let perm,t=0;
+      do{perm=[...Array(n).keys()];for(let k=n-1;k;k--){const j=Math.random()*(k+1)|0;[perm[k],perm[j]]=[perm[j],perm[k]];}}while(++t<60&&(perm.join('')===ant||perm.every((v,k)=>v===k)));
+      if(await bqCompor(e,i+1,perm)){s.perm=perm;feitas++;}else fora.push(i+1);}}
+  catch(err){console.error(err);}
+  wait.remove();save();bqY();
+  if(fora.length)infoBox('<p>'+feitas+(feitas===1?' questão embaralhada.':' questões embaralhadas.')+'</p><p>Mantive a ordem original na(s) questão(ões) '+fora.join(', ')+': abra cada uma e toque em “Embaralhar” para ver o motivo.</p>');else toast('Alternativas embaralhadas');}
+
+// arrastar para mudar a ordem, na própria lista
+document.addEventListener('pointerdown',ev=>{const g=ev.target.closest&&ev.target.closest('#app .bqPg');if(!g)return;ev.preventDefault();
+  const it=g.closest('.bqIt'),box=it.parentNode,id=ev.pointerId;let y=ev.clientY,y0=ev.clientY,raf=0,fim=false;it.classList.add('solta');
+  const passo=()=>{if(fim)return;const m=90,h=window.innerHeight;if(y<m)window.scrollBy(0,-Math.ceil((m-y)/6));else if(y>h-m-80)window.scrollBy(0,Math.ceil((y-(h-m-80))/6));
+    const ant=it.previousElementSibling,pos=it.nextElementSibling;
+    if(ant){const r=ant.getBoundingClientRect();if(y<r.top+r.height/2){box.insertBefore(it,ant);y0=y;}}
+    if(pos&&it.previousElementSibling===ant){const r=pos.getBoundingClientRect();if(y>r.top+r.height/2){box.insertBefore(pos,it);y0=y;}}
+    it.style.transform='translateY('+(y-y0)+'px)';raf=requestAnimationFrame(passo);};
+  const move=e=>{if(e.pointerId===id){e.preventDefault();y=e.clientY;}};
+  const solta=e=>{if(e.pointerId!==id)return;fim=true;cancelAnimationFrame(raf);document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',solta);document.removeEventListener('pointercancel',solta);
+    const M=new Map(provaSel().map(s=>[s.id,s]));DB.provaSel=[...box.querySelectorAll('.bqIt')].map(x=>M.get(x.dataset.id)).filter(Boolean);save();bqY();};
+  document.addEventListener('pointermove',move,{passive:false});document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);raf=requestAnimationFrame(passo);});
+
+Object.assign(GV,{bq:vBq,bqM:vBqM,bqP:vBqP});
+Object.assign(acts,{
+  bqCel2(el){if(window.bqSegurou&&Date.now()-window.bqSegurou<600){window.bqSegurou=0;return;}const id=el.dataset.id;
+    if(!BQS){bqDetalhe(id);return;}BQS.has(id)?BQS.delete(id):BQS.add(id);bqRepinta();},
+  bqSelIni(){BQS=new Set();bqRepinta();},bqSelFim(){BQS=null;bqRepinta();},
+  bqSelTodas(){const L=bqFiltrar(BQF).map(b=>b.id),todas=L.every(i=>BQS.has(i));BQS=new Set(todas?[]:L);bqRepinta();},
+  bqSelDel(){const L=[...BQS];if(!L.length)return;confirmBox('Excluir '+L.length+(L.length===1?' questão':' questões')+' do banco? As avaliações não mudam.','Excluir',async()=>{for(const id of L)await bqExcluir(id);BQS=null;bqY();toast('Excluído do banco');});},
+  bqSelUsar(){let n=0,rep=0;for(const id of BQS){const e=bqGet(id),S=provaSel();if(S.some(x=>x.id===id))continue;if(S.some(x=>bqGet(x.id).h===e.h)){rep++;continue;}S.push({id});n++;}
+    save();BQS=null;nav('bqP');toast(n+(n===1?' questão adicionada':' questões adicionadas')+(rep?' · '+rep+' repetida(s) ficou de fora':''));},
+  bqAdd(el){const e=bqGet(el.dataset.id);
+    if(provaSel().some(x=>x.id===e.id)){DB.provaSel=provaSel().filter(x=>x.id!==e.id);save();bqBot();return;}bqPoe(e,bqBot);},
+  bqAba(el){const k=el.dataset.id;if(view.name===k)return;BQY[view.name]=window.scrollY;view.name=k;render();window.scrollTo(0,BQY[k]||0);},
+  bqSoD(el){BQM.ds=[el.dataset.d];document.querySelectorAll('.modal').forEach(x=>x.remove());BQY.bqM=0;if(view.name==='bqM')bqY();else{view.name='bqM';render();window.scrollTo(0,0);}},
+  bqCob(){const m=modal('<h2>Resumo da prova</h2>'+bqResumoH()+'<div class="btns"><button class="btn" data-x="ok">Continuar escolhendo</button></div>');
+    m.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){acts.bqSoD(d);return;}if(e.target===m||e.target.closest('[data-x]'))m.remove();});},
+  bqAbre(el){BQAB=BQAB===el.dataset.id?null:el.dataset.id;bqY();},
+  bqCriarNa(){bqCriar_q({aoSalvar:n=>{bqPoe(n,bqY);bqY();}});},
+  bqFim(){bqFinal();},bqShTodas(){bqShTodas();}
+});
+const _bqNav=nav;nav=function(n){if(n!=='bq')BQS=null;if(n==='bqM'||n==='bqP'){BQY.bqM=0;BQY.bqP=0;BQAB=null;}return _bqNav.apply(this,arguments);};
+bqCard=b=>view.name==='bqM'?bqEscolha(b):bqCelula(b);
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyFont();applyTheme();load();
@@ -5405,13 +5762,14 @@ function gravaR(k,doc){const R=lerR();if(doc)R[k]={doc,t:Date.now()};else delete
 // ================= tela do criador =================
 let C=null;
 const TECLAS={
- '123':['7 8 9 + − ( )','4 5 6 × ÷ [ ]','1 2 3 = , . %','0 ° π $ ; : !','espaço ↵'],
- abc:['q w e r t y u i o p','a s d f g h j k l','⇧ z x c v b n m','espaço , . ↵'],
+ '123':['7 8 9 + − ( )','4 5 6 × ÷ x y','1 2 3 = , a b','0 . % ° π $ n','abc espaço ; : ↵'],
+ abc:['q w e r t y u i o p','a s d f g h j k l','⇧ z x c v b n m','123 espaço , . ↵'],
  Gregas:['α β γ δ ε ζ η θ','ι κ λ μ ν ξ ο π','ρ σ τ υ φ χ ψ ω','Α Β Γ Δ Ε Ζ Η Θ','Ι Κ Λ Μ Ν Ξ Ο Π','Ρ Σ Τ Υ Φ Χ Ψ Ω'],
  'Símbolos':['= ≠ ≈ < > ≤ ≥ ≡','± × ÷ · ∘ ∝ ∼ ∞','∈ ∉ ⊂ ⊃ ⊆ ⊄ ∪ ∩','∅ ∖ ∧ ∨ ¬ ∀ ∃ ∄','→ ← ↔ ↑ ↓ ⇒ ⇔ ↦','ℕ ℤ ℚ 𝕀 ℝ ℂ ∴ ∠','⊥ ∥ △ √ ′ ″ … °']};
 const GRUPOS={Estruturas:[['frac','Fração'],['sqrt','Raiz'],['nroot','Raiz n'],['pow','Potência'],['sub','Índice'],['log','Log'],['lim','Limite'],['integ','Integral'],['sum','Somatório'],['prod','Produtório'],['abs','Módulo'],['vec','Vetor']],
  Agrupar:[['par','Parênteses'],['col','Colchetes'],['cha','Chaves'],['sys2','Sistema 2'],['sys3','Sistema 3'],['mat','Matriz 2x2'],['det','Determinante'],['itv:[]','Fechado'],['itv:][','Aberto'],['itv:[[','Aberto à dir.'],['itv:]]','Aberto à esq.']]};
-const ABAS=['Texto','123','abc','Estruturas','Agrupar','Gregas','Símbolos','Figuras','Desenhar'];
+const ABAS=[['Texto','Texto','<b>Aa</b>'],['123','Números','<b>123</b>'],['Fórmulas','Fórmulas','<b>√x</b>'],['Símbolos','Símbolos','<b>π≤</b>'],['Figuras','Figuras','<b>△○</b>']];
+const PASSOS=['Enunciado','Alternativas','Revisar'];
 const raiz=f=>f?C.doc.alts[f-1]:C.doc.stem;
 function caminho(seq,alvo,p){if(seq===alvo)return p;for(let i=0;i<seq.length;i++){const o=seq[i];if(isS(o)||o.t==='fig')continue;for(let k=0;k<o.s.length;k++){const r=caminho(o.s[k],alvo,p.concat([[i,k]]));if(r)return r;}}return null;}
 function segue(seq,p){for(const[i,k]of p){const o=seq[i];if(!o||isS(o)||!o.s)return null;seq=o.s[k];}return seq;}
@@ -5452,14 +5810,14 @@ function digitou(ta){const r=C.run;if(!r||r.seq!==C.seq){campo();return;}guarda(
 
 function desenhaCampo(cv,f){const s=raiz(f),wrap=cv.parentNode,W=Math.max(120,wrap.clientWidth),sz=18,dpr=Math.min(3,window.devicePixelRatio||1),ativo=C.f===f;
   const E={hits:[],figs:[],ativa:ativo?C.seq:null,sel:ativo?C.sel:null};
-  const box=seqBox(s,sz,E,W-16,0),vazio=!s.length&&!ativo,H=Math.ceil(Math.max(box.a+box.d+16,f?40:76));
+  const box=seqBox(s,sz,E,W-16,0),vazio=!s.length&&!ativo,H=Math.ceil(Math.max(box.a+box.d+16,f?40:132));
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#fff';g.fillRect(0,0,W,H);
   if(vazio){g.fillStyle='#8a94a6';g.font='16px '+FONTE;g.fillText(f?'Alternativa '+LET[f-1].toUpperCase():'Toque aqui e escreva o enunciado',8,26);}
   g.fillStyle='#000';g.strokeStyle='#000';if(!vazio)box.draw(g,8,8+box.a,E);else reg(E,s,8,8,W-16,H-16,0,[{y0:0,y1:H,base:8+box.a,a:box.a,d:box.d,st:[[0,8]]}]);
   if(ativo){const h=E.hits.filter(h=>h.seq===C.seq).pop();if(h&&C.seq.length){for(const ln of h.linhas){const st=ln.st.find(x=>x[0]===C.i);if(st){g.fillStyle='#2563eb';g.fillRect(st[1]-1,ln.base-sz*.82,2.5,sz*1.08);C.cy=ln.base;break;}}}
     else if(h){g.fillStyle='#2563eb';g.fillRect(h.x+(s===C.seq?2:h.w/2),h.y+2,2.5,sz*.95);}}
   cv._E=E;}
-function pinta(rolar){if(!C)return;C.el.querySelectorAll('canvas[data-cf]').forEach(cv=>{const f=+cv.dataset.cf;cv.closest('.crCampo').classList.toggle('on',C.f===f);desenhaCampo(cv,f);});
+function pinta(rolar){if(!C)return;if(C.passo<2&&C.passo!==(C.f?1:0)){C.passo=C.f?1:0;campos();painel();return;}estrutBt();C.el.querySelectorAll('canvas[data-cf]').forEach(cv=>{const f=+cv.dataset.cf;cv.closest('.crCampo').classList.toggle('on',C.f===f);desenhaCampo(cv,f);});
   C.el.querySelectorAll('[data-gab]').forEach(b=>b.classList.toggle('on',C.doc.key===b.dataset.gab));
   if(rolar){const c=C.el.querySelector('.crCampo.on');if(c)c.scrollIntoView({block:'nearest'});}}
 function toca(cv,ev){const f=+cv.dataset.cf,r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,E=cv._E;
@@ -5473,13 +5831,19 @@ function icone(t){const cv=document.createElement('canvas'),dpr=2;let o;if(t.sta
   const E={hits:[],figs:[]},b=seqBox([o],15,E,0,0),W=Math.ceil(b.w+4),H=Math.ceil(b.a+b.d+4);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=Math.min(W,58)+'px';cv.style.height=(H*Math.min(1,58/W))+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);
   const cor=getComputedStyle(C.el).color;g.fillStyle=cor;g.strokeStyle=cor;b.draw(g,2,2+b.a,E);return cv.toDataURL();}
 function miniFig(k){const cv=document.createElement('canvas'),f=figNova(k);f.nom=false;f.med=false;f.rt=false;cv.width=160;cv.height=Math.round(figAlt(f)*.4);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);figDraw(g,f,0,0,160);return cv.toDataURL();}
-function painel(){const P=C.el.querySelector('.crPainel');P.classList.toggle('fechado',C.painel===false);
-  P.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===C.aba));
-  const K=P.querySelector('.crTeclas');K.className='crTeclas'+(C.aba==='Texto'?' txt':'');
+function painel(){const P=C.el.querySelector('.crPainel'),aba=C.aba==='abc'?'123':C.aba;P.classList.toggle('fechado',C.painel===false);P.classList.toggle('txt',C.aba==='Texto');P.hidden=C.passo===2;
+  P.querySelectorAll('.crAbas [data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===aba));
+  const K=P.querySelector('.crTeclas');K.scrollTop=0;
+  const botao=([t,n])=>'<button type="button" data-est="'+t+'"><img alt="" src="'+icone(t)+'"><small>'+n+'</small></button>';
+  const teclado=nome=>TECLAS[nome].map(l=>'<div class="crLin">'+l.split(' ').map(k=>k==='abc'||k==='123'?'<button type="button" class="troca" data-aba="'+k+'">'+k+'</button>':'<button type="button" data-k="'+k+'"'+(k==='espaço'?' class="esp"':'')+'>'+(C.shift&&nome==='abc'&&k.length===1?k.toUpperCase():k)+'</button>').join('')+'</div>').join('');
   if(C.aba==='Texto'){K.innerHTML='<textarea id="crTxt" rows="3" placeholder="Escreva aqui com o teclado do aparelho" autocapitalize="sentences"></textarea>';const t=K.firstChild;t.addEventListener('input',()=>digitou(t));campo();}
-  else if(GRUPOS[C.aba])K.innerHTML='<div class="crEst">'+GRUPOS[C.aba].map(([t,n])=>'<button type="button" data-est="'+t+'"><img alt="" src="'+icone(t)+'"><small>'+n+'</small></button>').join('')+'</div>';
-  else if(C.aba==='Figuras')K.innerHTML='<div class="crEst">'+Object.entries(FIGS).filter(([k])=>k!=='lin').map(([k,n])=>'<button type="button" data-fig="'+k+'"><img class="fg" alt="" src="'+miniFig(k)+'"><small>'+n+'</small></button>').join('')+'</div>';
-  else K.innerHTML=TECLAS[C.aba].map(l=>'<div class="crLin">'+l.split(' ').map(k=>'<button type="button" data-k="'+k+'"'+(k==='espaço'?' class="esp"':'')+'>'+(C.shift&&C.aba==='abc'&&k.length===1?k.toUpperCase():k)+'</button>').join('')+'</div>').join('');}
+  else if(C.aba==='Fórmulas')K.innerHTML=Object.entries(GRUPOS).map(([g,L])=>'<p class="crSub">'+g+'</p><div class="crEst">'+L.map(botao).join('')+'</div>').join('');
+  else if(C.aba==='Figuras')K.innerHTML='<div class="crEst"><button type="button" data-aba="Desenhar">'+ico('pencil',26)+'<small>Desenhar</small></button>'+Object.entries(FIGS).filter(([k])=>k!=='lin').map(([k,n])=>'<button type="button" data-fig="'+k+'"><img class="fg" alt="" src="'+miniFig(k)+'"><small>'+n+'</small></button>').join('')+'</div>';
+  else if(C.aba==='Símbolos')K.innerHTML=teclado('Símbolos')+'<p class="crSub">Letras gregas</p>'+teclado('Gregas');
+  else K.innerHTML=teclado(C.aba);
+  estrutBt();}
+// o botão de apagar estrutura só aparece quando o cursor está dentro de uma
+function estrutBt(){const b=C.el.querySelector('[data-f="apest"]');if(b)b.hidden=!(pai()||C.sel);}
 
 // ----- editor de figura -----
 function editaFig(o,nova){const f=o.f,antes=JSON.stringify(f);
@@ -5538,20 +5902,33 @@ function desenhar(){const m=document.createElement('div');m.className='crFig';
 // ----- abrir, salvar, fechar -----
 function ajusta(){if(!C)return;const v=window.visualViewport;C.el.style.height=(v?v.height:innerHeight)+'px';C.el.style.top=(v?v.offsetTop:0)+'px';}
 function fecha(){salvaR();const v=window.visualViewport;if(v){v.removeEventListener('resize',ajusta);v.removeEventListener('scroll',ajusta);}window.removeEventListener('resize',redes);document.removeEventListener('visibilitychange',salvaR);window.removeEventListener('pagehide',salvaR);C.el.remove();C=null;document.documentElement.classList.remove('crAberto');}
-function redes(){ajusta();pinta();}
-function campos(){const B=C.el.querySelector('.crCorpo');
-  B.innerHTML='<p class="crRot">Enunciado</p><div class="crCampo"><div><canvas data-cf="0"></canvas></div></div><div class="crRot crLinha"><span>Alternativas · toque na letra certa</span><div class="seg">'+[4,5].map(n=>'<button type="button" data-n="'+n+'"'+(C.doc.n===n?' class="on"':'')+'>'+(n===4?'A–D':'A–E')+'</button>').join('')+'</div></div>'
-   +LET.slice(0,C.doc.n).split('').map((l,i)=>'<div class="crAlt"><button type="button" data-gab="'+l.toUpperCase()+'" aria-label="Gabarito '+l.toUpperCase()+'">'+l.toUpperCase()+'</button><div class="crCampo"><div><canvas data-cf="'+(i+1)+'"></canvas></div></div></div>').join('')
-   +'<div class="crMeta"><label>Descritor<input data-md="desc" list="bqDl" autocapitalize="characters" value="'+esc(C.doc.desc)+'"></label><label>Nível<select data-md="nivel">'+[['','–'],['f','Fácil'],['m','Média'],['d','Difícil']].map(o=>'<option value="'+o[0]+'"'+(C.doc.nivel===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></div>'+bqOptDesc()
-   +'<div class="crBts"><button type="button" data-cx="ver">Ver como fica</button><button type="button" data-cx="zera">'+(C.id?'Desfazer alterações':'Começar do zero')+'</button></div>';
-  pinta();}
+function redes(){ajusta();refEnun();pinta();}
+function campos(){const B=C.el.querySelector('.crCorpo'),L=LET.slice(0,C.doc.n).split('');let h='';
+  if(C.passo===0)h='<p class="crRot">Enunciado</p><div class="crCampo crGrande"><div><canvas data-cf="0"></canvas></div></div><p class="crDica">Toque dentro da caixa para escolher onde escrever. Figuras e desenhos entram aqui também.</p>';
+  else if(C.passo===1)h='<button type="button" class="crRef" data-passo="0"><span><canvas data-ref></canvas></span><b>Editar</b></button><div class="crRot crLinha"><span>Toque na letra certa</span><div class="seg">'+[4,5].map(n=>'<button type="button" data-n="'+n+'"'+(C.doc.n===n?' class="on"':'')+'>'+(n===4?'A–D':'A–E')+'</button>').join('')+'</div></div>'
+     +L.map((l,i)=>'<div class="crAlt"><button type="button" data-gab="'+l.toUpperCase()+'" aria-label="Gabarito '+l.toUpperCase()+'">'+l.toUpperCase()+'</button><div class="crCampo"><div><canvas data-cf="'+(i+1)+'"></canvas></div></div></div>').join('');
+  else{const F=faltas(C.doc);
+    h='<p class="crRot">Como sai na prova</p><button type="button" class="crFolha" data-cx="ver"><img alt="Prévia da questão" src="'+renderQ(C.doc,{n:1}).toDataURL('image/jpeg',.92)+'"></button>'
+     +'<div class="bqFicha"><div class="bqF">'+ico('chave',18)+'<span><small>Gabarito</small><span class="bqLts">'+L.map(l=>'<button type="button" data-gab="'+l.toUpperCase()+'">'+l.toUpperCase()+'</button>').join('')+'</span></span></div>'
+     +'<div class="crMeta"><label>Descritor<input data-md="desc" list="bqDl" autocapitalize="characters" placeholder="Ex.: D7" value="'+esc(C.doc.desc)+'"></label><label>Nível<select data-md="nivel">'+[['','–'],['f','Fácil'],['m','Média'],['d','Difícil']].map(o=>'<option value="'+o[0]+'"'+(C.doc.nivel===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></div></div>'+bqOptDesc()
+     +(F.length?'<div class="crFalta">'+ico('alerta1',18)+'<div><b>Falta para salvar</b>'+F.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></div>':'<p class="crPronta">'+ico('check',18)+'<span>Pronta para salvar.</span></p>')
+     +'<button type="button" class="crZera" data-cx="zera">'+(C.id?'Desfazer alterações':'Começar do zero')+'</button>';}
+  B.innerHTML=h;
+  C.el.querySelectorAll('.crPassos button').forEach((b,i)=>{b.classList.toggle('on',i===C.passo);b.classList.toggle('feito',i<2&&passoOk(i));b.querySelector('i').innerHTML=i<2&&passoOk(i)&&i!==C.passo?ico('check',14):i+1;});
+  C.el.querySelector('.crRodape').innerHTML=(C.passo?'<button type="button" data-passo="'+(C.passo-1)+'">'+ico('chevL',18)+'Voltar</button>':'')+(C.passo<2?'<button type="button" class="pri" data-passo="'+(C.passo+1)+'">Continuar'+ico('chevR',18)+'</button>':'<button type="button" class="pri" data-cx="salvar">'+ico('check',18)+'Salvar questão</button>');
+  refEnun();pinta();}
+function passoOk(i){const d=C.doc,ok=s=>!vazioSeq(s)&&!temVazio(s);return i===0?ok(d.stem):i===1?d.alts.slice(0,d.n).every(ok)&&!!d.key&&LET.toUpperCase().indexOf(d.key)<d.n:!faltas(d).length;}
+function refEnun(){const cv=C.el.querySelector('canvas[data-ref]');if(!cv)return;const W=Math.max(120,cv.parentNode.clientWidth),sz=14,dpr=Math.min(3,window.devicePixelRatio||1),vazio=vazioSeq(C.doc.stem),b=seqBox(C.doc.stem,sz,null,W-8,0),H=vazio?26:Math.ceil(b.a+b.d+8);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';g.strokeStyle='#000';if(vazio){g.fillStyle='#8a94a6';g.font=sz+'px '+FONTE;g.fillText('Enunciado ainda vazio',4,17);}else b.draw(g,4,4+b.a,null);}
+function vaiPasso(p){if(p===C.passo)return;C.passo=p;const tx=C.el.querySelector('#crTxt');if(tx)tx.blur();if(p<2){const f=p?1:0;foco(f,raiz(f),raiz(f).length);}campos();painel();C.el.querySelector('.crCorpo').scrollTop=0;campo();}
+
 function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||null,e=id?bqGet(id):null;
   const chave=id||(base?'var:'+base.id:'novo'),R=lerR()[chave],orig=e&&e.doc?e.doc:base&&base.doc?base.doc:null;
   const doc=R?R.doc:orig?JSON.parse(JSON.stringify(orig)):docNovo();if(!R&&e){doc.desc=e.desc||'';doc.key=e.key||'';doc.nivel=e.nivel||'';}
   const el=document.createElement('div');el.className='crTela';
-  el.innerHTML='<div class="crTopo"><button type="button" data-cx="sair">Fechar</button><b>'+(id?'Editar questão':base?'Nova variação':'Criar questão')+'</b><button type="button" class="pri" data-cx="salvar">Salvar</button></div><div class="crCorpo"></div><div class="crPainel"><div class="crFer"><button type="button" data-f="esq" aria-label="Cursor para a esquerda">◂</button><button type="button" data-f="dir" aria-label="Cursor para a direita">▸</button><button type="button" data-f="prox" class="larga">Próxima caixinha</button><button type="button" data-f="apaga" aria-label="Apagar">⌫</button><button type="button" data-f="desf">Desfazer</button><button type="button" data-f="apest">Apagar estrutura</button><button type="button" data-f="fecha">Ocultar</button></div><div class="crAbas">'+ABAS.map(a=>'<button type="button" data-aba="'+a+'">'+a+'</button>').join('')+'</div><div class="crTeclas"></div></div>';
+  el.innerHTML='<div class="crTopo"><button type="button" data-cx="sair">Fechar</button><b>'+(id?'Editar questão':base?'Nova variação':'Criar questão')+'</b><button type="button" class="pri" data-cx="salvar">Salvar</button></div><div class="crPassos">'+PASSOS.map((p,i)=>'<button type="button" data-passo="'+i+'"><i>'+(i+1)+'</i><span>'+p+'</span></button>').join('')+'</div><div class="crCorpo"></div><div class="crPainel"><div class="crFer"><button type="button" data-f="esq" aria-label="Cursor para a esquerda">◂</button><button type="button" data-f="dir" aria-label="Cursor para a direita">▸</button><button type="button" data-f="apaga" aria-label="Apagar">⌫</button><button type="button" data-f="desf" aria-label="Desfazer">'+ico('undo',17)+'</button><button type="button" data-f="apest" hidden>Apagar estrutura</button><button type="button" data-f="prox" class="larga" aria-label="Próxima caixinha">Próxima '+ico('chevR',16)+'</button><button type="button" data-f="fecha" aria-label="Ocultar teclado">'+ico('chevD',17)+'</button></div><div class="crBaixo"><div class="crAbas">'+ABAS.map(a=>'<button type="button" data-aba="'+a[0]+'">'+a[2]+'<small>'+a[1]+'</small></button>').join('')+'</div><div class="crTeclas"></div></div><button type="button" class="crAbrir" data-f="abre">'+ico('pencil',16)+'Abrir teclado</button></div><div class="crRodape"></div>';
   document.body.appendChild(el);document.documentElement.classList.add('crAberto');
-  C={el,id,base,chave,doc,f:0,seq:null,i:0,sel:null,hist:[],ult:'',ultT:0,aba:'Texto',painel:true,sujo:false,naProva:op.naProva,aoSalvar:op.aoSalvar};C.seq=doc.stem;C.i=doc.stem.length;
+  C={el,id,base,chave,doc,f:0,seq:null,i:0,sel:null,hist:[],ult:'',ultT:0,aba:'Texto',passo:0,painel:true,sujo:false,naProva:op.naProva,aoSalvar:op.aoSalvar};C.seq=doc.stem;C.i=doc.stem.length;
   ajusta();const v=window.visualViewport;if(v){v.addEventListener('resize',ajusta);v.addEventListener('scroll',ajusta);}window.addEventListener('resize',redes);document.addEventListener('visibilitychange',salvaR);window.addEventListener('pagehide',salvaR);
   campos();painel();if(R)toast('Rascunho recuperado');
   // os botões não tiram o foco do campo de texto, para o teclado não fechar
@@ -5560,9 +5937,10 @@ function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||nul
     if(t.tagName==='CANVAS'&&t.dataset.cf!=null){toca(t,ev);return;}
     if(q('.crFig'))return;
     if((x=q('.crCampo'))){const cv=x.querySelector('canvas');toca(cv,ev);return;}
-    if((x=q('[data-gab]'))){guarda('gab');C.doc.key=x.dataset.gab;mudou(true);return;}
+    if((x=q('[data-passo]'))){vaiPasso(+x.dataset.passo);return;}
+    if((x=q('[data-gab]'))){guarda('gab');C.doc.key=x.dataset.gab;mudou(true);campos();return;}
     if((x=q('[data-n]'))){guarda('n');C.doc.n=+x.dataset.n;if(C.f>C.doc.n)foco(0,C.doc.stem,C.doc.stem.length);if(C.doc.key==='E'&&C.doc.n===4)C.doc.key='';C.sujo=true;salvaR();campos();campo();return;}
-    if((x=q('[data-f]'))){const a=x.dataset.f;if(a==='esq')anda(-1);else if(a==='dir')anda(1);else if(a==='prox')proxima();else if(a==='apaga')apaga();else if(a==='desf')desfaz();else if(a==='apest')apagaEst();else{C.painel=false;const tx=el.querySelector('#crTxt');if(tx)tx.blur();painel();}return;}
+    if((x=q('[data-f]'))){const a=x.dataset.f;if(a==='esq')anda(-1);else if(a==='dir')anda(1);else if(a==='prox')proxima();else if(a==='apaga')apaga();else if(a==='desf')desfaz();else if(a==='apest')apagaEst();else if(a==='abre'){C.painel=true;painel();}else{C.painel=false;const tx=el.querySelector('#crTxt');if(tx)tx.blur();painel();}return;}
     if((x=q('[data-aba]'))){const a=x.dataset.aba;if(C.painel===false)C.painel=true;if(a==='Desenhar'){const tx=el.querySelector('#crTxt');if(tx)tx.blur();desenhar();painel();return;}C.aba=a;painel();if(a==='Texto'){const tx=el.querySelector('#crTxt');tx.focus({preventScroll:true});campo();}return;}
     if((x=q('[data-est]'))){estrutura(x.dataset.est);return;}
     if((x=q('[data-fig]'))){editaFig({t:'fig',f:figNova(x.dataset.fig)},true);return;}
@@ -5573,7 +5951,9 @@ function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||nul
       else if(a==='ver'){bqAmplia(renderQ(C.doc,{n:1}).toDataURL('image/jpeg',.92),'Como fica na prova');}
       else if(a==='zera')confirmBox(C.id?'Voltar para a questão como estava salva?':'Apagar o que está sendo criado e começar do zero?',C.id?'Voltar':'Apagar',()=>{const op={id:C.id,base:C.base,naProva:C.naProva,aoSalvar:C.aoSalvar},k=C.chave;C.sujo=false;fecha();gravaR(k,null);abrir(op);});}});
   el.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.md;if(!k||!C)return;C.doc[k]=ev.target.value;C.sujo=true;salvaR();});
-  el.addEventListener('focusin',ev=>{if(ev.target.dataset&&ev.target.dataset.md){C.painel=false;painel();}});
+  // com o teclado do aparelho aberto, o rodapé sai da frente
+  el.addEventListener('focusin',ev=>{if(ev.target.id==='crTxt')el.classList.add('crDigitando');});el.addEventListener('focusout',ev=>{if(ev.target.id==='crTxt')setTimeout(()=>{if(C&&document.activeElement.id!=='crTxt')el.classList.remove('crDigitando');},120);});
+  
 }
 async function salvar(){if(C.salvando)return;const F=faltas(C.doc);if(F.length){infoBox('<p><b>Ainda não dá para salvar.</b></p>'+F.map(t=>'<p>'+esc(t)+'</p>').join(''));return;}
   const c=C,d=JSON.parse(JSON.stringify(c.doc));d.desc=normDesc(d.desc);
