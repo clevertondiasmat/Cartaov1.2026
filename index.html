@@ -1094,6 +1094,31 @@ html body .bqQ .bqAcs button{flex:1 1 0;min-width:0;display:flex;flex-direction:
 .pvGab table{border-collapse:collapse;width:100%}
 .pvGab td,.pvGab th{border:1px solid #000;padding:1.2mm 3mm;text-align:left;font-size:10pt}
 }
+/* v60: banco com topo azul e abas */
+.bqTopo{margin:-.8rem -.85rem .9rem;padding:.9rem .85rem 1rem;border-radius:0 0 26px 26px;background:linear-gradient(150deg,#0a2a52,#17498f);color:#fff}
+.bqTopoL{display:flex;align-items:center;gap:.6rem}
+html body #app .bqTopo h1{flex:1;min-width:0;margin:0!important;color:#fff!important;font-size:1.3rem;line-height:1.2;text-align:left;background:none!important;-webkit-text-fill-color:#fff}
+html body #app .bqTopo button.back,html body #app .bqTopo .bqNovoB{flex:none;display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;min-height:0;min-width:0;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
+html body .bqTopo .ico{color:#fff!important;margin:0!important}
+.bqProc{display:flex;align-items:center;margin-top:.85rem;border-radius:14px;background:rgba(255,255,255,.16)}
+html body #app .bqProc #bqBusca{flex:1;min-width:0;margin:0!important;padding-left:1rem!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff!important;min-height:2.8rem}
+.bqProc #bqBusca::placeholder{color:rgba(255,255,255,.75)}
+html body #app .bqProc button{flex:none;display:flex;align-items:center;gap:.25rem;margin:0;border:0;background:none;box-shadow:none;color:#fff;min-width:2.8rem;min-height:2.8rem;justify-content:center}
+.bqProc button b{background:#fff;color:#0a2a52;border-radius:99px;min-width:1.2rem;line-height:1.2rem;font-size:.72rem}
+.bqAbas{display:flex;gap:.25rem;margin-top:.7rem;padding:.25rem;border-radius:14px;background:rgba(0,0,0,.22)}
+html body #app .bqAbas button{flex:1;margin:0;min-height:2.4rem;border:0;border-radius:11px;background:none;box-shadow:none;color:#fff;font:700 .9rem sans-serif}
+html body #app .bqAbas button.on{background:#fff;color:#0a2a52}
+@media screen and (prefers-color-scheme:dark){.bqTopo{background:linear-gradient(150deg,#0e2344,#163a6e)}}
+.bqRod{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}
+.bqRodT{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .7rem;font-size:.85rem}
+.bqRodT b{font-size:1.1rem}
+.bqRodT i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.3rem}
+html body #app button.bqMenuB{flex:none;display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;min-height:0;margin:0;padding:0;border:1.5px solid var(--ln);border-radius:50%;background:var(--card);color:var(--fg);box-shadow:none}
+.bqOrig{display:flex;align-items:center;gap:.45rem;margin:.35rem 0 0;font-size:.78rem}
+.bqOrig>span:last-child:not(.bqCap){opacity:.7;min-width:0;line-height:1.3}
+html body .bqCard.bqN .bqAddB{margin-top:.6rem!important}
+html body .bqFolha{display:flex!important;align-items:center;justify-content:center;gap:.5rem;width:100%;box-sizing:border-box;margin:0 0 .5rem!important}
+html body #app .bqHero2{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin:0 0 .6rem}
 
 html[data-graf]{--t0:#16181d;--t1:#20232a;--t2:#30343e;--t3:#2b2f38;--t4:#232833}
 </style></head><body>
@@ -1489,7 +1514,7 @@ function bannerBackup(){
     if(days===null)h+='<div class="alert">'+ico('alert')+'<span>Você ainda não fez backup.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';
     else if(days>=(DB.bkDias||7))h+='<div class="alert">'+ico('alert')+'<span>Último backup há '+days+' dias. Faça outro.</span><button class="sm" data-act="bkShare">Salvar agora</button></div>';}
   return h;}
-function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'gestao',turma:'gestao',gen:'mais',mais:'mais',bq:'mais',bqP:'mais',bqCmp:'mais',bqCmpP:'mais',bqLc:'mais',dados:'mais',anPr:'analises',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gNA:'gestao',cmp:'analises',gU:'gestao',gEd:'gestao',avisos:'avisos',gA:'gestao',gB:'gestao',gAu:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao',gTs:'gestao',gPx:'gestao',anQ:'analises',gAn:'gestao',gMapa:'gestao'}[name]||'inicio';}
+function tabOf(name){return {home:'inicio',avaliacoes:'avaliacoes',aval:'avaliacoes',avalForm:'avaliacoes',cap:'avaliacoes',sum:'avaliacoes',an:'analises',anT:'analises',anPick:'analises',anAluno:'analises',turmas:'gestao',turma:'gestao',gen:'mais',mais:'mais',bq:'mais',bqM:'mais',bqP:'mais',bqCmp:'mais',bqCmpP:'mais',bqLc:'mais',dados:'mais',anPr:'analises',g:'gestao',gT:'gestao',gC:'gestao',gAl:'gestao',gH:'gestao',gS:'gestao',gCh:'gestao',gF:'gestao',gN:'gestao',gNA:'gestao',cmp:'analises',gU:'gestao',gEd:'gestao',avisos:'avisos',gA:'gestao',gB:'gestao',gAu:'gestao',gP:'gestao',gPd:'gestao',gCal:'gestao',gTs:'gestao',gPx:'gestao',anQ:'analises',gAn:'gestao',gMapa:'gestao'}[name]||'inicio';}
 function tabbarHtml(){
   const cur=tabOf(view.name);
   return '<nav class="tabbar" aria-label="Abas principais">'
@@ -1507,7 +1532,7 @@ function vHome(){
   h+='<p class="secH">Para corrigir</p><section>';
   if(!pend.length)h+='<p class="muted">'+(DB.avaliacoes.length?'Nenhuma correção pendente. Tudo corrigido.':'Nenhuma avaliação ainda. Cadastre uma turma e depois a avaliação.')+'</p>';
   for(const a of pend)h+=avalRow(a);
-  h+='</section><button class="btn" data-act="newAval">'+ico('plus')+'Nova avaliação</button><button class="btn2" data-act="gen">'+ico('printer')+'Gerar cartões para imprimir</button><button class="bqHero" data-act="bqOpen">'+ico('book',28)+'<span><b>Banco de questões</b><small>'+((DB.banco||[]).length||'Nenhuma')+' '+((DB.banco||[]).length>1?'questões':'questão')+' · montar prova e comparar</small></span>'+ico('chevR',20)+'</button>';
+  h+='</section><button class="btn" data-act="newAval">'+ico('plus')+'Nova avaliação</button><button class="btn2" data-act="gen">'+ico('printer')+'Gerar cartões para imprimir</button><button class="bqHero" data-act="bqOpen">'+ico('book',28)+'<span><b>Banco de questões</b><small>'+((DB.banco||[]).length||'Nenhuma')+' '+((DB.banco||[]).length>1?'questões':'questão')+((DB.banco||[]).length===1?' guardada':' guardadas')+'</small></span>'+ico('chevR',20)+'</button><button class="btn2 bqHero2" data-act="bqMontar">'+ico('file',20)+'Montar prova</button>';
   let ok=0,tot=0,alunos=0;
   for(const t of DB.turmas)alunos+=t.alunos.length;
   for(const a of DB.avaliacoes)for(const id in (a.res||{})){const r=a.res[id];if(r.st==='ok'){const sc=score(a,r);ok+=sc.ok;tot+=sc.tot;}}
@@ -1556,13 +1581,14 @@ function vMais(){
    +'<p class="secH">Ferramentas</p><section>'
    +'<div class="item" data-act="gen"><span class="leadIco">'+ico('printer')+'</span><div style="flex:1"><b>Gerar cartões-resposta</b><div class="muted">de 1 a 60 questões</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
    +'<div class="item" data-act="dadosAbrir"><span class="leadIco">'+ico('backup')+'</span><div style="flex:1"><b>Dados e backup</b><div class="muted">último backup, cópias e tempo de abertura</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
-   +'<div class="item" data-act="bqOpen"><span class="leadIco">'+ico('book')+'</span><div style="flex:1"><b>Banco de questões</b><div class="muted">guardar questões e montar prova</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
+   +'<div class="item" data-act="bqOpen"><span class="leadIco">'+ico('book')+'</span><div style="flex:1"><b>Banco de questões</b><div class="muted">guardar, buscar e comparar</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
+   +'<div class="item" data-act="bqMontar"><span class="leadIco">'+ico('file')+'</span><div style="flex:1"><b>Montar prova</b><div class="muted">escolher questões do banco</div></div><span class="chev">'+ico('chevR',20)+'</span></div>'
    +'<div class="item" data-act="openAn"><span class="leadIco">'+ico('chart')+'</span><div style="flex:1"><b>Análises</b><div class="muted">turmas, alunos, descritores, evolução</div></div><span class="chev">'+ico('chevR',20)+'</span></div></section>'
    +'<p class="secH">Backup dos dados</p><section><p class="muted">'+(DB.lastBackup?'Último backup: '+new Date(DB.lastBackup).toLocaleDateString('pt-BR'):'Nenhum backup feito')+'. Guarde o arquivo no iCloud, no WhatsApp ou nas Notas.</p>'
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Banco novo · 30/12 (v59)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Banco · 30/12 (v60)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -4288,7 +4314,7 @@ acts.ondTab=function(el){view.ondTab=el.dataset.id;render();};
 
 // ---- v53: banco de questões, montar prova, prints por descritor ----
 let BQDB=null,BQ_PRONTO=false,bqProm=null,bqObs=null,PDFMETA={};
-const BQC={},BQF={t:'',avs:[],ds:[],p:'',u:''},BQA={t:'',avs:[],ds:[],todas:false},BQL='ABCDE';
+const BQC={},BQF={t:'',avs:[],ds:[],p:'',u:'',o:'',n:''},BQM={t:'',avs:[],ds:[],p:'',u:'',o:'',n:''},BQA={t:'',avs:[],ds:[],todas:false},BQL='ABCDE';
 function bqdb(){return BQDB||(BQDB=new Promise((ok,no)=>{const r=indexedDB.open('cartao_banco',1);r.onupgradeneeded=()=>r.result.createObjectStore('q');r.onsuccess=()=>ok(r.result);r.onerror=()=>{BQDB=null;no(r.error);};}));}
 async function bqdbDo(modo,fn){const db=await bqdb();return new Promise((ok,no)=>{const t=db.transaction('q',modo),r=fn(t.objectStore('q'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error);});}
 const bqAll=()=>Array.isArray(DB.banco)?DB.banco:(DB.banco=[]);
@@ -4520,7 +4546,7 @@ async function bqDePdf(file){const wait=modal('<h2>Lendo a prova…</h2><p class
     save();m.remove();render();toast(n+' guardada(s)'+(dup?' · '+dup+' repetida(s)':''));});}
 document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.bqpdf){const f=i.files&&i.files[0];i.value='';if(f)bqDePdf(f);}
   if(i&&i.dataset&&i.dataset.bqf){BQF[i.dataset.bqf]=i.value;bqLista(true);}});
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='bqBusca'){if(t.dataset.q==='a'){BQA.t=t.value;bqLcLista();}else{BQF.t=t.value;bqLista(true);}}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='bqBusca'){bqF(t.dataset.q).t=t.value;if(t.dataset.q==='a')bqLcLista();else bqLista(true);}});
 
 // ----- telas do banco -----
 const bqAvKey=b=>b.avId||(DB.avaliacoes.find(a=>a.nome===b.avNome)||{}).id||('n:'+b.avNome);
@@ -4528,45 +4554,64 @@ function bqAvsMapa(){const M=new Map();bqAll().forEach(b=>M.set(b.id,new Set([bq
 function bqAvNome(k){const a=avalById(k);if(a)return a.nome;const b=bqAll().find(x=>bqAvKey(x)===k);return b?b.avNome:'?';}
 function bqPassa(b,F,M){if(F.ds.length&&!F.ds.includes(b.desc||SEMD))return false;if(F.avs.length&&![...M.get(b.id)].some(k=>F.avs.includes(k)))return false;
   const t=F.t.trim().toLowerCase();return !t||((b.desc||'')+' '+((descInfo(b.desc||'')||{}).f||'')+' '+[...M.get(b.id)].map(bqAvNome).join(' ')+' '+b.turma+' questão '+b.num).toLowerCase().includes(t);}
-function bqFiltrar(){const M=bqAvsMapa();return bqAll().filter(b=>{if(!bqPassa(b,BQF,M))return false;const p=bqPct(b),u=bqUsos(b);
-  if(BQF.p==='x'&&p!=null)return false;if(BQF.p==='b'&&!(p!=null&&p<50))return false;if(BQF.p==='m'&&!(p!=null&&p>=50&&p<70))return false;if(BQF.p==='a'&&!(p!=null&&p>=70))return false;
-  if(BQF.u==='0'&&u!==0)return false;if(BQF.u==='1'&&u!==1)return false;if(BQF.u==='2'&&u<2)return false;return true;}).sort((a,b)=>b.criada-a.criada||a.num-b.num);}
-const BQP=[['b','Abaixo de 50%'],['m','50% a 69%'],['a','70% ou mais'],['x','Sem correção']],BQU=[['0','Nunca usada'],['1','Usada 1 vez'],['2','2 vezes ou mais']];
+function bqFiltrar(F){F=F||BQF;const M=bqAvsMapa();return bqAll().filter(b=>{if(!bqPassa(b,F,M))return false;if(F.o&&(F.o==='c')!==(b.orig==='c'))return false;if(F.n&&(F.n==='x'?!!b.nivel:b.nivel!==F.n))return false;const p=bqPct(b),u=bqUsos(b);
+  if(F.p==='x'&&p!=null)return false;if(F.p==='b'&&!(p!=null&&p<50))return false;if(F.p==='m'&&!(p!=null&&p>=50&&p<70))return false;if(F.p==='a'&&!(p!=null&&p>=70))return false;
+  if(F.u==='0'&&u!==0)return false;if(F.u==='1'&&u!==1)return false;if(F.u==='2'&&u<2)return false;return true;}).sort((a,b)=>b.criada-a.criada||a.num-b.num);}
+const BQP=[['b','Abaixo de 50%'],['m','50% a 69%'],['a','70% ou mais'],['x','Sem correção']],BQU=[['0','Nunca usada'],['1','Usada 1 vez'],['2','2 vezes ou mais']],BQO=[['r','Recortada do PDF'],['c','Criada no app']],BQN=[['f','Fácil'],['m','Média'],['d','Difícil'],['x','Sem nível']];
+const BQ1={p:['Acerto',BQP],u:['Usos',BQU],o:['Origem',BQO],n:['Nível',BQN]},bqF=q=>q==='a'?BQA:q==='m'?BQM:BQF,bqNivel=b=>b.nivel?(BQN.find(o=>o[0]===b.nivel)||[])[1]||'':'';
 const bqRotD=d=>{const i=d===SEMD?null:descInfo(d);return i&&i.f?i.f:'';};
 // barra de busca e filtros, usada no banco e na comparação
-function bqFiltroUI(qual){const F=qual==='a'?BQA:BQF,bot=(k,rot,n)=>'<button type="button" class="bqFb'+(n?' on':'')+'" data-act="bqSel" data-q="'+qual+'" data-k="'+k+'">'+rot+(n?' <b>'+n+'</b>':'')+ico('chevR',16)+'</button>';
+function bqTagsH(qual){const F=bqF(qual);
   const tag=(k,v,t)=>'<button type="button" data-act="bqTagX" data-q="'+qual+'" data-k="'+k+'" data-id="'+esc(v)+'">'+esc(t)+ico('x',14)+'</button>';
-  const tags=F.avs.map(k=>tag('avs',k,bqAvNome(k))).concat(F.ds.map(d=>tag('ds',d,d)),F.p?[tag('p',F.p,(BQP.find(o=>o[0]===F.p)||[])[1])]:[],F.u?[tag('u',F.u,(BQU.find(o=>o[0]===F.u)||[])[1])]:[]);
-  return '<div class="bqBusc"><input id="bqBusca" data-q="'+qual+'" type="text" enterkeyhint="search" placeholder="Buscar questão" value="'+esc(F.t)+'"></div><div class="bqFbs">'+bot('avs','Avaliações',F.avs.length)+bot('ds','Descritores',F.ds.length)+(qual==='a'?'':bot('mais','Mais',(F.p?1:0)+(F.u?1:0)))+'</div>'
-   +(tags.length?'<div class="bqTags">'+tags.join('')+'<button type="button" class="lim" data-act="bqTagX" data-q="'+qual+'" data-k="tudo">Limpar tudo</button></div>':'');}
-function bqSelecionar(qual,k){const F=qual==='a'?BQA:BQF,M=bqAvsMapa();let grupos;
-  if(k==='avs'){const n=new Map();M.forEach(s=>s.forEach(x=>n.set(x,(n.get(x)||0)+1)));grupos=[['avs','',[...n].map(([v,q])=>[v,bqAvNome(v),(avalById(v)?fmtDate(avalById(v).data)+' · ':'')+q+(q>1?' questões':' questão'),(avalById(v)||{}).data||''])
+  const tags=F.avs.map(k=>tag('avs',k,bqAvNome(k))).concat(F.ds.map(d=>tag('ds',d,d)),Object.keys(BQ1).filter(k=>F[k]).map(k=>tag(k,F[k],(BQ1[k][1].find(o=>o[0]===F[k])||[])[1])));
+  return tags.length?'<div class="bqTags">'+tags.join('')+'<button type="button" class="lim" data-act="bqTagX" data-q="'+qual+'" data-k="tudo">Limpar tudo</button></div>':'';}
+const bqNFiltros=F=>F.avs.length+F.ds.length+Object.keys(BQ1).filter(k=>F[k]).length;
+function bqFiltroUI(qual){const F=bqF(qual),bot=(k,rot,n)=>'<button type="button" class="bqFb'+(n?' on':'')+'" data-act="bqSel" data-q="'+qual+'" data-k="'+k+'">'+rot+(n?' <b>'+n+'</b>':'')+ico('chevR',16)+'</button>';
+  return '<div class="bqBusc"><input id="bqBusca" data-q="'+qual+'" type="text" enterkeyhint="search" placeholder="Buscar questão" value="'+esc(F.t)+'"></div><div class="bqFbs">'+bot('avs','Avaliações',F.avs.length)+bot('ds','Descritores',F.ds.length)+(qual==='a'?'':bot('mais','Mais',Object.keys(BQ1).filter(k=>F[k]).length))+'</div>'+bqTagsH(qual);}
+function bqSelecionar(qual,k){const F=bqF(qual),M=bqAvsMapa();let grupos=[];
+  if(k==='avs'||k==='tudo'){const n=new Map();M.forEach(s=>s.forEach(x=>n.set(x,(n.get(x)||0)+1)));grupos=[['avs','',[...n].map(([v,q])=>[v,bqAvNome(v),(avalById(v)?fmtDate(avalById(v).data)+' · ':'')+q+(q>1?' questões':' questão'),(avalById(v)||{}).data||''])
     .sort((a,b)=>b[3].localeCompare(a[3]))]];}
-  else if(k==='ds'){const n=new Map();bqAll().forEach(b=>{const d=b.desc||SEMD;n.set(d,(n.get(d)||0)+1);});grupos=[['ds','',[...n].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR',{numeric:true})).map(([d,q])=>[d,d,(bqRotD(d)?bqRotD(d)+' · ':'')+q+(q>1?' questões':' questão')])]];}
-  else grupos=[['p','Acerto',BQP.map(o=>[o[0],o[1],''])],['u','Usos',BQU.map(o=>[o[0],o[1],''])]];
+  if(k==='ds'||k==='tudo'){const n=new Map();bqAll().forEach(b=>{const d=b.desc||SEMD;n.set(d,(n.get(d)||0)+1);});grupos.push(['ds','',[...n].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR',{numeric:true})).map(([d,q])=>[d,d,(bqRotD(d)?bqRotD(d)+' · ':'')+q+(q>1?' questões':' questão')])]);}
+  if(k==='mais'||k==='tudo')Object.keys(BQ1).forEach(g=>grupos.push([g,BQ1[g][0],BQ1[g][1].map(o=>[o[0],o[1],''])]));
+  if(k==='tudo')grupos.forEach(g=>{if(g[0]==='avs')g[1]='Avaliações';if(g[0]==='ds')g[1]='Descritores';});
   const tem=(g,v)=>Array.isArray(F[g])?F[g].includes(v):F[g]===v;
-  const m=modal('<h2>'+(k==='avs'?'Avaliações':k==='ds'?'Descritores':'Mais filtros')+'</h2><p class="muted tight">'+(k==='mais'?'Uma opção em cada grupo.':'Marque quantas quiser.')+'</p><div class="bqOps">'+grupos.map(([g,t,L])=>(t?'<p class="ctlLabel">'+t+'</p>':'')+L.map(o=>'<label class="bqOp"><input type="checkbox" data-g="'+g+'" value="'+esc(o[0])+'"'+(tem(g,o[0])?' checked':'')+'><span><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></label>').join('')).join('')+'</div><div class="btns"><button class="btn2" data-x="limpa">Desmarcar</button><button class="btn" data-x="ok">Aplicar</button></div>');
-  m.addEventListener('change',e=>{const c=e.target;if(c.checked&&(c.dataset.g==='p'||c.dataset.g==='u'))m.querySelectorAll('input[data-g="'+c.dataset.g+'"]').forEach(o=>{if(o!==c)o.checked=false;});});
+  const m=modal('<h2>'+(k==='avs'?'Avaliações':k==='ds'?'Descritores':k==='tudo'?'Filtros':'Mais filtros')+'</h2><p class="muted tight">'+(k==='mais'?'Uma opção em cada grupo.':k==='tudo'?'Avaliações e descritores: quantos quiser. O resto: uma opção.':'Marque quantas quiser.')+'</p><div class="bqOps">'+grupos.map(([g,t,L])=>(t?'<p class="ctlLabel">'+t+'</p>':'')+L.map(o=>'<label class="bqOp"><input type="checkbox" data-g="'+g+'" value="'+esc(o[0])+'"'+(tem(g,o[0])?' checked':'')+'><span><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></label>').join('')).join('')+'</div><div class="btns"><button class="btn2" data-x="limpa">Desmarcar</button><button class="btn" data-x="ok">Aplicar</button></div>');
+  m.addEventListener('change',e=>{const c=e.target;if(c.checked&&BQ1[c.dataset.g])m.querySelectorAll('input[data-g="'+c.dataset.g+'"]').forEach(o=>{if(o!==c)o.checked=false;});});
   m.addEventListener('click',e=>{if(e.target===m){m.remove();return;}const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='limpa'){m.querySelectorAll('input').forEach(i=>i.checked=false);return;}
     grupos.forEach(([g])=>{const v=[...m.querySelectorAll('input[data-g="'+g+'"]:checked')].map(i=>i.value);F[g]=Array.isArray(F[g])?v:(v[0]||'');});m.remove();bqY();});}
 const bqSelo=p=>'<span class="bqSelo"'+(p==null?'':' style="border-color:'+bqCor(p)+'"')+'><b>'+(p==null?'–':p+'%')+'</b><small>acerto</small></span>';
 const bqCab=(b,p)=>'<div class="bqCab"><div><b>'+esc(b.desc||'sem descritor')+'</b><small>'+esc(bqRotD(b.desc||SEMD)||(b.avNome+' · nº '+b.num))+'</small></div>'+bqSelo(p)+'</div>';
-function bqCard(b){const p=bqPct(b),u=bqUsos(b),na=provaSel().some(x=>x.id===b.id),F=bqFam(b),ac=(a,i,t)=>'<button type="button" data-act="'+a+'" data-id="'+b.id+'">'+ico(i,20)+'<span>'+t+'</span></button>';
-  return '<div class="bqCard bqQ">'+bqCab(b,p)
+const bqPlus='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  bqFunil='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
+function bqCard(b){const p=bqPct(b),u=bqUsos(b),F=bqFam(b),montar=view.name==='bqM',na=provaSel().some(x=>x.id===b.id);
+  return '<div class="bqCard bqQ bqN" data-card="'+b.id+'">'
    +'<button type="button" class="bqImgB" data-act="bqZoom" data-id="'+b.id+'"><img data-bq="'+b.id+'" alt="Questão '+b.num+' de '+esc(b.avNome)+'"></button>'
-   +'<p class="bqMeta">'+esc(b.avNome)+' · nº '+b.num+(b.turma?' · '+esc(b.turma):'')+'</p>'
-   +'<div class="bqCaps">'+bqCap('gabarito '+(b.key||'–'))+bqCap(u+(u===1?' uso':' usos'))+(b.v?bqCap('Variação '+b.v,'#8a5cc7'):F.length>1?bqCap((F.length-1)+(F.length>2?' variações':' variação'),'#8a5cc7'):'')+((b.boxes||[]).some(x=>x.n)?'':bqCap('confira o número','#f2b01e'))+'</div>'
-   +'<button type="button" class="btn2 slim bqAddB'+(na?' bqNa':'')+'" data-act="bqAdd" data-id="'+b.id+'" aria-pressed="'+na+'">'+bqTxtAdd(b.id)+'</button>'
-   +'<div class="bqAcs">'+ac('bqEdit','pencil','Editar')+ac('bqMask','eye','Máscara')+ac('bqCopiar','copy','Copiar')+(F.length>1||u>1?ac('bqCmp','chart','Comparar'):'')+'</div></div>';}
-function vBq(){bqSync();const vem=navStack[navStack.length-1];let h=topbar('Banco de questões',vem&&vem.v.name==='home'?'home':'mais')+'<div class="bqDuo"><label class="btn bqPri">'+ico('upload',20)+'<span>Adicionar PDF</span><input class="hid" type="file" accept="application/pdf,.pdf" data-bqpdf="1"></label><button class="btn2" data-act="bqDeAv">'+ico('file',20)+'<span>De uma avaliação</span></button></div>';
-  if(!bqAll().length)return h+'<div class="empty"><p>O banco está vazio. Adicione questões de um PDF ou de uma avaliação.</p></div>';
-  h+='<button class="btn2 bqIrCmp" data-act="bqLcAbre">'+ico('chart',20)+'Comparar versões das questões</button>'+bqFiltroUI('b');
-  const n=provaSel().length;
-  return h+'<p class="muted tight" id="bqTot"></p><div id="bqL"></div><div id="bqMais"></div><div id="bqBar">'+(n?bqBarra():'')+'</div>';}
-const bqBarra=()=>{const n=provaSel().length;return n?'<div class="bqBar"><button class="btn bqPri" data-act="bqIr">'+ico('file',18)+'Montar prova · '+n+(n>1?' questões':' questão')+'</button></div>':'';};
+   +'<div class="bqRod"><div class="bqRodT"><b>'+esc(b.desc||'sem descritor')+'</b><span>'+(p==null?'sem correção':'<i style="background:'+bqCor(p)+'"></i>'+p+'%')+'</span><span>gab. '+(b.key||'–')+'</span>'+(bqNivel(b)?'<span>'+bqNivel(b)+'</span>':'')+'</div>'
+   +(montar?'':'<button type="button" class="bqMenuB" data-act="bqMenu" data-id="'+b.id+'" aria-label="Ações da questão">'+ico('dots',20)+'</button>')+'</div>'
+   +'<p class="bqOrig">'+bqCap(b.orig==='c'?'Criada':'Recortada')+'<span>'+(b.orig==='c'?'':esc(b.avNome)+' · nº '+b.num+' · ')+(u?u+(u===1?' uso':' usos'):'nunca usada')+(b.v?' · Variação '+b.v:F.length>1?' · '+(F.length-1)+(F.length>2?' variações':' variação'):'')+'</span></p>'
+   +((b.boxes||[]).some(x=>x.n)?'':'<p class="bqOrig">'+bqCap('confira o número','#f2b01e')+'</p>')
+   +(montar?'<button type="button" class="btn2 slim bqAddB'+(na?' bqNa':'')+'" data-act="bqAdd" data-id="'+b.id+'" aria-pressed="'+na+'">'+bqTxtAdd(b.id)+'</button>':'')+'</div>';}
+const bqVoltaDe=()=>{const v=navStack[navStack.length-1];return v&&v.v.name==='home'?'home':'mais';};
+function vBq(){bqSync();const n=bqAll().length,k=bqNFiltros(BQF);
+  let h='<div class="bqTopo"><div class="bqTopoL"><button class="back" data-act="back" data-to="'+bqVoltaDe()+'" aria-label="Voltar">'+ico('chevL',22)+'</button><h1>Banco de questões</h1><button type="button" class="bqNovoB" data-act="bqNovo" aria-label="Adicionar questões">'+bqPlus+'</button></div>';
+  if(n)h+='<div class="bqProc"><input id="bqBusca" data-q="b" type="text" enterkeyhint="search" placeholder="Buscar questão" value="'+esc(BQF.t)+'"><button type="button" data-act="bqSel" data-q="b" data-k="tudo" aria-label="Filtros">'+bqFunil+(k?'<b>'+k+'</b>':'')+'</button></div><div class="bqAbas"><button type="button" class="on" aria-current="page">Todas · '+n+'</button><button type="button" data-act="bqLcAbre">Comparar</button></div>';
+  h+='</div>';
+  if(!n)return h+'<div class="empty"><p>O banco está vazio. Toque no + para adicionar questões de um PDF ou de uma avaliação.</p></div>';
+  return h+bqTagsH('b')+'<p class="muted tight" id="bqTot"></p><div id="bqL"></div><div id="bqMais"></div>';}
+function vBqM(){bqSync();let h=topbar('Montar prova',bqVoltaDe());
+  if(!bqAll().length)return h+'<div class="empty"><p>O banco está vazio. Guarde questões primeiro.</p></div><button class="btn bqPri" data-act="bqOpen">Abrir o banco de questões</button>';
+  return h+'<p class="muted tight">Escolha as questões da prova.</p>'+bqFiltroUI('m')+'<p class="muted tight" id="bqTot"></p><div id="bqL"></div><div id="bqMais"></div><div id="bqBar">'+(provaSel().length?bqBarra():'')+'</div>';}
+function bqNovo(){const m=modal('<h2>Adicionar questões</h2><label class="btn bqPri bqFolha">'+ico('upload',20)+'Adicionar PDF<input class="hid" type="file" accept="application/pdf,.pdf" data-bqpdf="1"></label><button class="btn2 bqFolha" data-x="av">'+ico('file',20)+'De uma avaliação</button><div class="btns"><button class="btn2" data-x="no">Cancelar</button></div>');
+  m.querySelector('[data-bqpdf]').addEventListener('change',()=>setTimeout(()=>m.remove(),0));
+  m.addEventListener('click',e=>{if(e.target===m){m.remove();return;}const x=e.target.closest('[data-x]');if(!x)return;m.remove();if(x.dataset.x==='av')bqEscolherAval('');});}
+function bqMenu(b){const u=bqUsos(b),bt=(a,i,t)=>'<button type="button" class="btn2 bqFolha" data-x="'+a+'">'+ico(i,20)+t+'</button>';
+  const m=modal('<h2>Questão</h2><p class="muted tight">'+esc((b.desc||'sem descritor')+' · '+b.avNome+' · nº '+b.num)+'</p>'+bt('ed','pencil','Editar')+bt('mk','eye','Máscara')+bt('cp','copy','Copiar imagem')+(bqFam(b).length>1||u>1?bt('cm','chart','Comparar'):'')+'<div class="btns"><button class="btn" data-x="no">Fechar</button></div>');
+  m.addEventListener('click',e=>{if(e.target===m){m.remove();return;}const x=e.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;m.remove();
+    if(a==='ed')bqEditar(b);else if(a==='mk')bqMascara(b,bqY);else if(a==='cp')bqCopiar(b);else if(a==='cm')nav('bqCmp',{id:b.fam||b.id});});}
+const bqBarra=()=>{const n=provaSel().length;return n?'<div class="bqBar"><button class="btn bqPri" data-act="bqIr">'+ico('file',18)+'Montar · '+n+(n>1?' questões':' questão')+'</button></div>':'';};
 let bqVis=[],bqN=0,bqSent=null;
-function bqLista(reset){const box=document.getElementById('bqL');if(!box)return;if(reset){bqVis=bqFiltrar();bqN=0;box.innerHTML='';document.getElementById('bqTot').textContent=bqVis.length+' de '+bqAll().length+' questões';}
-  const lote=bqVis.slice(bqN,bqN+15);bqN+=lote.length;box.insertAdjacentHTML('beforeend',lote.map(bqCard).join('')+(reset&&!bqVis.length?'<div class="empty"><p>Nenhuma questão com esses filtros.</p></div>':''));bqObserva(box);
+function bqLista(reset){const box=document.getElementById('bqL');if(!box)return;if(reset){bqVis=bqFiltrar(view.name==='bqM'?BQM:BQF);bqN=0;box.innerHTML='';document.getElementById('bqTot').textContent=bqVis.length===bqAll().length?'':bqVis.length+' de '+bqAll().length+' questões';}
+  const lote=bqVis.slice(bqN,bqN+15);bqN+=lote.length;box.insertAdjacentHTML('beforeend',lote.map(bqCard).join('')+(reset&&!bqVis.length?'<div class="empty"><p>Nenhuma questão encontrada com essa busca ou filtros.</p></div>':''));bqObserva(box);
   if(bqSent)bqSent.disconnect();const s=document.getElementById('bqMais');if(s&&bqN<bqVis.length){bqSent=new IntersectionObserver(es=>{if(es[0].isIntersecting)bqLista(false);},{rootMargin:'600px'});bqSent.observe(s);}}
 // imagens só entram quando chegam perto da tela
 async function bqPinta(img){if(img.dataset.bq){const e=bqGet(img.dataset.bq);const u=e&&await bqCompor(e);if(u)img.src=u;else bqSem(img);}
@@ -4638,7 +4683,7 @@ const bqKeyDe=s=>{const e=bqGet(s.id);return s.perm&&e.key?BQL[s.perm.indexOf(BQ
 // ----- montar prova -----
 const PV={turma:'',nome:'',data:''};
 function vBqP(){const S=provaSel();if(!DB.turmas.some(t=>t.id===PV.turma))PV.turma=DB.turmas[0]?DB.turmas[0].id:'';if(!PV.data)PV.data=todayStr();
-  let h=topbar('Montar prova','bq');if(!S.length)return h+'<div class="empty"><p>Nenhuma questão escolhida. Volte ao banco e toque em “Adicionar à prova”.</p></div>';
+  let h=topbar('Revisar a prova','bqM');if(!S.length)return h+'<div class="empty"><p>Nenhuma questão escolhida. Volte e toque em “Adicionar à prova”.</p></div>';
   h+='<p class="secH">'+S.length+(S.length>1?' questões escolhidas':' questão escolhida')+'</p>';
   S.forEach((s,i)=>{const e=bqGet(s.id),k=bqKeyDe(s);
     h+=(i?'':'<div class="bqGrade">')+'<div class="bqCard bqMv" data-i="'+i+'"><div class="bqCaps">'+bqCap('nº '+(i+1))+(e.v?bqCap('Variação '+e.v):'')+bqCap(esc(e.desc||'sem descritor'))+bqCap('gabarito '+(k||'–'),k?'':'#d64545')+(s.perm?bqCap('embaralhada'):'')+((e.boxes||[]).some(x=>x.n)?'':bqCap('confira o número','#f2b01e'))+'</div><div class="bqLetras"><span>Letra correta</span>'+BQL.slice(0,e.alts?e.alts.length:(e.nopt===4?4:5)).split('').map((l,j)=>'<button type="button" data-act="bqLetraOk" data-i="'+i+'" data-l="'+j+'"'+(l===k?' class="on"':'')+'>'+l+'</button>').join('')+'</div>'
@@ -4699,14 +4744,14 @@ function prLista(){const box=document.getElementById('bqPr');if(!box)return;cons
 function bqMonta(){if(view.name==='mais')bqCarga();
   if(view.name==='bqCmp')bqObserva(document.getElementById('app'));
   if(view.name==='bqLc')bqLcLista();
-  if(view.name==='bq')bqLista(true);
+  if(view.name==='bq'||view.name==='bqM')bqLista(true);
   if(view.name==='anPr'){prN=0;prLista();}
   if(view.name==='bqP'){const S=provaSel();document.querySelectorAll('img[data-prova]').forEach(async img=>{const i=+img.dataset.prova,e=bqGet(S[i].id),u=await bqCompor(e,i+1,S[i].perm);if(u)img.src=u;else bqSem(img);});}}
 const _bqRender=render;render=function(){_bqRender.apply(this,arguments);try{bqMonta();}catch(e){console.error(e);}};
 const bqY=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
-Object.assign(GV,{bq:vBq,bqP:vBqP,anPr:vAnPr,bqCmp:vBqCmp,bqCmpP:vBqCmpP,bqLc:vBqLc,dados:vDados});
+Object.assign(GV,{bq:vBq,bqM:vBqM,bqP:vBqP,anPr:vAnPr,bqCmp:vBqCmp,bqCmpP:vBqCmpP,bqLc:vBqLc,dados:vDados});
 Object.assign(acts,{
-  bqOpen(){nav('bq');},bqIr(){nav('bqP');},bqCriar(){bqCriar();},
+  bqOpen(){nav('bq');},bqMontar(){nav('bqM');},bqNovo(){bqNovo();},bqMenu(el){bqMenu(bqGet(el.dataset.id));},bqIr(){nav('bqP');},bqCriar(){bqCriar();},
   bqDeAv(el){bqEscolherAval(el.dataset.av||'');},
   async bqZoom(el){const e=bqGet(el.dataset.id),u=await bqCompor(e);if(u)bqAmplia(u,'Questão do banco');},
   async bqZoomP(el){const i=+el.dataset.i,s=provaSel()[i],u=await bqCompor(bqGet(s.id),i+1,s.perm);if(u)bqAmplia(u,'Questão '+(i+1));},
@@ -4747,7 +4792,7 @@ async function bqVariar(e,naProva){const u=await bqImg(e.id);if(!u){infoBox('<p>
   try{await bqdbDo('readwrite',s=>s.put(u,c.id));}catch(z){infoBox('<p>Não consegui salvar. Verifique o espaço do aparelho.</p>');return;}
   BQC[c.id]=u;bqAll().push(c);save();bqTexto(c,true,naProva==null?null:()=>{const x=provaSel()[naProva];if(x&&x.id===e.id){x.id=c.id;delete x.perm;save();}});}
 function bqEditar(e){const usada=Object.values(e.usos||{}).some(x=>x.tot);
-  const m=modal('<h2>Editar questão'+(e.v?' · Variação '+e.v:'')+'</h2>'+bqOptDesc()+'<label>Descritor<input data-d list="bqDl" autocapitalize="characters" value="'+esc(e.desc||'')+'"></label><label>Gabarito'+bqSelKey(e.key,e.alts?e.alts.length:(e.nopt||5),'data-g')+'</label>'
+  const m=modal('<h2>Editar questão'+(e.v?' · Variação '+e.v:'')+'</h2>'+bqOptDesc()+'<label>Descritor<input data-d list="bqDl" autocapitalize="characters" value="'+esc(e.desc||'')+'"></label><label>Gabarito'+bqSelKey(e.key,e.alts?e.alts.length:(e.nopt||5),'data-g')+'</label><label>Nível<select data-nv>'+[['','–']].concat(BQN.slice(0,3)).map(o=>'<option value="'+o[0]+'"'+((e.nivel||'')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'
    +'<button class="btn2" data-x="txt">'+ico('pencil',18)+'Editar o texto da questão</button><button class="btn2" data-x="var">'+ico('copy',18)+'Criar variação</button><p class="muted tight">Variação: cópia ligada a esta, para trocar os valores e comparar o desempenho.</p>'
    +'<div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div><button class="btn2 danger bqDelB" data-x="del">'+ico('trash',18)+'Excluir do banco</button>');
   m.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;
@@ -4757,7 +4802,7 @@ function bqEditar(e){const usada=Object.values(e.usos||{}).some(x=>x.tot);
     if(a==='txt'){const vai=()=>{m.remove();bqTexto(e,false);};
       if(usada)confirmBox('Esta questão já foi corrigida. Mude aqui só para consertar um erro; para trocar valores, use “Criar variação”.','Consertar erro',vai);else vai();return;}
     const nd=normDesc(m.querySelector('[data-d]').value),nk=m.querySelector('[data-g]').value;
-    const grava=()=>{e.desc=nd;if(nk!==e.key){e.key=nk;provaSel().forEach(s=>{if(s.id===e.id)delete s.perm;});}save();m.remove();bqY();};
+    const nv=m.querySelector('[data-nv]').value;const grava=()=>{e.desc=nd;if(nv)e.nivel=nv;else delete e.nivel;if(nk!==e.key){e.key=nk;provaSel().forEach(s=>{if(s.id===e.id)delete s.perm;});}save();m.remove();bqY();};
     if(e.key&&nk!==e.key)confirmBox('Mudar o gabarito de '+e.key+' para '+(nk||'nenhum')+'? O print não muda: use só para corrigir um gabarito errado.','Mudar',grava);else grava();});}
 function bqTexto(e,nova,salvou){bqImg(e.id).then(async u=>{if(!u){infoBox('<p>A imagem não está neste aparelho.</p>');return;}
   const B=JSON.parse(JSON.stringify(e.edits||[]));let sel=B.length?0:-1;
@@ -4931,7 +4976,7 @@ function bqOrdem(){const H=84;let S=provaSel().slice();const o=document.createEl
     if(a==='ok'){DB.provaSel=ord.map(r=>r._s);save();}o.remove();if(a==='ok')bqY();});}
 
 // ----- v55: dados e backup -----
-const VERSAO_APP='v59 · 30/12';
+const VERSAO_APP='v60 · 30/12';
 const KEY_ABRE='cartao_abertura_v1';
 const bqAberturas=()=>{try{const a=JSON.parse(localStorage.getItem(KEY_ABRE));return Array.isArray(a)?a.filter(x=>x>0):[];}catch(e){return[];}};
 window.addEventListener('load',()=>requestAnimationFrame(()=>setTimeout(()=>{try{const a=bqAberturas();a.push(Math.round(performance.now()));localStorage.setItem(KEY_ABRE,JSON.stringify(a.slice(-10)));}catch(e){}},0)));
@@ -4964,7 +5009,7 @@ Object.assign(acts,{bqCopiar(el){bqCopiar(bqGet(el.dataset.id));},
   bqFim(){const d=document.getElementById('bqDados');if(!d)return;if(PV.nome&&PV.turma){acts.bqCriar(document.querySelector('#app [data-act="bqCriar"]'));return;}d.scrollIntoView({behavior:'smooth',block:'start'});toast('Preencha o nome e a turma');},
   bqLcAbre(){nav('bqLc');},bqPeek(el){bqPeek(el.dataset.id);},bqVt(el){BQV.v=el.dataset.id;bqY();},bqTodas(el){BQA.todas=el.dataset.id==='1';bqY();},
   bqSel(el){bqSelecionar(el.dataset.q,el.dataset.k);},
-  bqTagX(el){const F=el.dataset.q==='a'?BQA:BQF,k=el.dataset.k;if(k==='tudo'){F.avs=[];F.ds=[];if(F===BQF){F.p='';F.u='';}}else if(Array.isArray(F[k]))F[k]=F[k].filter(v=>v!==el.dataset.id);else F[k]='';bqY();},
+  bqTagX(el){const F=bqF(el.dataset.q),k=el.dataset.k;if(k==='tudo'){F.avs=[];F.ds=[];if(F!==BQA)Object.keys(BQ1).forEach(g=>F[g]='');}else if(Array.isArray(F[k]))F[k]=F[k].filter(v=>v!==el.dataset.id);else F[k]='';bqY();},
   bqVm(el){BQV.modo=el.dataset.id;bqY();},bqVf(el){BQV.f=el.dataset.id;bqY();},
   bqVo(el){const k=el.dataset.id;BQV.off.has(k)?BQV.off.delete(k):BQV.off.add(k);bqY();},
   bqCel(el){const c=el.closest('.bqCard'),d=c.querySelector('.bqCelD');d.textContent=el.dataset.t;d.classList.remove('muted');c.querySelectorAll('.bqMx button.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');},
@@ -4973,7 +5018,7 @@ Object.assign(acts,{bqCopiar(el){bqCopiar(bqGet(el.dataset.id));},
   bqVarProva(el){const av=avalById(el.dataset.av);const vai=()=>{const falta=av.bq.filter(id=>!bqGet(id)).length;
       DB.provaSel=av.bq.map((id,q)=>{const o={id};if(av.perms&&av.perms[q])o.perm=av.perms[q].slice();return o;}).filter(x=>bqGet(x.id));DB.provaBase=av.base||av.id;
       const n=bqProvas(DB.provaBase).length;PV.nome=(avalById(DB.provaBase)||av).nome+' · Variação '+n;PV.turma=av.turmaId;PV.data=todayStr();save();nav('bqP');if(falta)infoBox('<p>'+falta+' questão(ões) desta prova não estão mais no banco e ficaram de fora.</p>');};
-    if(provaSel().length&&provaSel().map(x=>x.id).sort().join()!==av.bq.slice().sort().join())confirmBox('Há '+provaSel().length+' questão(ões) escolhidas no banco. Trocar pelas desta prova?','Trocar',vai);else vai();},
+    if(provaSel().length&&provaSel().map(x=>x.id).sort().join()!==av.bq.slice().sort().join())confirmBox('Há '+provaSel().length+' questão(ões) escolhidas. Trocar pelas desta prova?','Trocar',vai);else vai();},
   dadosAbrir(){nav('dados');},dadosCopias(){bqCopias();}});
 
 document.addEventListener('DOMContentLoaded',()=>{
