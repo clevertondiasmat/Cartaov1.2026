@@ -1446,6 +1446,33 @@ html body .crTela .crFer button[data-f="apest"]:not([hidden])~button.larga .ico{
 html body .crTela .crEst button.tx{justify-content:center;font-size:2.1rem}
 
 html[data-graf]{--t0:#16181d;--t1:#20232a;--t2:#30343e;--t3:#2b2f38;--t4:#232833}
+
+.crTela .crCorpo{padding:.5rem .6rem .6rem}
+.crTela .crLinha{margin-top:0}
+.crTela .crLin{gap:.25rem;margin-bottom:.25rem}
+.crTela .crLin button{min-height:clamp(2.6rem,6.1vh,3.5rem);font-size:1.4rem}
+.crTela .crLin button.esp{font-size:1rem}
+.crTela .crLin button.troca{font-size:.95rem}
+.crTela .crBaixo .crTeclas{height:calc(5 * clamp(2.6rem,6.1vh,3.5rem) + 1rem)}
+.crTela .crPainel.txt .crBaixo .crTeclas{height:auto}
+.crTela .crBaixo .crAbas{width:4.1rem}
+.crTela .crAbas b{font-size:1.05rem}
+.crTela .crAbas small{font-size:.66rem}
+.crTela .crEst button{min-height:4.4rem}
+.crTela .crFer button{min-height:3.2rem}
+.crTela .crAlt>button{width:3rem;height:3rem}
+.crTela .crRodape button{min-height:3.2rem;font-size:1rem}
+.crTela .crRodape[hidden],.crTela .crPainel[hidden]{display:none}
+.crTela .crSep{margin-top:.9rem}
+.crTela .bqLts{display:flex;gap:.6rem}
+.crTela .bqLts button{width:3rem;height:3rem}
+.crTela.crBaixa .crPassos button{min-height:2.2rem}
+:root{--sab:max(0px,calc(env(safe-area-inset-bottom) - .9rem))}
+.tabbar{bottom:calc(.5rem + var(--sab))}
+.bqBar,.bqDock{bottom:calc(5.1rem + var(--sab))}
+.gSave{bottom:calc(5.5rem + var(--sab))}
+.edSheet .gSave{bottom:calc(.8rem + env(safe-area-inset-bottom))}
+.toast{bottom:calc(5rem + var(--sab))}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1913,7 +1940,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Fazer questão · 31/12 (v63)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Fazer questão em 3 telas · 01/01 (v64)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -4478,6 +4505,7 @@ function edFonte(ed,k){const s=window.getSelection();
   edPend={n:s.anchorNode,o:s.anchorOffset,k};if(s.isCollapsed)toast('Tamanho escolhido: o que você digitar agora sai nele');gEdMudou(ed);}
 // o editor acompanha o teclado do iPhone, para os botões ficarem sempre à vista
 function edVV(){const v=window.visualViewport;if(!v)return;document.querySelectorAll('.edOver').forEach(o=>{o.style.top=v.offsetTop+'px';o.style.height=v.height+'px';o.style.bottom='auto';});}
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))window.scrollTo(window.scrollX,window.scrollY);},250));
 if(window.visualViewport){visualViewport.addEventListener('resize',edVV);visualViewport.addEventListener('scroll',edVV);}
 
 // ---------- planejamento ----------
@@ -4668,6 +4696,13 @@ const bqCap=(txt,cor)=>'<span class="bqCap">'+(cor?'<i style="background:'+cor+'
 
 // ----- pixels -----
 function bqLoad(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u;});}
+// fator de nitidez guardado no cabeçalho do JPEG (não muda o formato dos dados)
+function resDe(u){try{const b=atob(String(u).split(',')[1].slice(0,28));if(b.slice(6,10)==='JFIF'){const d=b.charCodeAt(14)*256+b.charCodeAt(15);if(d>7001&&d<7009)return d-7000;}}catch(e){}return 1;}
+function resMarca(u,k){if(!(k>1)||!/^data:image\/jpeg;base64,/.test(u))return u;const p=u.indexOf(',')+1;let b=atob(u.slice(p));const d=String.fromCharCode((7000+k)>>8,(7000+k)&255);
+  if(b.charCodeAt(3)===0xE0&&b.slice(6,10)==='JFIF')b=b.slice(0,13)+'\x01'+d+d+b.slice(18);
+  else b=b.slice(0,2)+'\xFF\xE0\x00\x10JFIF\x00\x01\x01\x01'+d+d+'\x00\x00'+b.slice(2);
+  return u.slice(0,p)+btoa(b);}
+function bqMenor(cv){const k=cv.res||1;if(k===1)return cv;const c=bqCanvas(Math.round(cv.width/k),Math.round(cv.height/k));c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return c;}
 function bqCanvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);return c;}
 function bqPix(cv){const w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data;return{w,h,ink(x,y){const k=(y*w+x)*4;return d[k]+d[k+1]+d[k+2]<600;}};}
 const bqRow=(P,y,x0,x1)=>{for(let x=x0|0;x<x1;x++)if(P.ink(x,y))return true;return false;};
@@ -4702,7 +4737,7 @@ function bqRecorte(pages,seg){
   const partes=seg.map(s=>{const c=bqCanvas(Math.round(s.w),Math.round(s.h));c.getContext('2d').drawImage(pages[s.p].cv,s.x,s.y,s.w,s.h,0,0,c.width,c.height);const b=inkBox(c);return b&&{c,b,s};}).filter(Boolean);
   if(!partes.length)return null;
   const pad=12,x0=Math.min(...partes.map(o=>o.b.x0)),x1=Math.max(...partes.map(o=>o.b.x1)),out=bqCanvas(x1-x0+1+pad*2,partes.reduce((a,o)=>a+o.b.y1-o.b.y0+1+pad,pad)),g=out.getContext('2d');
-  let y=pad;partes.forEach(o=>{const h=o.b.y1-o.b.y0+1;g.drawImage(o.c,x0,o.b.y0,x1-x0+1,h,pad,y,x1-x0+1,h);o.dx=pad-x0-o.s.x;o.dy=y-o.b.y0-o.s.y;y+=h+pad;});
+  let y=pad;partes.forEach(o=>{const h=o.b.y1-o.b.y0+1;g.drawImage(o.c,x0,o.b.y0,x1-x0+1,h,pad,y,x1-x0+1,h);o.hd=[o.s.x+x0,o.s.y+o.b.y0,Math.min(x1-x0+1,o.c.width-x0),h,pad,y];o.dx=pad-x0-o.s.x;o.dy=y-o.b.y0-o.s.y;y+=h+pad;});
   return{u:out.toDataURL('image/jpeg',.85),cv:out,partes};}
 function bqMeta(pages,q,m,r){const P=bqPix(r.cv),meta={},W=r.cv.width,H=r.cv.height;
   const map=(p,x,y)=>{const o=r.partes.find(o=>o.s.p===p&&y>=o.s.y&&y<o.s.y+o.s.h&&x>=o.s.x-4&&x<o.s.x+o.s.w);return o?{x:x+o.dx,y:y+o.dy}:null;};
@@ -4722,14 +4757,24 @@ function bqLimpaMargens(pages){const chave=l=>l.s.replace(/\d+/g,'#').trim().toL
   pages.forEach(pg=>{const g=pg.cv.getContext('2d');g.fillStyle='#fff';pg.linhas=pg.linhas.filter(l=>{const margem=l.y<pg.h*.08||l.y>pg.h*.92;
     if(!margem||/^\s*(\(?[a-eA-E][\)\.]|\d{1,3}\s?\.(?!\d))/.test(l.s))return true;
     const rep=(cont.get(chave(l))||{size:0}).size>1&&l.s.length>2,pag=l.y>pg.h*.92&&/^\s*(p[áa]g(ina|\.)?\s*)?\d{1,3}(\s*(\/|de)\s*\d{1,3})?\s*$/i.test(l.s);
-    if(!rep&&!pag)return true;g.fillRect(l.x-4,l.y-l.h*1.05,l.fim-l.x+8,l.h*1.4);return false;});});}
+    if(!rep&&!pag)return true;const a=[l.x-4,l.y-l.h*1.05,l.fim-l.x+8,l.h*1.4];g.fillRect(...a);(pg.apaga||(pg.apaga=[])).push(a);return false;});});}
+// desenha de novo, com o dobro de pontos, só as páginas que têm questão (uma de cada vez)
+async function bqNitido(doc,pages,rec,imgs){const K=2,HD=new Map();
+  for(const p of [...new Set(rec.flatMap(([,r])=>r.partes.map(o=>o.s.p)))]){
+    const pg=await doc.getPage(p+1),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1400*K/v1.width}),cv=bqCanvas(Math.round(v1.width*vp.scale),Math.round(v1.height*vp.scale)),g=cv.getContext('2d');
+    await pg.render({canvasContext:g,viewport:vp}).promise;g.fillStyle='#fff';(pages[p].apaga||[]).forEach(a=>g.fillRect(a[0]*K,a[1]*K,a[2]*K,a[3]*K));
+    for(const [n,r] of rec){const P=r.partes.filter(o=>o.s.p===p);if(!P.length)continue;let c=HD.get(n);if(!c){c=bqCanvas(r.cv.width*K,r.cv.height*K);HD.set(n,c);}
+      const q=c.getContext('2d');P.forEach(o=>{const [sx,sy,w,h,dx,dy]=o.hd;q.drawImage(cv,sx*K,sy*K,w*K,h*K,dx*K,dy*K,w*K,h*K);});}
+    cv.width=cv.height=1;}
+  for(const [n,r] of rec){const c=HD.get(n);if(!c)continue;imgs[n]=resMarca(c.toDataURL('image/jpeg',.9),K);if(PDFMETA[n])PDFMETA[n].h=bqHash(r.u);c.width=c.height=1;}}
 pdfQuestoes=async function(buf){
   const lib=pdfjsLoad(),doc=await lib.getDocument({data:new Uint8Array(buf),useSystemFonts:true,isEvalSupported:false}).promise;
   if(doc.numPages>30)throw new Error('paginas');
   const pages=[];for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1400/v1.width}),cv=bqCanvas(Math.round(v1.width*vp.scale),Math.round(v1.height*vp.scale)),g=cv.getContext('2d');await pg.render({canvasContext:g,viewport:vp}).promise;pages.push({cv,w:cv.width,h:cv.height,linhas:pdfLinhas((await pg.getTextContent()).items,vp)});}
-  const {M,cols}=pdfMarcas(pages),imgs={};PDFMETA={};bqLimpaMargens(pages);
-  if(M.length)pdfTrechos(pages,M,cols).forEach((q,i)=>{const r=bqRecorte(pages,q.seg);if(!r)return;imgs[q.n]=r.u;try{PDFMETA[q.n]=bqMeta(pages,q,M[i],r);}catch(e){console.error(e);}});
-  pages.forEach(p=>{p.cv.width=p.cv.height=1;});try{doc.destroy();}catch(e){}
+  const {M,cols}=pdfMarcas(pages),imgs={},rec=[];PDFMETA={};bqLimpaMargens(pages);
+  if(M.length)pdfTrechos(pages,M,cols).forEach((q,i)=>{const r=bqRecorte(pages,q.seg);if(!r)return;imgs[q.n]=r.u;rec.push([q.n,r]);try{PDFMETA[q.n]=bqMeta(pages,q,M[i],r);}catch(e){console.error(e);}});
+  pages.forEach(p=>{p.cv.width=p.cv.height=1;});
+  try{await bqNitido(doc,pages,rec,imgs);}catch(e){console.error(e);}try{doc.destroy();}catch(e){}
   return imgs;};
 
 const BQ_EST=[['q',/^\s*quest[ãa]o\s*(?:n[º°o]\.?\s*)?0*(\d{1,3})(?!\d)/i],['.',/^\s*(\d{1,3})\s?\.(?!\d)/],[')',/^\s*(\d{1,3})\)(?=\s|$|\D)/],['-',/^\s*(\d{1,3})\s?[-–—](?=\s+[^\d\s]|\s*$)/]];
@@ -4750,7 +4795,7 @@ function bqNumPdf(P,x,m){const yt=m.y-m.h*.95,yb=m.y+m.h*.2;if(m.est==='.'||!m.e
   return fim>x0?{x:x0-3,y:Math.round(yt)-2,w:fim-x0+7,h:Math.round(yb-yt)+3}:null;}
 
 // ----- compor a questão: máscaras, alternativas e número novo -----
-async function bqBase(e,u){const im=await bqLoad(u),cv=bqCanvas(im.naturalWidth,im.naturalHeight),g=cv.getContext('2d');g.drawImage(im,0,0);
+async function bqBase(e,u){const im=await bqLoad(u),cv=bqCanvas(im.naturalWidth,im.naturalHeight),g=cv.getContext('2d');cv.res=resDe(u);g.drawImage(im,0,0);
   g.fillStyle='#fff';(e.boxes||[]).forEach(b=>{const r=bqAbs(b,cv.width,cv.height);g.fillRect(r.x,r.y,r.w,r.h);});bqEdits(g,e,cv.width,cv.height);return cv;}
 // ----- alternativas: a letra fica parada, só o conteúdo muda de lugar -----
 // peças de tinta ligadas entre si (letras, parênteses, figuras)
@@ -4791,8 +4836,8 @@ function bqAutoAlts(cv,nopt,daAval){const C=bqPecas(bqPix(cv)).filter(c=>c.h>1);
     if(F.length>=4){const S=F.slice(-4);if(new Set(S.map(m=>Math.round(m.x/20))).size===2&&Math.abs(S[0].y-S[1].y)<mh*.8&&Math.abs(S[2].y-S[3].y)<mh*.8)return{grade:1};}}
   return null;}
 function bqAchaAlts(e,cv){if(e.man||(e.alts&&e.alts.length>=4&&!e.auto))return'';
-  const r=bqAutoAlts(cv,e.nopt,!!e.avId);
-  if(r&&r.alts){e.alts=r.alts.map(t=>bqRel(t,cv.width,cv.height));e.auto=1;return'';}
+  const m=bqMenor(cv),r=bqAutoAlts(m,e.nopt,!!e.avId);
+  if(r&&r.alts){e.alts=r.alts.map(t=>bqRel(t,m.width,m.height));e.auto=1;return'';}
   delete e.alts;return r&&r.grade?'As alternativas estão em duas colunas e não sei a ordem delas. Marque na mão, de A até D.':'Não identifiquei as letras das alternativas nesta imagem.';}
 function bqLayout(e,cv){const W=cv.width,H=cv.height,P=bqPix(cv),A=e.alts.map(a=>bqAbs(a,W,H));
   const mh=A.map(a=>a.h).sort((x,y)=>x-y)[(A.length-1)>>1],rows=[];
@@ -4826,25 +4871,25 @@ function bqTrocar(e,cv,perm){bqAchaAlts(e,cv);if(!e.alts)return null;const L=bqL
     g.drawImage(p.src,p.o.sx,p.o.sy,p.o.w,p.o.h,p.x,r.y+Math.round(p.o.oy*p.k),p.o.w*p.k,p.o.h*p.k);
     g.drawImage(cv,m.x,m.y,m.w-1,m.h,m.x,r.y,m.w-1,m.h);g.globalCompositeOperation='source-over';}
   if(resto)g.drawImage(cv,0,resto[0],W,hr,0,Math.ceil(y),W,hr);
-  return out;}
+  out.res=cv.res;return out;}
 function bqNumero(e,cv,n){const b=(e.boxes||[]).find(x=>x.n),txt=b&&b.q?'Questão '+n:n+'.';let r=b?bqAbs(b,e.w,e.ih):null;
   const P=b?null:bqPix(cv),f=b?null:bqFaixas(P,0,Math.min(cv.height,200))[0];
-  const alt=r?Math.min(r.h-6,24):f?Math.min(20,f[1]-f[0]):18,fs=Math.round(Math.max(16,alt/.72));
+  const k=cv.res||1,alt=r?Math.min(r.h-6*k,24*k):f?Math.min(20*k,f[1]-f[0]):18*k,fs=Math.round(Math.max(16*k,alt/.72));
   const t=cv.getContext('2d');t.font='bold '+fs+'px Arial,Helvetica,sans-serif';const tw=Math.ceil(t.measureText(txt).width);
   const right=r?r.x+r.w-3:0,pad=Math.max(0,tw+4-right+(r?0:8)),out=bqCanvas(cv.width+pad,cv.height),g=out.getContext('2d');
   g.drawImage(cv,pad,0);g.fillStyle='#000';g.font=t.font;g.textAlign='right';g.textBaseline='alphabetic';
-  g.fillText(txt,r?pad+right:pad,r?r.y+r.h-3:f?f[0]+fs*.74:fs);return out;}
+  g.fillText(txt,r?pad+right:pad,r?r.y+r.h-3*k:f?f[0]+fs*.74:fs);out.res=k;return out;}
 let bqCrP=null;
 function bqCriador(){return bqCrP||(bqCrP=new Promise((ok,no)=>{const src=document.getElementById('bqCrSrc'),sc=document.createElement('script');sc.textContent=src.textContent;document.head.appendChild(sc);if(window.BQCR)ok(window.BQCR);else{bqCrP=null;no(new Error('criador'));}}));}
 async function bqCriar_q(op){try{(await bqCriador()).abrir(op);}catch(e){console.error(e);infoBox('<p>Não consegui abrir a tela de fazer questão.</p>');}}
 async function bqCompor(e,n,perm){const u=await bqImg(e.id);if(!u)return null;
-  if(e.doc){if(!n&&!perm)return u;return(await bqCriador()).render(e.doc,{n,perm}).toDataURL('image/jpeg',.92);}
-  let cv=await bqBase(e,u);if(perm){cv=bqTrocar(e,cv,perm);if(!cv)return null;}if(n)cv=bqNumero(e,cv,n);return cv.toDataURL('image/jpeg',.9);}
+  if(e.doc){try{return resMarca((await bqCriador()).render(e.doc,{n,perm}).toDataURL('image/jpeg',.9),3);}catch(z){if(!n&&!perm)return u;throw z;}}
+  let cv=await bqBase(e,u);if(perm){cv=bqTrocar(e,cv,perm);if(!cv)return null;}if(n)cv=bqNumero(e,cv,n);return resMarca(cv.toDataURL('image/jpeg',.9),cv.res);}
 
 // ----- entrada no banco -----
-async function bqNova(u,meta,info){const h=bqHash(u);if(bqAll().some(b=>b.h===h||(info.avId&&b.avId===info.avId&&b.num===info.num)))return'dup';
+async function bqNova(u,meta,info){const h=(meta&&meta.h)||bqHash(u);if(bqAll().some(b=>b.h===h||(info.avId&&b.avId===info.avId&&b.num===info.num)))return'dup';
   const im=await bqLoad(u),cv=bqCanvas(im.naturalWidth,im.naturalHeight);cv.getContext('2d').drawImage(im,0,0);meta=meta||{};
-  let num=meta.num;if(!num){const t=bqAutoNum(bqPix(cv));if(t)num=bqRel(t,cv.width,cv.height);}
+  let num=meta.num;if(!num){cv.res=resDe(u);const m=bqMenor(cv),t=bqAutoNum(bqPix(m));if(t)num=bqRel(t,m.width,m.height);}
   const e=Object.assign({id:uid(),h,w:cv.width,ih:cv.height,boxes:num?[Object.assign({n:1},num)]:[],criada:Date.now(),usos:{}},info);
   if(meta.alts){e.alts=meta.alts;e.fmt=meta.fmt;}if(meta.lado)e.lado=1;
   await bqdbDo('readwrite',s=>s.put(u,e.id));BQC[e.id]=u;bqAll().push(e);return e;}
@@ -5002,8 +5047,8 @@ function bqCortes(e,depois){bqImg(e.id).then(async u=>{if(!u)return;const cv=awa
   const draw=()=>{ed.querySelectorAll('.bqBx').forEach(x=>x.remove());T.forEach((t,i)=>{const b=bqRel(t,cv.width,cv.height);ed.insertAdjacentHTML('beforeend','<div class="bqBx on" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%"><em>'+BQL[i]+'</em></div>');});
     m.querySelector('#bqIns').textContent=T.length<n?'Toque em cima da letra da alternativa '+BQL[T.length]+'.':'Pronto. Confira as marcas.';m.querySelector('[data-x="ok"]').disabled=T.length!==n;};draw();
   ed.addEventListener('click',ev=>{if(T.length>=n)return;const r=ed.getBoundingClientRect(),x=Math.round((ev.clientX-r.left)/r.width*cv.width),y=Math.round((ev.clientY-r.top)/r.height*cv.height);
-    const F=bqFaixas(P,0,cv.height);let f=null,d=30;F.forEach(q=>{const z=y<q[0]?q[0]-y:y>q[1]?y-q[1]:0;if(z<d){d=z;f=q;}});if(!f){toast('Toque mais perto da letra');return;}
-    const bh=Math.min(f[1]-f[0],40),h=bh*1.15;let x0=x,g=0,i=x;const tem=c=>{for(let yy=f[0];yy<f[1];yy++)if(c>=0&&c<cv.width&&P.ink(c,yy))return true;return false;};
+    const F=bqFaixas(P,0,cv.height);let f=null,d=30*(cv.res||1);F.forEach(q=>{const z=y<q[0]?q[0]-y:y>q[1]?y-q[1]:0;if(z<d){d=z;f=q;}});if(!f){toast('Toque mais perto da letra');return;}
+    const bh=Math.min(f[1]-f[0],40*(cv.res||1)),h=bh*1.15;let x0=x,g=0,i=x;const tem=c=>{for(let yy=f[0];yy<f[1];yy++)if(c>=0&&c<cv.width&&P.ink(c,yy))return true;return false;};
     while(i>0&&g<=h*.27){if(tem(i)){x0=i;g=0;}else g++;i--;}
     const t=bqToken(P,x0-2,f[0],f[1],h,false);if(!t||T.some(z=>Math.abs(z.x-t.x)<z.w&&Math.abs(z.y-t.y)<z.h*.6)){toast('Toque na próxima letra');return;}if(T.length){const lm=Math.min(...T.map(z=>z.w));if(t.w>lm*1.2)t.w=lm+1;}T.push(t);draw();});
   m.addEventListener('change',ev=>{if(ev.target.dataset.n!==undefined){n=+ev.target.value;T=T.slice(0,n);draw();}});
@@ -5057,7 +5102,7 @@ async function bqCriar(){const S=provaSel();if(!PV.nome.trim()){toast('Dê um no
 // ----- imprimir prova e gabarito -----
 async function bqImprimir(av){let d=QCACHE[av.id];if(!d)try{d=await qdbDo('readonly',s=>s.get(av.id));}catch(e){}
   if(!d){infoBox('<p>As imagens desta prova não estão neste aparelho.</p>');return;}
-  const L=[];for(let k=1;k<=av.nq;k++)if(d.imgs[k]){const im=await bqLoad(d.imgs[k]);L.push({u:d.imgs[k],w:im.naturalWidth/6.67,h:im.naturalHeight/6.67});}
+  const L=[];for(let k=1;k<=av.nq;k++)if(d.imgs[k]){const im=await bqLoad(d.imgs[k]);const px=6.67*resDe(d.imgs[k]);L.push({u:d.imgs[k],w:im.naturalWidth/px,h:im.naturalHeight/px});}
   const t=turmaById(av.turmaId),duas=L.filter(q=>q.w<=100).length>=L.length*.8,cw=duas?92:186,H=262,H1=H-36;
   const pags=[];let pg=null,col=0,y=0;const nova=()=>{pg=[[],[]];pags.push(pg);col=0;y=0;};nova();
   L.forEach(q=>{let k=Math.min(1,cw/q.w),h=q.h*k;const max=pags.length===1?H1:H;if(h>max){k*=max/h;h=max;}
@@ -5157,7 +5202,7 @@ function bqEditar(e){const usada=Object.values(e.usos||{}).some(x=>x.tot);
 function bqTexto(e,nova,salvou){bqImg(e.id).then(async u=>{if(!u){infoBox('<p>A imagem não está neste aparelho.</p>');return;}
   const B=JSON.parse(JSON.stringify(e.edits||[]));let sel=B.length?0:-1;
   const base=await bqBase(Object.assign({},e,{edits:[]}),u),W=base.width,H=base.height;
-  const hs=(e.alts||[]).map(a=>a.h*e.ih),sz=Math.round(Math.max(16,Math.min(40,hs.length?(hs[0]-6)/.94:26)));
+  const hs=(e.alts||[]).map(a=>a.h*e.ih),R=base.res||1,sz=Math.round(Math.max(16*R,Math.min(40*R,hs.length?(hs[0]-6*R)/.94:26*R)));
   const m=modal('<h2>'+(nova?'Variação '+e.v:'Editar o texto')+'</h2><p class="muted tight">Ponha uma caixa sobre o trecho, arraste, ajuste o tamanho e escreva o que entra no lugar. Caixa sem texto só apaga.</p><div class="bqScroll"><div class="bqEd"><img alt=""></div></div>'
    +'<div class="bqTam"><button type="button" data-x="add">'+ico('plus',18)+' Nova caixa</button><button type="button" data-x="zoom">Ampliar</button></div><div class="bqTx"><div class="bqTam bqSeta"><button type="button" data-x="ml" aria-label="Mover para a esquerda">←</button><button type="button" data-x="mu" aria-label="Mover para cima">↑</button><button type="button" data-x="md" aria-label="Mover para baixo">↓</button><button type="button" data-x="mr" aria-label="Mover para a direita">→</button></div><label>Texto da caixa marcada<textarea data-t rows="2"></textarea></label><div class="bqTam"><button type="button" data-x="me">Letra −</button><button type="button" data-x="ma">Letra +</button><button type="button" data-x="neg">Negrito</button><button type="button" data-x="rem">Tirar caixa</button></div></div>'
    +'<label>Gabarito'+bqSelKey(e.key,e.alts?e.alts.length:(e.nopt||5),'data-g')+'</label><div class="btns"><button class="btn2" data-x="no">Cancelar</button><button class="btn" data-x="ok">Salvar</button></div>');
@@ -5810,7 +5855,7 @@ function renderQ(doc,op){op=op||{};const W=620,sz=26,pad=6,perm=op.perm||null;
   const st=seqBox(doc.stem,sz,null,W-pad*2-ind,0);
   const rot=sz*1.45,alts=Array.from({length:doc.n},(_,i)=>seqBox(doc.alts[perm?perm[i]:i],sz,null,W-pad*2-ind-rot,0));
   let H=pad+st.a+st.d+sz*.7;alts.forEach(a=>H+=a.a+a.d+sz*.4);H+=pad;
-  const cv=document.createElement('canvas');cv.width=W;cv.height=Math.ceil(H);const g=cv.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,W,cv.height);g.fillStyle='#000';g.strokeStyle='#000';
+  const K=3,cv=document.createElement('canvas');cv.width=W*K;cv.height=Math.ceil(H)*K;const g=cv.getContext('2d',{willReadFrequently:true});g.scale(K,K);g.fillStyle='#fff';g.fillRect(0,0,W,Math.ceil(H));g.fillStyle='#000';g.strokeStyle='#000';
   if(num)num.draw(g,pad,pad+st.a);st.draw(g,pad+ind,pad+st.a);
   let y=pad+st.a+st.d+sz*.7;alts.forEach((a,i)=>{const by=y+a.a;txt(LET[i]+')',sz).draw(g,pad+ind,by);a.draw(g,pad+ind+rot,by);y=by+a.d+sz*.4;});
   return cv;}
@@ -5862,9 +5907,8 @@ function apaga(){if(C.rg&&C.rg.b>C.rg.a){guarda('del');tiraRg();mudou();return;}
 function apagaEst(){const P=pai();if(P){guarda('del');apagaObj(P.seq,P.i);mudou();return;}const a=C.seq[C.i-1]||C.seq[C.i];if(a&&!isS(a)){guarda('del');const k=C.seq.indexOf(a);apagaObj(C.seq,k);mudou();}else toast('Toque dentro da estrutura que quer apagar');}
 function proxima(){const P=pai();
   if(P){if(P.k+1<P.o.s.length)foco(C.f,P.o.s[P.k+1],P.o.s[P.k+1].length);else foco(C.f,P.seq,P.i+1);}
-  else{const k=C.seq.findIndex((o,j)=>j>=C.i&&!isS(o)&&o.s);if(k>=0)foco(C.f,C.seq[k].s[0],C.seq[k].s[0].length);else if(C.f<C.doc.n){const f=C.f+1;foco(f,raiz(f),raiz(f).length);}else{fimDasCaixas();return;}}
+  else{const k=C.seq.findIndex((o,j)=>j>=C.i&&!isS(o)&&o.s);if(k>=0)foco(C.f,C.seq[k].s[0],C.seq[k].s[0].length);else if(C.f<C.doc.n){const f=C.f+1;foco(f,raiz(f),raiz(f).length);}else{irPasso(2);return;}}
   pinta(true);campo();}
-function fimDasCaixas(){C.ta.blur();C.painel=false;painel();pinta();const m=C.el.querySelector('.crFim');if(m)m.scrollIntoView({block:'start',behavior:'smooth'});toast('Fim das caixas. Confira o gabarito e o descritor.');}
 function anda(d){const P=pai();C.sel=null;C.rg=null;C.ult='';
   if(d>0){if(C.i<C.seq.length){const o=C.seq[C.i];if(!isS(o)&&o.s)foco(C.f,o.s[0],0);else C.i++;}else if(P){if(P.k+1<P.o.s.length)foco(C.f,P.o.s[P.k+1],0);else foco(C.f,P.seq,P.i+1);}}
   else{if(C.i>0){const o=C.seq[C.i-1];if(!isS(o)&&o.s)foco(C.f,o.s[o.s.length-1],o.s[o.s.length-1].length);else C.i--;}else if(P){if(P.k>0)foco(C.f,P.o.s[P.k-1],P.o.s[P.k-1].length);else foco(C.f,P.seq,P.i);}}
@@ -5900,9 +5944,9 @@ function acaoSel(a){if(a==='copiar'){if(copiar())toast('Copiado');}else if(a==='
   else{C.rg=null;pinta();campo();}}
 
 const zoomDe=f=>C.z[f?1:0];
-function desenhaCampo(cv,f){const s=raiz(f),wrap=cv.parentNode,W=Math.max(120,wrap.clientWidth),sz=20,z=zoomDe(f),ativo=C.f===f;
+function desenhaCampo(cv,f){const s=raiz(f),wrap=cv.parentNode,W=Math.max(120,wrap.clientWidth),sz=23,z=zoomDe(f),ativo=C.f===f,alto=C.el.querySelector('.crCorpo').clientHeight,min=f?Math.max(66,(alto-110)/C.doc.n-12):Math.max(150,alto-70);
   const E={hits:[],figs:[],ativa:ativo?C.seq:null,sel:ativo?C.sel:null};
-  const L=W/z,box=seqBox(s,sz,E,L-20,0),vazio=!s.length,Wc=Math.max(L,(box.w||0)+20),H=Math.ceil(Math.max(box.a+box.d+24,f?56:190));
+  const L=W/z,box=seqBox(s,sz,E,L-20,0),vazio=!s.length,Wc=Math.max(L,(box.w||0)+20),H=Math.ceil(Math.max(box.a+box.d+24,min/z));
   const dpr=Math.min(3,window.devicePixelRatio||1,Math.sqrt(9e6/(Wc*H*z*z)));
   cv.width=Math.round(Wc*z*dpr);cv.height=Math.round(H*z*dpr);cv.style.width=Wc*z+'px';cv.style.height=H*z+'px';const g=cv.getContext('2d');g.scale(dpr*z,dpr*z);g.fillStyle='#fff';g.fillRect(0,0,Wc,H);
   if(vazio){g.fillStyle='#8a94a6';g.font='17px '+FONTE;g.fillText(f?'Alternativa '+LET[f-1].toUpperCase():'Toque aqui e escreva o enunciado',17,30);}
@@ -5916,7 +5960,7 @@ function desenhaCampo(cv,f){const s=raiz(f),wrap=cv.parentNode,W=Math.max(120,wr
     else if(h&&C.seq.length){for(const ln of h.linhas){const st=ln.st.find(x=>x[0]===C.i);if(st){g.fillStyle='#2563eb';g.fillRect(st[1]-1,ln.base-sz*.82,2.5,sz*1.08);C.cx=st[1];break;}}}
     else if(h){g.fillStyle='#2563eb';g.fillRect(h.x+(s===C.seq?2:h.w/2),h.y+2,2.5,sz*.95);C.cx=h.x;}}
   cv._E=E;cv._H=alcas;}
-function pinta(rolar){if(!C)return;barra();estrutBt();C.el.querySelectorAll('canvas[data-cf]').forEach(cv=>{const f=+cv.dataset.cf;cv.closest('.crCampo').classList.toggle('on',C.f===f);desenhaCampo(cv,f);});
+function pinta(rolar){if(!C)return;if(C.passo<2&&(C.f?1:0)!==C.passo){C.passo=C.f?1:0;campos();return;}barra();estrutBt();C.el.querySelectorAll('canvas[data-cf]').forEach(cv=>{const f=+cv.dataset.cf;cv.closest('.crCampo').classList.toggle('on',C.f===f);desenhaCampo(cv,f);});
   C.el.querySelectorAll('[data-gab]').forEach(b=>b.classList.toggle('on',C.doc.key===b.dataset.gab));
   if(rolar){const c=C.el.querySelector('.crCampo.on');if(c){c.scrollIntoView({block:'nearest'});segueCursor(c);}}}
 function segueCursor(c){const d=c.firstChild,z=zoomDe(C.f),x=(C.cx||0)*z;if(x<d.scrollLeft+20||x>d.scrollLeft+d.clientWidth-20)d.scrollLeft=Math.max(0,x-d.clientWidth/2);}
@@ -5942,7 +5986,7 @@ function icone(t){const cv=document.createElement('canvas'),dpr=2;let o;if(t.sta
 function miniFig(k){const cv=document.createElement('canvas'),f=figNova(k);f.nom=false;f.med=false;f.rt=false;cv.width=160;cv.height=Math.round(figAlt(f)*.4);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);figDraw(g,f,0,0,160);return cv.toDataURL();}
 const favs=()=>Array.isArray(DB.favQ)?DB.favQ:[];
 function marcaFav(id){const L=favs().slice(),i=L.indexOf(id);if(i<0)L.push(id);else L.splice(i,1);DB.favQ=L;save();toast(i<0?'Guardado nos favoritos':'Saiu dos favoritos');painel();}
-function painel(){const P=C.el.querySelector('.crPainel'),aba=C.aba==='abc'?'123':C.aba;P.classList.toggle('fechado',C.painel===false);P.classList.toggle('txt',C.aba==='Texto');barra();
+function painel(){const P=C.el.querySelector('.crPainel'),aba=C.aba==='abc'?'123':C.aba;P.classList.toggle('fechado',C.painel===false);C.el.querySelector('.crRodape').hidden=C.passo!==2&&C.painel!==false;P.classList.toggle('txt',C.aba==='Texto');barra();
   P.querySelectorAll('.crAbas [data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===aba));
   const K=P.querySelector('.crTeclas'),rola=K.dataset.de===C.aba?K.scrollTop:0;K.dataset.de=C.aba;
   const F=favs(),cl=id=>F.includes(id)?' class="fav"':'';
@@ -6018,17 +6062,29 @@ function desenhar(){const m=document.createElement('div');m.className='crFig';
 
 // ----- abrir, salvar, fechar -----
 function ajusta(){if(!C)return;const v=window.visualViewport,h=v?v.height:innerHeight,menor=C.h&&h<C.h-80;C.h=h;C.el.style.height=h+'px';C.el.style.top=(v?v.offsetTop:0)+'px';C.el.classList.toggle('crBaixa',h<600);if(menor&&C.seq)setTimeout(()=>{if(C)pinta(true);},60);}
-function fecha(){salvaR();document.removeEventListener('selectionchange',cursorDoCampo);CLIP.c=C.clip;CLIP.t=C.clipTxt;const v=window.visualViewport;if(v){v.removeEventListener('resize',ajusta);v.removeEventListener('scroll',ajusta);}window.removeEventListener('resize',redes);document.removeEventListener('visibilitychange',salvaR);window.removeEventListener('pagehide',salvaR);C.el.remove();C=null;document.documentElement.classList.remove('crAberto');}
+function fecha(){salvaR();if(C.ro)C.ro.disconnect();document.removeEventListener('selectionchange',cursorDoCampo);CLIP.c=C.clip;CLIP.t=C.clipTxt;const v=window.visualViewport;if(v){v.removeEventListener('resize',ajusta);v.removeEventListener('scroll',ajusta);}window.removeEventListener('resize',redes);document.removeEventListener('visibilitychange',salvaR);window.removeEventListener('pagehide',salvaR);C.el.remove();C=null;document.documentElement.classList.remove('crAberto');}
 function redes(){ajusta();pinta(true);}
-function campos(){const B=C.el.querySelector('.crCorpo'),L=LET.slice(0,C.doc.n).split(''),y=B.scrollTop;
+function campos(){const B=C.el.querySelector('.crCorpo'),L=LET.slice(0,C.doc.n).split(''),p=C.passo,y=C.visto===p?B.scrollTop:0;C.visto=p;
   const zm=f=>'<span class="crZm"><button type="button" data-zm="-" data-f2="'+f+'" aria-label="Diminuir o zoom">−</button><button type="button" data-zm="+" data-f2="'+f+'" aria-label="Aumentar o zoom">+</button></span>';
-  B.innerHTML='<div class="crRot crLinha"><span>Enunciado</span>'+zm(0)+'</div><div class="crCampo crGrande"><div><canvas data-cf="0"></canvas></div></div>'
-    +'<div class="crRot crLinha"><span>Alternativas</span>'+zm(1)+'<div class="seg">'+[4,5].map(n=>'<button type="button" data-n="'+n+'"'+(C.doc.n===n?' class="on"':'')+'>'+(n===4?'A–D':'A–E')+'</button>').join('')+'</div></div>'
-    +L.map((l,i)=>'<div class="crAlt"><button type="button" data-gab="'+l.toUpperCase()+'" aria-label="Gabarito '+l.toUpperCase()+'">'+l.toUpperCase()+'</button><div class="crCampo"><div><canvas data-cf="'+(i+1)+'"></canvas></div></div></div>').join('')
-    +'<p class="crDica">Toque na letra para marcar o gabarito. Segure o dedo no texto para selecionar. Abra dois dedos para dar zoom.</p>'
+  const gab=l=>l.toUpperCase();
+  if(p===0)B.innerHTML='<div class="crRot crLinha"><span>Enunciado</span>'+zm(0)+'</div><div class="crCampo crGrande"><div><canvas data-cf="0"></canvas></div></div>';
+  else if(p===1)B.innerHTML='<div class="crRot crLinha"><span>Alternativas</span>'+zm(1)+'<div class="seg">'+[4,5].map(n=>'<button type="button" data-n="'+n+'"'+(C.doc.n===n?' class="on"':'')+'>'+(n===4?'A–D':'A–E')+'</button>').join('')+'</div></div>'
+    +L.map((l,i)=>'<div class="crAlt"><button type="button" data-gab="'+gab(l)+'" aria-label="Gabarito '+gab(l)+'"'+(C.doc.key===gab(l)?' class="on"':'')+'>'+gab(l)+'</button><div class="crCampo"><div><canvas data-cf="'+(i+1)+'"></canvas></div></div></div>').join('')
+    +'<p class="crDica">Toque na letra para marcar o gabarito.</p>';
+  else{const F=faltas(C.doc);B.innerHTML='<div class="crRot">Como vai sair</div><button type="button" class="crFolha" data-cx="ver"><img alt="Como a questão sai na prova" src="'+renderQ(C.doc,{n:1}).toDataURL('image/jpeg',.9)+'"></button>'
+    +'<div class="crRot crSep">Gabarito</div><div class="bqLts">'+L.map(l=>'<button type="button" data-gab="'+gab(l)+'"'+(C.doc.key===gab(l)?' class="on"':'')+'>'+gab(l)+'</button>').join('')+'</div>'
     +'<div class="crFim bqFicha"><div class="crMeta"><label>Descritor<input data-md="desc" list="bqDl" autocapitalize="characters" placeholder="Ex.: D7" value="'+esc(C.doc.desc)+'"></label><label>Nível<select data-md="nivel">'+[['','–'],['f','Fácil'],['m','Média'],['d','Difícil']].map(o=>'<option value="'+o[0]+'"'+(C.doc.nivel===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></div></div>'+bqOptDesc()
-    +'<div class="crBts"><button type="button" data-cx="ver">Ver como sai na prova</button><button type="button" class="pri" data-cx="salvar">Salvar questão</button></div><button type="button" class="crZera" data-cx="zera">'+(C.id?'Desfazer alterações':'Começar do zero')+'</button>';
-  B.scrollTop=y;pinta();}
+    +(F.length?'<div class="crFalta">'+ico('alert',20)+'<div><b>Falta para salvar</b>'+F.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></div>':'')
+    +'<button type="button" class="crZera" data-cx="zera">'+(C.id?'Desfazer alterações':'Começar do zero')+'</button>';}
+  rodape();B.scrollTop=y;pinta();}
+// barra das etapas e botões de baixo (aparecem quando o teclado do app está fechado)
+function rodape(){const p=C.passo,P=C.el.querySelector('.crPainel'),R=C.el.querySelector('.crRodape');
+  C.el.querySelectorAll('.crPassos button').forEach(b=>b.classList.toggle('on',+b.dataset.passo===p));
+  P.hidden=p===2;R.hidden=p!==2&&C.painel!==false;
+  R.innerHTML=(p?'<button type="button" data-passo="'+(p-1)+'">Voltar</button>':'')+(p<2?'<button type="button" class="pri" data-passo="'+(p+1)+'">'+(p?'Nível e descritor':'Alternativas')+ico('chevR',17)+'</button>':'<button type="button" class="pri" data-cx="salvar">Salvar questão</button>');}
+function irPasso(p){if(!C)return;C.passo=p;C.sel=null;C.rg=null;C.ta.blur();
+  if(p<2){if(p===0)foco(0,C.doc.stem,C.doc.stem.length);else if(!C.f)foco(1,C.doc.alts[0],C.doc.alts[0].length);C.painel=true;}
+  campos();painel();if(p<2){pinta(true);if(C.aba==='Texto')teclar();else campo();}}
 
 const CLIP={c:null,t:''};
 function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||null,e=id?bqGet(id):null;
@@ -6036,17 +6092,17 @@ function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||nul
   const doc=R?R.doc:orig?JSON.parse(JSON.stringify(orig)):docNovo();if(!R&&e){doc.desc=e.desc||'';doc.key=e.key||'';doc.nivel=e.nivel||'';}
   const el=document.createElement('div');el.className='crTela';
   const fer=(a,r,c,cls)=>'<button type="button" data-f="'+a+'" aria-label="'+r+'"'+(cls?' class="'+cls+'"':'')+'>'+c+'</button>',sl=(a,t)=>'<button type="button" data-sl="'+a+'">'+t+'</button>';
-  el.innerHTML='<div class="crTopo"><button type="button" data-cx="sair">Fechar</button><b>'+(id?'Editar questão':base?'Nova variação':'Fazer questão')+'</b><button type="button" class="pri" data-cx="salvar">Salvar</button></div><textarea id="crTxt" aria-label="Texto da caixa" autocapitalize="sentences"></textarea><div class="crCorpo"></div><div class="crPainel">'
+  el.innerHTML='<div class="crTopo"><button type="button" data-cx="sair">Fechar</button><b>'+(id?'Editar questão':base?'Nova variação':'Fazer questão')+'</b><button type="button" class="pri" data-cx="salvar">Salvar</button></div><div class="crPassos">'+['Enunciado','Alternativas','Nível'].map((n,i)=>'<button type="button" data-passo="'+i+'"><i>'+(i+1)+'</i>'+n+'</button>').join('')+'</div><textarea id="crTxt" aria-label="Texto da caixa" autocapitalize="sentences"></textarea><div class="crCorpo"></div><div class="crPainel">'
    +'<div class="crFer">'+fer('esq','Cursor para a esquerda','◂')+fer('dir','Cursor para a direita','▸')+fer('apaga','Apagar','⌫')+fer('desf','Desfazer',ico('undo',21))+fer('selec','Selecionar texto','Selecionar','tx')+'<button type="button" data-f="apest" hidden>Apagar estrutura</button>'+fer('prox','Próxima caixinha','Próxima '+ico('chevR',17),'larga')+fer('fecha','Ocultar teclado',ico('chevD',21))+'</div>'
    +'<div class="crSel">'+sl('copiar','Copiar')+sl('recortar','Recortar')+sl('colar','Colar')+sl('apagar','Apagar')+sl('tudo','Tudo')+sl('fim','OK')+'</div>'
    +'<div class="crMarca"><span>Toque no que quer guardar ★</span><button type="button" data-marcar="0">Concluir</button></div>'
-   +'<div class="crBaixo"><div class="crAbas">'+ABAS.map(a=>'<button type="button" data-aba="'+a[0]+'">'+a[2]+'<small>'+a[1]+'</small></button>').join('')+'</div><div class="crTeclas"></div></div><button type="button" class="crAbrir" data-f="abre">'+ico('pencil',18)+'Abrir teclado</button></div>';
+   +'<div class="crBaixo"><div class="crAbas">'+ABAS.map(a=>'<button type="button" data-aba="'+a[0]+'">'+a[2]+'<small>'+a[1]+'</small></button>').join('')+'</div><div class="crTeclas"></div></div><button type="button" class="crAbrir" data-f="abre">'+ico('pencil',18)+'Abrir teclado</button></div><div class="crRodape" hidden></div>';
   document.body.appendChild(el);document.documentElement.classList.add('crAberto');
-  C={el,id,base,chave,doc,f:0,seq:null,i:0,sel:null,hist:[],ult:'',ultT:0,aba:'Texto',painel:true,rg:null,z:[1,1],marcar:false,clip:CLIP.c,clipTxt:CLIP.t,sujo:false,naProva:op.naProva,aoSalvar:op.aoSalvar};C.seq=doc.stem;C.i=doc.stem.length;
+  C={el,id,base,chave,doc,f:0,seq:null,i:0,sel:null,hist:[],ult:'',ultT:0,aba:'Texto',painel:true,rg:null,z:[1,1],marcar:false,clip:CLIP.c,clipTxt:CLIP.t,sujo:false,passo:0,visto:0,naProva:op.naProva,aoSalvar:op.aoSalvar};C.seq=doc.stem;C.i=doc.stem.length;
   ajusta();const v=window.visualViewport;if(v){v.addEventListener('resize',ajusta);v.addEventListener('scroll',ajusta);}window.addEventListener('resize',redes);document.addEventListener('visibilitychange',salvaR);window.addEventListener('pagehide',salvaR);
   C.ta=el.querySelector('#crTxt');C.ta.addEventListener('input',()=>{if(C)digitou(C.ta);});
   C.ta.addEventListener('keydown',ev=>{if(C&&!C.rg&&ev.key==='Backspace'&&C.ta.selectionStart===0&&C.ta.selectionEnd===0){ev.preventDefault();apaga();}});
-  document.addEventListener('selectionchange',cursorDoCampo);gestos(el);campos();painel();if(R)toast('Rascunho recuperado');
+  document.addEventListener('selectionchange',cursorDoCampo);gestos(el);campos();painel();if(window.ResizeObserver){let h=0;C.ro=new ResizeObserver(()=>{if(!C||!C.el.isConnected)return;const n=C.el.querySelector('.crCorpo').clientHeight;if(Math.abs(n-h)>8){h=n;pinta();}});C.ro.observe(el.querySelector('.crCorpo'));}if(R)toast('Rascunho recuperado');
   // os botões não tiram o foco do campo de texto, para o teclado não fechar
   const P=el.querySelector('.crPainel');P.addEventListener('mousedown',ev=>{if(ev.target.closest('button'))ev.preventDefault();});
   el.addEventListener('click',ev=>{if(!C)return;const t=ev.target,q=s=>t.closest(s);let x;
@@ -6054,6 +6110,7 @@ function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||nul
     if(C.marcar&&(x=q('[data-fv]'))){marcaFav(x.dataset.fv);return;}
     if((x=q('[data-marcar]'))){C.marcar=x.dataset.marcar==='1';if(C.marcar)C.aba='123';else C.aba='Favoritos';painel();return;}
     if((x=q('[data-sl]'))){acaoSel(x.dataset.sl);return;}
+    if((x=q('[data-passo]'))){irPasso(+x.dataset.passo);return;}
     if((x=q('[data-zm]'))){const f=+x.dataset.f2;mudaZoom(f,zoomDe(f)+(x.dataset.zm==='+'?.4:-.4));return;}
     if(t.tagName==='CANVAS'&&t.dataset.cf!=null){toca(t,ev);return;}
     if(q('.crFig'))return;
@@ -6070,7 +6127,7 @@ function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||nul
       else if(a==='salvar')salvar();
       else if(a==='ver'){bqAmplia(renderQ(C.doc,{n:1}).toDataURL('image/jpeg',.92),'Como fica na prova');}
       else if(a==='zera')confirmBox(C.id?'Voltar para a questão como estava salva?':'Apagar o que está sendo criado e começar do zero?',C.id?'Voltar':'Apagar',()=>{const op={id:C.id,base:C.base,naProva:C.naProva,aoSalvar:C.aoSalvar},k=C.chave;C.sujo=false;fecha();gravaR(k,null);abrir(op);});}});
-  el.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.md;if(!k||!C)return;C.doc[k]=ev.target.value;C.sujo=true;salvaR();});
+  el.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.md;if(!k||!C)return;C.doc[k]=ev.target.value;C.sujo=true;salvaR();if(C.passo===2){const a=C.el.querySelector('.crFalta');if(a&&!faltas(C.doc).length)a.remove();}});
   // ao digitar o descritor, o teclado de fórmulas sai da frente
   el.addEventListener('focusin',ev=>{if(C&&ev.target.dataset&&ev.target.dataset.md){C.painel=false;painel();}});
 }
@@ -6101,7 +6158,7 @@ async function salvar(){if(C.salvando)return;const F=faltas(C.doc);if(F.length){
   const c=C,d=JSON.parse(JSON.stringify(c.doc));d.desc=normDesc(d.desc);
   const e=c.id?bqGet(c.id):null,usada=e&&Object.values(e.usos||{}).some(x=>x.tot);
   const grava=async()=>{c.salvando=true;try{
-    const cv=renderQ(d),u=cv.toDataURL('image/jpeg',.92),id=e?e.id:uid();
+    const cv=renderQ(d),u=resMarca(cv.toDataURL('image/jpeg',.9),3),id=e?e.id:uid();
     await bqdbDo('readwrite',s=>s.put(u,id));BQC[id]=u;
     let n=e;const copia=n?JSON.stringify(n):null;
     if(!n){const b=c.base;n={id,boxes:[{n:1,x:0,y:0,w:0,h:0}],criada:Date.now(),usos:{},avId:'',turma:'',orig:'c'};
