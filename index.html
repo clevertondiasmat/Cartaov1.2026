@@ -1473,6 +1473,55 @@ html[data-graf]{--t0:#16181d;--t1:#20232a;--t2:#30343e;--t3:#2b2f38;--t4:#232833
 .gSave{bottom:calc(5.5rem + var(--sab))}
 .edSheet .gSave{bottom:calc(.8rem + env(safe-area-inset-bottom))}
 .toast{bottom:calc(5rem + var(--sab))}
+
+html.crEdit body>#app,html.crEdit .bqTela{visibility:hidden}
+html.crEdit body{background:var(--card)}
+html body .crTela::after{content:'';position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--card)}
+html body .crTela .crCorpo{padding:.5rem .5rem}
+.crQtd{display:flex;align-items:center;gap:.7rem;margin-top:.4rem;font-size:.82rem}
+.crQtd span{flex:1;opacity:.7}
+html body .crTela .crQtd .seg{flex:none;width:9rem;margin:0}
+html body .crTela .crPainel{display:flex;flex-direction:column;flex:none}
+html body .crTela .crPainel[hidden]{display:none}
+html body .crTela .crPainel:not(.txt):not(.fechado){height:52%}
+html body .crTela .crFer{flex:none;gap:.3rem;width:100%}
+html body .crTela .crFer button{min-height:3.75rem;font-size:1.65rem;border-radius:13px}
+html body .crTela .crFer button.tx{font-size:.85rem}
+html body .crTela .crFer button.larga{font-size:1.05rem}
+html body .crTela .crFer button[data-f="apest"]{font-size:.75rem}
+html body .crTela .crBaixo,html body .crTela .crPainel.txt .crBaixo{flex:1;min-height:0;flex-direction:column;gap:.35rem;width:100%}
+html body .crTela .crBaixo .crAbas,html body .crTela .crPainel.txt .crBaixo .crAbas{flex:none;flex-direction:row;width:100%;gap:.2rem;margin:0}
+html body .crTela .crBaixo .crAbas button{flex:1 1 0;min-width:0;min-height:3.4rem;padding:0;gap:.1rem}
+html body .crTela .crAbas b{font-size:1.1rem}
+html body .crTela .crAbas small{font-size:.66rem}
+html body .crTela .crPainel:not(.txt) .crBaixo .crTeclas{flex:1;min-height:0;height:auto;width:100%}
+html body .crTela .crPainel.txt .crBaixo{flex:none}
+html body .crTela .crTeclas.grade{display:flex;flex-direction:column;gap:.3rem;overflow:hidden}
+html body .crTela .crTeclas.grade .crLin{flex:1 1 0;min-height:0;margin:0;gap:.28rem}
+html body .crTela .crTeclas.grade .crLin button{min-height:0;height:100%;font-size:1.65rem;border-radius:11px}
+html body .crTela .crTeclas.grade .crLin button.esp{font-size:1rem}
+html body .crTela .crTeclas.grade .crLin button.troca{font-size:1rem}
+html body .crTela .crPainel.fechado{height:auto}
+html body .crTela .crPainel.fechado .crBaixo{display:none}
+html body .crTela.crBaixa .crFer button{min-height:3.1rem}
+html body .crTela.crBaixa .crBaixo .crAbas button{min-height:2.9rem}
+#bqL.bqGr{grid-template-columns:minmax(0,1fr);gap:0;margin:0 -.85rem}
+@media screen and (min-width:700px){#bqL.bqGr{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0;align-items:start}}
+@media screen and (min-width:1100px){#bqL.bqGr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #app button.bqCel.bqFx{border:0;border-radius:0;background:#fff;box-shadow:none;border-bottom:.5rem solid var(--bg)}
+@media screen and (min-width:700px){html body #app button.bqCel.bqFx{border-radius:14px;border:1px solid var(--cardln)}}
+.bqBarra{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.35rem .9rem;background:linear-gradient(100deg,#0a63d1,#1d74d8 55%,#2f80d6);color:#fff;font-size:.86rem}
+.bqBarra>b{font-size:1.3rem;font-weight:800;white-space:nowrap}
+.bqBarra>b.sem{font-size:.82rem}
+.bqBarra>span{white-space:nowrap}
+.bqBarra>em{display:flex;font-style:normal}
+.bqBarra>em .ico{color:#fff!important;margin:0!important}
+.bqBarra>.bqDe{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.bqFx .bqPapel{height:auto;min-height:5rem;overflow:hidden;padding:.6rem .7rem;border:0}
+.bqFx .bqPapel img{height:auto}
+.bqBarra .bqMarca{position:static;flex:none}
+html body #app button.bqCel.bqFx.sel{box-shadow:inset 0 0 0 4px #0a2a52}
+html body #app button.bqCel.bqFx.sel .bqBarra{background:#0a2a52}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1940,7 +1989,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Fazer questão em 3 telas · 01/01 (v64)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Telas divididas e banco novo · 01/01 (v65)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -5442,11 +5491,12 @@ const bqTopoH=(tit,direita,abaixo)=>'<div class="bqTopo"><div class="bqTopoL"><b
 
 // ----- banco em grade -----
 let BQS=null; // ids selecionados; null = fora do modo de seleção
-function bqCelula(b){const p=bqPct(b),na=BQS&&BQS.has(b.id);
-  return '<button type="button" class="bqCel'+(na?' sel':'')+'" data-act="bqCel2" data-id="'+b.id+'" data-card="'+b.id+'" aria-pressed="'+!!na+'">'
-    +'<span class="bqPapel"><img data-bq="'+b.id+'" alt="Questão"></span>'
-    +'<span class="bqInf"><span class="bqI1">'+(b.desc?'<b>'+esc(b.desc)+'</b>':'<b class="sem">s/ descritor</b>')+(bqSemNum(b)?'<em aria-label="confira o número">'+ico('alerta1',15)+'</em>':'')+bqGabH(b.key)+'</span>'
-    +bqBarP(p)+bqOrigemH(b)+'</span>'+(BQS?'<span class="bqMarca">'+(na?ico('check',16):'')+'</span>':'')+'</button>';}
+function bqCelula(b){const p=bqPct(b),na=BQS&&BQS.has(b.id),o=b.v?'Variação '+b.v:bqOrigemT(b);
+  return '<button type="button" class="bqCel bqFx'+(na?' sel':'')+'" data-act="bqCel2" data-id="'+b.id+'" data-card="'+b.id+'" aria-pressed="'+!!na+'">'
+    +'<span class="bqBarra">'+(BQS?'<span class="bqMarca">'+(na?ico('check',16):'')+'</span>':'')+(b.desc?'<b>'+esc(b.desc)+'</b>':'<b class="sem">sem descritor</b>')
+    +'<span>'+(b.key?'gabarito '+b.key:'sem gabarito')+'</span><span>'+(p==null?'sem correção':p+'%')+'</span>'+(bqSemNum(b)?'<em aria-label="confira o número">'+ico('alerta1',17)+'</em>':'')
+    +'<span class="bqDe">'+o+'</span></span>'
+    +'<span class="bqPapel"><img data-bq="'+b.id+'" width="'+(b.w||620)+'" height="'+(b.ih||300)+'" alt="Questão"></span></button>';}
 vBq=function(){bqSync();const n=bqAll().length;
   if(BQS)BQS.forEach(id=>{if(!bqGet(id))BQS.delete(id);});
   let h=BQS?'<div class="bqTopo"><div class="bqTopoL"><button type="button" class="back" data-act="bqSelFim" aria-label="Sair da seleção">'+ico('x',20)+'</button><h1>'+BQS.size+(BQS.size===1?' selecionada':' selecionadas')+'</h1><button type="button" class="bqTxtB" data-act="bqSelTodas">Todas</button></div></div>'
@@ -5944,7 +5994,7 @@ function acaoSel(a){if(a==='copiar'){if(copiar())toast('Copiado');}else if(a==='
   else{C.rg=null;pinta();campo();}}
 
 const zoomDe=f=>C.z[f?1:0];
-function desenhaCampo(cv,f){const s=raiz(f),wrap=cv.parentNode,W=Math.max(120,wrap.clientWidth),sz=23,z=zoomDe(f),ativo=C.f===f,alto=C.el.querySelector('.crCorpo').clientHeight,min=f?Math.max(66,(alto-110)/C.doc.n-12):Math.max(150,alto-70);
+function desenhaCampo(cv,f){const s=raiz(f),wrap=cv.parentNode,W=Math.max(120,wrap.clientWidth),sz=23,z=zoomDe(f),ativo=C.f===f,alto=C.el.querySelector('.crCorpo').clientHeight,min=f?Math.max(52,(alto-16)/C.doc.n-11):Math.max(100,alto-20);
   const E={hits:[],figs:[],ativa:ativo?C.seq:null,sel:ativo?C.sel:null};
   const L=W/z,box=seqBox(s,sz,E,L-20,0),vazio=!s.length,Wc=Math.max(L,(box.w||0)+20),H=Math.ceil(Math.max(box.a+box.d+24,min/z));
   const dpr=Math.min(3,window.devicePixelRatio||1,Math.sqrt(9e6/(Wc*H*z*z)));
@@ -5966,7 +6016,7 @@ function pinta(rolar){if(!C)return;if(C.passo<2&&(C.f?1:0)!==C.passo){C.passo=C.
 function segueCursor(c){const d=c.firstChild,z=zoomDe(C.f),x=(C.cx||0)*z;if(x<d.scrollLeft+20||x>d.scrollLeft+d.clientWidth-20)d.scrollLeft=Math.max(0,x-d.clientWidth/2);}
 // no lugar das setas, as ações de seleção quando há algo selecionado
 function barra(){const P=C.el.querySelector('.crPainel');P.classList.toggle('selecionando',!!C.rg);P.classList.toggle('marcando',!!C.marcar);}
-function mudaZoom(f,z,cx){const i=f?1:0,z0=C.z[i];z=Math.max(1,Math.min(3,z));if(Math.abs(z-z0)<.02)return;C.z[i]=z;
+function mudaZoom(f,z,cx){const i=f?1:0,z0=C.z[i];z=Math.max(.7,Math.min(3,z));if(Math.abs(z-z0)<.02)return;C.z[i]=z;
   C.el.querySelectorAll('canvas[data-cf]').forEach(cv=>{const g=+cv.dataset.cf;if((g?1:0)!==i)return;const d=cv.parentNode,mx=cx==null?d.clientWidth/2:cx,p=(d.scrollLeft+mx)/z0;desenhaCampo(cv,g);d.scrollLeft=p*z-mx;});}
 function ponto(cv,ev){const r=cv.getBoundingClientRect(),z=zoomDe(+cv.dataset.cf);return[(ev.clientX-r.left)/z,(ev.clientY-r.top)/z];}
 function indiceEm(cv,x,y){const h=cv._E.hits.filter(h=>h.seq===C.seq).pop();if(!h)return C.i;const ln=h.linhas.find(l=>y<=l.y1+3)||h.linhas[h.linhas.length-1];let best=null;for(const s of ln.st){const d=Math.abs(s[1]-x);if(!best||d<best[0])best=[d,s[0]];}return best?best[1]:C.seq.length;}
@@ -6002,7 +6052,7 @@ function painel(){const P=C.el.querySelector('.crPainel'),aba=C.aba==='abc'?'123
     const itens=F.map(id=>{const t=id.slice(2);return id[0]==='e'?(nomes[t]?estB(t,nomes[t]):''):id[0]==='f'?(FIGS[t]?figB(t,FIGS[t]):''):'<button type="button" data-fv="'+id+'" data-k="'+esc(t)+'" class="tx fav">'+esc(t)+'</button>';}).join('');
     K.innerHTML=(itens?'<div class="crEst">'+itens+'</div>':'<p class="crVazio">Aqui ficam as fórmulas, símbolos e figuras que você mais usa.</p>')+'<button type="button" class="crEscolher" data-marcar="1">★ Escolher favoritos</button><p class="crVazio">Atalho: segure o dedo em qualquer tecla para guardar ou tirar.</p>';}
   else K.innerHTML=teclado(C.aba);
-  K.scrollTop=rola;estrutBt();}
+  K.classList.toggle('grade',C.aba==='123'||C.aba==='abc');K.scrollTop=rola;estrutBt();}
 // o botão de apagar estrutura só aparece quando o cursor está dentro de uma
 function estrutBt(){const b=C.el.querySelector('[data-f="apest"]');if(b)b.hidden=!(pai()||C.sel);}
 
@@ -6062,15 +6112,13 @@ function desenhar(){const m=document.createElement('div');m.className='crFig';
 
 // ----- abrir, salvar, fechar -----
 function ajusta(){if(!C)return;const v=window.visualViewport,h=v?v.height:innerHeight,menor=C.h&&h<C.h-80;C.h=h;C.el.style.height=h+'px';C.el.style.top=(v?v.offsetTop:0)+'px';C.el.classList.toggle('crBaixa',h<600);if(menor&&C.seq)setTimeout(()=>{if(C)pinta(true);},60);}
-function fecha(){salvaR();if(C.ro)C.ro.disconnect();document.removeEventListener('selectionchange',cursorDoCampo);CLIP.c=C.clip;CLIP.t=C.clipTxt;const v=window.visualViewport;if(v){v.removeEventListener('resize',ajusta);v.removeEventListener('scroll',ajusta);}window.removeEventListener('resize',redes);document.removeEventListener('visibilitychange',salvaR);window.removeEventListener('pagehide',salvaR);C.el.remove();C=null;document.documentElement.classList.remove('crAberto');}
+function fecha(){salvaR();if(C.ro)C.ro.disconnect();document.removeEventListener('selectionchange',cursorDoCampo);CLIP.c=C.clip;CLIP.t=C.clipTxt;const v=window.visualViewport;if(v){v.removeEventListener('resize',ajusta);v.removeEventListener('scroll',ajusta);}window.removeEventListener('resize',redes);document.removeEventListener('visibilitychange',salvaR);window.removeEventListener('pagehide',salvaR);C.el.remove();C=null;document.documentElement.classList.remove('crAberto','crEdit');}
 function redes(){ajusta();pinta(true);}
 function campos(){const B=C.el.querySelector('.crCorpo'),L=LET.slice(0,C.doc.n).split(''),p=C.passo,y=C.visto===p?B.scrollTop:0;C.visto=p;
-  const zm=f=>'<span class="crZm"><button type="button" data-zm="-" data-f2="'+f+'" aria-label="Diminuir o zoom">−</button><button type="button" data-zm="+" data-f2="'+f+'" aria-label="Aumentar o zoom">+</button></span>';
   const gab=l=>l.toUpperCase();
-  if(p===0)B.innerHTML='<div class="crRot crLinha"><span>Enunciado</span>'+zm(0)+'</div><div class="crCampo crGrande"><div><canvas data-cf="0"></canvas></div></div>';
-  else if(p===1)B.innerHTML='<div class="crRot crLinha"><span>Alternativas</span>'+zm(1)+'<div class="seg">'+[4,5].map(n=>'<button type="button" data-n="'+n+'"'+(C.doc.n===n?' class="on"':'')+'>'+(n===4?'A–D':'A–E')+'</button>').join('')+'</div></div>'
-    +L.map((l,i)=>'<div class="crAlt"><button type="button" data-gab="'+gab(l)+'" aria-label="Gabarito '+gab(l)+'"'+(C.doc.key===gab(l)?' class="on"':'')+'>'+gab(l)+'</button><div class="crCampo"><div><canvas data-cf="'+(i+1)+'"></canvas></div></div></div>').join('')
-    +'<p class="crDica">Toque na letra para marcar o gabarito.</p>';
+  if(p===0)B.innerHTML='<div class="crCampo crGrande"><div><canvas data-cf="0"></canvas></div></div>';
+  else if(p===1)B.innerHTML=L.map((l,i)=>'<div class="crAlt"><button type="button" data-gab="'+gab(l)+'" aria-label="Gabarito '+gab(l)+'"'+(C.doc.key===gab(l)?' class="on"':'')+'>'+gab(l)+'</button><div class="crCampo"><div><canvas data-cf="'+(i+1)+'"></canvas></div></div></div>').join('')
+    +'<div class="crQtd"><span>Toque na letra para marcar o gabarito.</span><div class="seg">'+[4,5].map(n=>'<button type="button" data-n="'+n+'"'+(C.doc.n===n?' class="on"':'')+'>'+(n===4?'A–D':'A–E')+'</button>').join('')+'</div></div>';
   else{const F=faltas(C.doc);B.innerHTML='<div class="crRot">Como vai sair</div><button type="button" class="crFolha" data-cx="ver"><img alt="Como a questão sai na prova" src="'+renderQ(C.doc,{n:1}).toDataURL('image/jpeg',.9)+'"></button>'
     +'<div class="crRot crSep">Gabarito</div><div class="bqLts">'+L.map(l=>'<button type="button" data-gab="'+gab(l)+'"'+(C.doc.key===gab(l)?' class="on"':'')+'>'+gab(l)+'</button>').join('')+'</div>'
     +'<div class="crFim bqFicha"><div class="crMeta"><label>Descritor<input data-md="desc" list="bqDl" autocapitalize="characters" placeholder="Ex.: D7" value="'+esc(C.doc.desc)+'"></label><label>Nível<select data-md="nivel">'+[['','–'],['f','Fácil'],['m','Média'],['d','Difícil']].map(o=>'<option value="'+o[0]+'"'+(C.doc.nivel===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></div></div>'+bqOptDesc()
@@ -6097,7 +6145,7 @@ function abrir(op){op=op||{};if(C)fecha();const id=op.id||null,base=op.base||nul
    +'<div class="crSel">'+sl('copiar','Copiar')+sl('recortar','Recortar')+sl('colar','Colar')+sl('apagar','Apagar')+sl('tudo','Tudo')+sl('fim','OK')+'</div>'
    +'<div class="crMarca"><span>Toque no que quer guardar ★</span><button type="button" data-marcar="0">Concluir</button></div>'
    +'<div class="crBaixo"><div class="crAbas">'+ABAS.map(a=>'<button type="button" data-aba="'+a[0]+'">'+a[2]+'<small>'+a[1]+'</small></button>').join('')+'</div><div class="crTeclas"></div></div><button type="button" class="crAbrir" data-f="abre">'+ico('pencil',18)+'Abrir teclado</button></div><div class="crRodape" hidden></div>';
-  document.body.appendChild(el);document.documentElement.classList.add('crAberto');
+  document.body.appendChild(el);document.documentElement.classList.add('crAberto','crEdit');
   C={el,id,base,chave,doc,f:0,seq:null,i:0,sel:null,hist:[],ult:'',ultT:0,aba:'Texto',painel:true,rg:null,z:[1,1],marcar:false,clip:CLIP.c,clipTxt:CLIP.t,sujo:false,passo:0,visto:0,naProva:op.naProva,aoSalvar:op.aoSalvar};C.seq=doc.stem;C.i=doc.stem.length;
   ajusta();const v=window.visualViewport;if(v){v.addEventListener('resize',ajusta);v.addEventListener('scroll',ajusta);}window.addEventListener('resize',redes);document.addEventListener('visibilitychange',salvaR);window.addEventListener('pagehide',salvaR);
   C.ta=el.querySelector('#crTxt');C.ta.addEventListener('input',()=>{if(C)digitou(C.ta);});
