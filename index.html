@@ -1510,18 +1510,65 @@ html body .crTela.crBaixa .crBaixo .crAbas button{min-height:2.9rem}
 @media screen and (min-width:1100px){#bqL.bqGr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html body #app button.bqCel.bqFx{border:0;border-radius:0;background:#fff;box-shadow:none;border-bottom:.5rem solid var(--bg)}
 @media screen and (min-width:700px){html body #app button.bqCel.bqFx{border-radius:14px;border:1px solid var(--cardln)}}
-.bqBarra{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.35rem .9rem;background:linear-gradient(100deg,#0a63d1,#1d74d8 55%,#2f80d6);color:#fff;font-size:.86rem}
-.bqBarra>b{font-size:1.3rem;font-weight:800;white-space:nowrap}
-.bqBarra>b.sem{font-size:.82rem}
-.bqBarra>span{white-space:nowrap}
-.bqBarra>em{display:flex;font-style:normal}
-.bqBarra>em .ico{color:#fff!important;margin:0!important}
-.bqBarra>.bqDe{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .bqFx .bqPapel{height:auto;min-height:5rem;overflow:hidden;padding:.6rem .7rem;border:0}
 .bqFx .bqPapel img{height:auto}
 .bqBarra .bqMarca{position:static;flex:none}
-html body #app button.bqCel.bqFx.sel{box-shadow:inset 0 0 0 4px #0a2a52}
-html body #app button.bqCel.bqFx.sel .bqBarra{background:#0a2a52}
+
+html body #app .bqTopo.bqN1{margin-bottom:0;padding:1rem 1rem 1.1rem;border-radius:0 0 26px 26px;background:linear-gradient(145deg,#0a4fa3 0%,#0a66cc 40%,#0a84ff 100%)}
+html body #app .bqN1 .bqTopoL{gap:.8rem}
+html body #app .bqN1 .bqTopoL h1{font-size:1.45rem;font-weight:800}
+html body #app .bqTopo.bqN1 .bqTopoL button.back{width:2.85rem;height:2.85rem}
+html body #app .bqTopo.bqN1 .bqTopoL button.bqNovoB{width:2.85rem;height:2.85rem;background:#fff!important;color:#0a2a52!important}
+html body .bqN1 .bqNovoB svg{color:#0a2a52}
+.bqLinB{display:flex;gap:.6rem;margin-top:.9rem}
+html body #app .bqN1 .bqProc{flex:1;min-width:0;margin:0;gap:.5rem;padding:0 .4rem 0 1rem;border-radius:16px;background:#fff;color:#5b6b80}
+html body .bqN1 .bqProc .ico{color:#5b6b80!important}
+html body #app .bqN1 .bqProc #bqBusca{color:#0a1f3a!important;-webkit-text-fill-color:#0a1f3a;padding-left:0!important;min-height:3.1rem}
+html body .bqN1 .bqProc #bqBusca::placeholder{color:#5b6b80;-webkit-text-fill-color:#5b6b80}
+html body #app .bqN1 button.bqFiltrar{flex:none;display:flex;align-items:center;justify-content:center;gap:.4rem;width:auto;min-width:6.9rem;min-height:3.1rem;margin:0;padding:0 .9rem;border:0;border-radius:16px;background:rgba(255,255,255,.2);box-shadow:none;color:#fff;font:700 1.05rem -apple-system,system-ui,sans-serif}
+html body .bqN1 .bqFiltrar b{background:#fff;color:#0a2a52;border-radius:99px;min-width:1.3rem;line-height:1.3rem;font-size:.75rem}
+.bqLinC{display:flex;align-items:center;gap:.55rem;margin-top:.8rem;min-height:2.3rem}
+.bqLinC #bqTot{flex:1;font-size:.92rem}
+html body #app .bqN1 button.bqPil{flex:none;width:auto;min-width:0;min-height:2.3rem;margin:0;padding:0 1.05rem;border:0;border-radius:99px;background:#fff;box-shadow:none;color:#0a2a52;font:800 .95rem -apple-system,system-ui,sans-serif}
+html body #app .bqN1 button.bqPil::after{content:'';position:absolute}
+.bqBarra{display:flex;align-items:center;gap:.7rem;min-height:3.6rem;padding:.4rem 1rem;background:linear-gradient(#dbe8fb,#fff);color:#0a1f3a;font-size:.93rem}
+.bqBarra u{display:block;height:.36rem;border-radius:9px;text-decoration:none}
+.bqTraco{flex:none;width:1.9rem}
+.bqFio{flex:1;min-width:0}
+.bqBarra .bqFio{height:.2rem}
+.bqBarra>b{font-size:1.12rem;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.bqBarra>b.sem{font-size:.82rem;letter-spacing:0}
+.bqBarra>span{white-space:nowrap}
+.bqBarra>.bqPct{padding:.22rem .65rem;min-width:3.1rem;border-radius:99px;color:#fff;font-weight:800;text-align:center;font-size:.9rem}
+.bqBarra>.bqSc{color:#5b6b80;font-size:.85rem}
+.bqBarra>em{display:flex;font-style:normal}
+.bqBarra>em .ico{color:#b3261e!important;margin:0!important}
+.bqBarra>.bqDe{color:#5b6b80;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bqBarra .bqMarca{position:static;flex:none}
+.bqLinC #bqTot{white-space:nowrap}
+@media screen and (max-width:400px){
+.bqBarra{gap:.45rem;padding-left:.75rem;padding-right:.75rem;font-size:.86rem}
+.bqTraco{width:1.2rem}
+.bqBarra>b{letter-spacing:.03em}
+.bqBarra>.bqPct{min-width:0;padding:.2rem .5rem}
+.bqBarra>.bqDe{flex:none}
+html body #app .bqN1 button.bqPil{padding:0 .8rem;font-size:.9rem}
+}
+html body #app #bqL.bqGr{margin-top:.55rem}
+html body #app button.bqCel.bqFx{border-bottom:0}
+html body #app button.bqCel.bqFx.sel{box-shadow:inset 0 0 0 4px #0a84ff}
+.bqFx .bqPapel{padding:.5rem 1rem .9rem}
+@media screen and (prefers-color-scheme:dark){
+html body #app .bqTopo.bqN1{background:linear-gradient(145deg,#0b1f3d 0%,#0d3a73 55%,#0f55a8 100%)}
+html body #app .bqN1 .bqProc{background:#1d212b}
+html body .bqN1 .bqProc .ico{color:#a7b0c0!important}
+html body #app .bqN1 .bqProc #bqBusca{color:#fff!important;-webkit-text-fill-color:#fff}
+html body .bqN1 .bqProc #bqBusca::placeholder{color:#a7b0c0;-webkit-text-fill-color:#a7b0c0}
+.bqBarra{background:linear-gradient(#252835,#1c1e27);color:#f2f4f8}
+.bqBarra>.bqSc,.bqBarra>.bqDe{color:#a2a9b8}
+.bqBarra>em .ico{color:#ff8a80!important}
+html body #app button.bqCel.bqFx{border-bottom:1.15rem solid var(--bg)}
+}
 </style></head><body>
 <!-- PDF.js 3.11.174, (c) Mozilla, licença Apache-2.0 -->
 <script type="text/plain" id="pdfjsLib">/**
@@ -1989,7 +2036,7 @@ function vMais(){
    +'<button class="btn" data-act="bkShare">'+ico('backup')+'Salvar backup (arquivo)</button>'+qAviso()+'<button class="btn2" data-act="bkCopy">'+ico('copy')+'Copiar backup como texto</button><button class="btn2" data-act="bkImport">'+ico('upload')+'Restaurar backup</button>'+'<label class="fsel" style="margin-top:.6rem">Lembrar a cada <select data-bkdias="1">'+[3,7,14,30].map(d=>'<option value="'+d+'"'+((DB.bkDias||7)===d?' selected':'')+'>'+d+' dias</option>').join('')+'</select></label>'+(copiaInfo()?'<p class="muted tight">Cópia interna automática: '+new Date(copiaInfo().t).toLocaleString('pt-BR')+' ('+copiaInfo().n+' turma(s), '+copiaInfo().a+' avaliação(ões)). Protege contra erros do app, mas não substitui o arquivo de backup.</p><button class="btn2" data-act="bkCopia">'+ico('undo')+'Restaurar cópia interna</button>':'')+(hasPrev()?'<button class="btn2" data-act="bkUndo">'+ico('undo')+'Desfazer última restauração</button>':'')+(localStorage.getItem('cartao_db_v1_antes_exclusao')?'<button class="btn2" data-act="undoDestr">'+ico('undo')+'Desfazer última exclusão ou edição</button>':'')+'</section>'
    +gUndoUniHtml()+aparenciaHtml()
    +'<p class="secH">Sobre</p><section><div class="item"><div style="flex:1"><b>Cartão-resposta</b><div class="muted">dados só neste aparelho</div></div></div>'
-   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Telas divididas e banco novo · 01/01 (v65)</p>'
+   +'<p class="note" style="text-align:center;margin-top:1.1rem">Versão: Banco com topo azul · 01/01 (v66)</p>'
    +'<details><summary class="muted">Como usar</summary><ol class="muted"><li>Cadastre a turma (um aluno por linha).</li><li>Cadastre a avaliação: gabarito e descritor de cada questão.</li><li>Em "Gerar cartões", imprima o cartão com o número de questões da prova, em branco ou um por aluno.</li><li>Abra a avaliação, toque no aluno e fotografe o cartão dele.</li><li>Quem faltou, toque em "faltou". Veja o resumo e exporte a planilha.</li></ol></details></section>';
   return h;}
 function vTurma(){
@@ -5053,7 +5100,7 @@ function bqMenu(b){const u=bqUsos(b),bt=(a,i,t)=>'<button type="button" class="b
     if(a==='ed')bqEditar(b);else if(a==='mk')bqMascara(b,bqY);else if(a==='cp')bqCopiar(b);else if(a==='cm')nav('bqCmp',{id:b.fam||b.id});});}
 const bqBarra=()=>{const n=provaSel().length;return n?'<div class="bqBar"><button class="btn bqPri" data-act="bqIr">'+ico('file',18)+'Montar · '+n+(n>1?' questões':' questão')+'</button></div>':'';};
 let bqVis=[],bqN=0,bqSent=null;
-function bqLista(reset){const box=document.getElementById('bqL');if(!box)return;if(reset){bqVis=bqFiltrar(view.name==='bqM'?BQM:BQF);bqN=0;box.innerHTML='';document.getElementById('bqTot').textContent=bqVis.length===bqAll().length?'':bqVis.length+' de '+bqAll().length+' questões';}
+function bqLista(reset){const box=document.getElementById('bqL');if(!box)return;if(reset){bqVis=bqFiltrar(view.name==='bqM'?BQM:BQF);bqN=0;box.innerHTML='';const t=bqAll().length;document.getElementById('bqTot').textContent=bqVis.length!==t?bqVis.length+' de '+t+' questões':view.name==='bq'?t+(t===1?' questão':' questões'):'';}
   const lote=bqVis.slice(bqN,bqN+15);bqN+=lote.length;box.insertAdjacentHTML('beforeend',lote.map(bqCard).join('')+(reset&&!bqVis.length?'<div class="empty"><p>Nenhuma questão encontrada com essa busca ou filtros.</p></div>':''));bqObserva(box);
   if(bqSent)bqSent.disconnect();const s=document.getElementById('bqMais');if(s&&bqN<bqVis.length){bqSent=new IntersectionObserver(es=>{if(es[0].isIntersecting)bqLista(false);},{rootMargin:'600px'});bqSent.observe(s);}}
 // imagens só entram quando chegam perto da tela
@@ -5491,18 +5538,22 @@ const bqTopoH=(tit,direita,abaixo)=>'<div class="bqTopo"><div class="bqTopoL"><b
 
 // ----- banco em grade -----
 let BQS=null; // ids selecionados; null = fora do modo de seleção
-function bqCelula(b){const p=bqPct(b),na=BQS&&BQS.has(b.id),o=b.v?'Variação '+b.v:bqOrigemT(b);
+function bqCelula(b){const p=bqPct(b),na=BQS&&BQS.has(b.id),o=b.v?'Variação '+b.v:bqOrigemT(b),c=p==null?'#9aa6b8':p<25?'#ff3b30':p<50?'#ff9500':p<75?'#ffcc00':'#34c759';
   return '<button type="button" class="bqCel bqFx'+(na?' sel':'')+'" data-act="bqCel2" data-id="'+b.id+'" data-card="'+b.id+'" aria-pressed="'+!!na+'">'
-    +'<span class="bqBarra">'+(BQS?'<span class="bqMarca">'+(na?ico('check',16):'')+'</span>':'')+(b.desc?'<b>'+esc(b.desc)+'</b>':'<b class="sem">sem descritor</b>')
-    +'<span>'+(b.key?'gabarito '+b.key:'sem gabarito')+'</span><span>'+(p==null?'sem correção':p+'%')+'</span>'+(bqSemNum(b)?'<em aria-label="confira o número">'+ico('alerta1',17)+'</em>':'')
-    +'<span class="bqDe">'+o+'</span></span>'
+    +'<span class="bqBarra">'+(BQS?'<span class="bqMarca">'+(na?ico('check',16):'')+'</span>':'<u class="bqTraco" style="background:'+c+'"></u>')+(b.desc?'<b>'+esc(b.desc)+'</b>':'<b class="sem">sem descritor</b>')
+    +'<span class="bqGk">'+(b.key?'gabarito '+b.key:'sem gabarito')+'</span>'+(p==null?'<span class="bqSc">sem correção</span>':'<span class="bqPct" style="background:'+c+'">'+p+'%</span>')+(bqSemNum(b)?'<em aria-label="confira o número">'+ico('alerta1',17)+'</em>':'')
+    +'<u class="bqFio" style="background:linear-gradient(90deg,'+c+','+c+'00)"></u><span class="bqDe">'+o+'</span></span>'
     +'<span class="bqPapel"><img data-bq="'+b.id+'" width="'+(b.w||620)+'" height="'+(b.ih||300)+'" alt="Questão"></span></button>';}
-vBq=function(){bqSync();const n=bqAll().length;
+vBq=function(){bqSync();const n=bqAll().length,k=bqNFiltros(BQF);
   if(BQS)BQS.forEach(id=>{if(!bqGet(id))BQS.delete(id);});
-  let h=BQS?'<div class="bqTopo"><div class="bqTopoL"><button type="button" class="back" data-act="bqSelFim" aria-label="Sair da seleção">'+ico('x',20)+'</button><h1>'+BQS.size+(BQS.size===1?' selecionada':' selecionadas')+'</h1><button type="button" class="bqTxtB" data-act="bqSelTodas">Todas</button></div></div>'
-    :bqTopoH('Banco de questões','<button type="button" class="bqNovoB" data-act="bqNovo" aria-label="Adicionar questões">'+bqPlus+'</button>',n?bqBuscaH('b')+'<div class="bqAbas"><button type="button" class="on" aria-current="page">Questões</button><button type="button" data-act="bqLcAbre">Comparar</button></div>':'');
+  let h='<div class="bqTopo bqN1"><div class="bqTopoL">'
+    +(BQS?'<button type="button" class="back" data-act="bqSelFim" aria-label="Sair da seleção">'+ico('x',22)+'</button><h1>'+BQS.size+(BQS.size===1?' selecionada':' selecionadas')+'</h1>'
+      :'<button class="back" data-act="back" data-to="'+bqVoltaDe()+'" aria-label="Voltar">'+ico('chevL',22)+'</button><h1>Banco de questões</h1><button type="button" class="bqNovoB" data-act="bqNovo" aria-label="Adicionar questões">'+bqPlus+'</button>')+'</div>';
+  if(n)h+='<div class="bqLinB">'+bqBuscaH('b')+'<button type="button" class="bqFiltrar" data-act="bqSel" data-q="b" data-k="tudo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17l-6.6 7.6V19l-3.8-2v-4.4z"/></svg><span>Filtrar</span>'+(k?'<b>'+k+'</b>':'')+'</button></div>'
+    +'<div class="bqLinC"><span id="bqTot"></span>'+(BQS?'<button type="button" class="bqPil" data-act="bqSelTodas">Todas</button>':'<button type="button" class="bqPil" data-act="bqLcAbre">Comparar</button><button type="button" class="bqPil" data-act="bqSelIni">Selecionar</button>')+'</div>';
+  h+='</div>';
   if(!n)return h+'<div class="empty"><p>O banco está vazio. Toque no + para fazer uma questão ou trazer de um PDF ou de uma avaliação.</p></div>';
-  h+=bqChipsH('b')+'<div class="bqCont"><span id="bqTot"></span>'+(BQS?'':'<button type="button" data-act="bqSelIni">Selecionar</button>')+'</div><div id="bqL" class="bqGr"></div><div id="bqMais"></div>';
+  h+='<div id="bqL" class="bqGr"></div><div id="bqMais"></div>';
   if(BQS)h+='<div class="bqEsp2"></div><div class="bqDock bqDockS"><button type="button" class="d" data-act="bqSelDel"'+(BQS.size?'':' disabled')+'>'+ico('trash',18)+'Excluir</button><button type="button" class="p" data-act="bqSelUsar"'+(BQS.size?'':' disabled')+'>'+ico('file',18)+'Usar na prova</button></div>';
   return h;};
 function bqRepinta(){bqY();}
